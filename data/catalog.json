@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T13:44:26.762324Z",
+  "lastSuccessfulUpdate": null,
+  "lastPartialUpdate": "2026-11-30T13:44:26.762324Z",
+  "conferences": [
+    {
+      "id": "conf-ieee-hk6gws-2026",
+      "acronym": "IEEE HK6GWS 2026",
+      "name": "IEEE Hong Kong 6G Wireless Summit 2026",
+      "location": "Hong Kong Island, Hong Kong SAR China",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-04",
+      "url": "https://hk6gws2026.ieee-hk6gws.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-hong-kong-6g-wireless-summit-2026",
+      "deadlines": [],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "stale": true
+    },
+    {
+      "id": "globecom-2026",
+      "acronym": "IEEE GLOBECOM 2026",
+      "name": "IEEE Global Communications Conference 2026",
+      "location": "Macau, China",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-11",
+      "url": "https://globecom2026.ieee-globecom.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2026",
+      "deadlines": [
+        {
+          "label": "Workshop proposal",
+          "date": "2026-03-01",
+          "sourceUrl": "https://globecom2026.ieee-globecom.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "note": "개최 일정은 공식 ComSoc 공지에서 확인했습니다. 제출 마감의 최신 공식 근거를 확보하지 못했습니다.",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-commnet-2026",
+      "acronym": "CommNet 2026",
+      "name": "International Conference on Advanced Communication Technologies and Networking 2026",
+      "location": "Rabat, Morocco",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-16",
+      "url": "http://www.commnet-conf.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/international-conference-advanced-communication-technologies-and-networking-2026",
+      "deadlines": [],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-ants-2026",
+      "acronym": "IEEE ANTS 2026",
+      "name": "IEEE International Conference on Advanced Networks and Telecommunications Systems 2026",
+      "location": "Roorkee, Uttarakhand, India",
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-20",
+      "url": "https://ants2026.ieee-ants.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-advanced-networks-and-telecommunications-systems-8",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-07-08",
+          "sourceUrl": "https://ants2026.ieee-ants.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "ccnc-2027",
+      "acronym": "IEEE CCNC 2027",
+      "name": "IEEE Consumer Communications and Networking Conference",
+      "location": "Las Vegas, Nevada, USA",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-12",
+      "url": "https://ccnc2027.ieee-ccnc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-08-31",
+          "sourceUrl": "https://ccnc2027.ieee-ccnc.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Consumer communications",
+        "Networking"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
+      "stale": false,
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z"
+    },
+    {
+      "id": "vcc-2027",
+      "acronym": "IEEE VCC 2027",
+      "name": "IEEE Virtual Conference on Communications",
+      "location": "Online",
+      "startDate": "2027-03-02",
+      "endDate": "2027-03-04",
+      "url": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-11-06",
+          "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications",
+        "Networking"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "wcnc-2027",
+      "acronym": "IEEE WCNC 2027",
+      "name": "IEEE Wireless Communications and Networking Conference",
+      "location": "Panamá, Panama",
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-08",
+      "url": "https://wcnc2027.ieee-wcnc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-wireless-communications-and-networking-conference-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-11-09",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2026-11-30",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2026-11-30",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Wireless",
+        "Networking"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": false
+    },
+    {
+      "id": "wiopt-2027",
+      "acronym": "WiOpt 2027",
+      "name": "International Symposium on Modeling and Optimization in Mobile, Ad hoc, and Wireless Networks",
+      "location": "Sophia Antipolis, France",
+      "startDate": "2027-04-19",
+      "endDate": "2027-04-23",
+      "url": "https://wiopt2027.github.io/",
+      "sourceUrl": "https://wiopt2027.github.io/cfp.html",
+      "deadlines": [
+        {
+          "label": "Workshop proposal",
+          "date": "2026-11-30",
+          "sourceUrl": "https://wiopt2027.github.io/",
+          "timezone": "AoE"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2027-01-11",
+          "sourceUrl": "https://wiopt2027.github.io/",
+          "timezone": "AoE"
+        },
+        {
+          "label": "최종 원고",
+          "date": "2027-03-15",
+          "timezone": "AoE"
+        }
+      ],
+      "topics": [
+        "Wireless",
+        "Optimization",
+        "Networking"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "note": "4월 19일 워크숍, 4월 20–23일 본 학회.",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-latiniot-2027",
+      "acronym": "IEEE LatinIoT 2027",
+      "name": "IEEE Latin American Conference on Internet of Things 2027",
+      "location": "Santiago, Metropolitana de Santiago, Chile",
+      "startDate": "2027-04-28",
+      "endDate": "2027-04-30",
+      "url": "https://latiniot2027.iot.ieee.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-latin-american-conference-internet-things-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-12-20",
+          "sourceUrl": "https://latiniot2027.iot.ieee.org/call-papers",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Proposal",
+          "date": "2026-12-20",
+          "sourceUrl": "https://latiniot2027.iot.ieee.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "secon-2027",
+      "acronym": "IEEE SECON 2027",
+      "name": "IEEE International Conference on Sensing, Communication, and Networking 2027",
+      "location": "Lisbon, Portugal",
+      "startDate": "2027-05-05",
+      "endDate": "2027-05-07",
+      "url": "https://secon2027.ieee-secon.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-sensing-communication-and-networking-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-11-30",
+          "sourceUrl": "https://secon2027.ieee-secon.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Proposal",
+          "date": "2026-12-11",
+          "sourceUrl": "https://secon2027.ieee-secon.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Workshop proposal",
+          "date": "2027-01-31",
+          "sourceUrl": "https://secon2027.ieee-secon.org/call-papers",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "ctw-2027",
+      "acronym": "IEEE CTW 2027",
+      "name": "IEEE Communication Theory Workshop 2027",
+      "location": "Jeju-si, Jeju-do, South Korea",
+      "startDate": "2027-05-09",
+      "endDate": "2027-05-12",
+      "url": "https://ctw2027.ieee-ctw.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-communication-theory-workshop-2027",
+      "deadlines": [
+        {
+          "label": "Abstract",
+          "date": "2027-03-13",
+          "sourceUrl": "https://ctw2027.ieee-ctw.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "noms-2027",
+      "acronym": "IEEE/IFIP NOMS 2027",
+      "name": "IEEE/IFIP Network Operations and Management Symposium 2027",
+      "location": "Montreal, Quebec, Canada",
+      "startDate": "2027-05-10",
+      "endDate": "2027-05-14",
+      "url": "https://noms2027.ieee-noms.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieeeifip-network-operations-and-management-symposium-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-11-30",
+          "sourceUrl": "https://noms2027.ieee-noms.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-vnc-2027",
+      "acronym": "IEEE VNC 2027",
+      "name": "IEEE Vehicular Networking Conference 2027",
+      "location": "Fukuoka, Japan",
+      "startDate": "2027-05-12",
+      "endDate": "2027-05-12",
+      "url": "https://vnc2027.ieee-vnc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-vehicular-networking-conference-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2027-01-10",
+          "sourceUrl": "https://vnc2027.ieee-vnc.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Poster / Demo",
+          "date": "2027-02-28",
+          "sourceUrl": "https://vnc2027.ieee-vnc.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "dyspan-2027",
+      "acronym": "IEEE DYSPAN 2027",
+      "name": "IEEE International Symposium on Dynamic Spectrum Access Networks 2027",
+      "location": "Ottawa, Ontario, Canada",
+      "startDate": "2027-05-17",
+      "endDate": "2027-05-20",
+      "url": "https://dyspan2027.ieee-dyspan.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-symposium-dynamic-spectrum-access-networks-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-12-07",
+          "sourceUrl": "https://dyspan2027.ieee-dyspan.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "infocom-2027",
+      "acronym": "IEEE INFOCOM 2027",
+      "name": "IEEE International Conference on Computer Communications 2027",
+      "location": "Honolulu, Hawaii, United States",
+      "startDate": "2027-05-24",
+      "endDate": "2027-05-27",
+      "url": "https://infocom2027.ieee-infocom.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-2027",
+      "deadlines": [
+        {
+          "label": "Abstract",
+          "date": "2026-07-24",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2026-07-31",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "icc-2027",
+      "acronym": "IEEE ICC 2027",
+      "name": "IEEE International Conference on Communications",
+      "location": "Washington, DC, USA",
+      "startDate": "2027-05-30",
+      "endDate": "2027-06-03",
+      "url": "https://icc2027.ieee-icc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-10-30",
+          "sourceUrl": "https://icc2027.ieee-icc.org/authors/call-symposium-papers",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications",
+        "Wireless",
+        "Networking"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
+      "stale": false,
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z"
+    },
+    {
+      "id": "conf-ieee-icbc-2027",
+      "acronym": "IEEE ICBC 2027",
+      "name": "IEEE International Conference on Blockchain and Cryptocurrency 2027",
+      "location": "Toronto, Ontario, Canada",
+      "startDate": "2027-05-31",
+      "endDate": "2027-06-04",
+      "url": "https://icbc2027.ieee-icbc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-blockchain-and-cryptocurrency-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-12-03",
+          "sourceUrl": "https://icbc2027.ieee-icbc.org/authors/call-papers",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Poster / Demo",
+          "date": "2026-12-03",
+          "sourceUrl": "https://icbc2027.ieee-icbc.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "icmlcn-2027",
+      "acronym": "IEEE ICMLCN 2027",
+      "name": "IEEE International Conference on Machine Learning for Communication and Networking 2027",
+      "location": "Paris, France",
+      "startDate": "2027-06-14",
+      "endDate": "2027-06-16",
+      "url": "https://icmlcn2027.ieee-icmlcn.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-machine-learning-communication-and-networking-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-12-30",
+          "sourceUrl": "https://icmlcn2027.ieee-icmlcn.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "hpsr-2027",
+      "acronym": "IEEE HPSR 2027",
+      "name": "IEEE International Conference on High-Performance Switching and Routing 2027",
+      "location": "Paris, France",
+      "startDate": "2027-06-15",
+      "endDate": "2027-06-18",
+      "url": "https://hpsr2027.ieee-hpsr.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-high-performance-switching-and-routing-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-12-18",
+          "sourceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "vtc-spring-2027",
+      "acronym": "IEEE VTC 2027 Spring",
+      "name": "IEEE 105th Vehicular Technology Conference",
+      "location": "Hamburg, Germany",
+      "startDate": "2027-06-20",
+      "endDate": "2027-06-23",
+      "url": "https://events.vtsociety.org/vtc2027-spring/",
+      "sourceUrl": "https://vtsociety.org/post/announcement/vtc2027-spring-call-submissions-0",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-10-14"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2026-12-20",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Recent results paper",
+          "date": "2027-02-01",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Wireless",
+        "Vehicular communications"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다.",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "isit-2027",
+      "acronym": "IEEE ISIT 2027",
+      "name": "IEEE International Symposium on Information Theory",
+      "location": "Sorrento, Italy",
+      "startDate": "2027-06-27",
+      "endDate": "2027-07-02",
+      "url": "https://2027.ieee-isit.org/",
+      "sourceUrl": "https://2027.ieee-isit.org/",
+      "deadlines": [
+        {
+          "label": "Workshop proposal",
+          "date": "2026-11-20",
+          "sourceUrl": "https://2027.ieee-isit.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2027-01-10",
+          "sourceUrl": "https://2027.ieee-isit.org/",
+          "timezone": "AoE"
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-02-26",
+          "sourceUrl": "https://2027.ieee-isit.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "최종 원고",
+          "date": "2027-04-17",
+          "timezone": "AoE"
+        }
+      ],
+      "topics": [
+        "Information theory",
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-meditcom-2027",
+      "acronym": "IEEE MeditCom 2027",
+      "name": "IEEE International Mediterranean Conference on Communications and Networking 2027",
+      "location": "Tunis, Tunisia",
+      "startDate": "2027-07-05",
+      "endDate": "2027-07-08",
+      "url": "https://meditcom2027.ieee-meditcom.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-mediterranean-conference-communications-and-networking-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2027-02-26",
+          "sourceUrl": "https://meditcom2027.ieee-meditcom.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-wf-iot-2027",
+      "acronym": "IEEE WF-IoT 2027",
+      "name": "IEEE World Forum on Internet of Things 2027",
+      "location": "Calgary, Alberta, Canada",
+      "startDate": "2027-07-26",
+      "endDate": "2027-07-29",
+      "url": "https://wfiot2027.iot.ieee.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-world-forum-internet-things-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2027-03-01",
+          "sourceUrl": "https://wfiot2027.iot.ieee.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "pimrc-2027",
+      "acronym": "IEEE PIMRC 2027",
+      "name": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications 2027",
+      "location": "Lisbon, Portugal",
+      "startDate": "2027-09-07",
+      "endDate": "2027-09-10",
+      "url": "https://pimrc2027.ieee-pimrc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-symposium-personal-indoor-and-mobile-radio-communications-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2027-03-12",
+          "sourceUrl": "https://pimrc2027.ieee-pimrc.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "vtc-fall-2027",
+      "acronym": "IEEE VTC Fall 2027",
+      "name": "IEEE 106th Vehicular Technology Conference",
+      "location": "Osaka, Japan",
+      "startDate": "2027-09-27",
+      "endDate": "2027-09-30",
+      "url": "https://events.vtsociety.org/vtc2027-fall/",
+      "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/",
+      "deadlines": [
+        {
+          "label": "Workshop proposal",
+          "date": "2027-01-25",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2027-02-01",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-03-03",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "mobicom-2027",
+      "acronym": "ACM MobiCom 2027",
+      "name": "ACM Annual International Conference on Mobile Computing and Networking",
+      "location": "Athens, Greece",
+      "startDate": "2027-10-18",
+      "endDate": "2027-10-22",
+      "url": "https://www.sigmobile.org/mobicom/2027/",
+      "sourceUrl": "https://www.sigmobile.org/mobicom/2027/",
+      "deadlines": [
+        {
+          "label": "Summer 초록 등록",
+          "date": "2026-08-26",
+          "timezone": "AoE"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2026-09-02",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/",
+          "timezone": "AoE"
+        },
+        {
+          "label": "Summer 논문 제출",
+          "date": "2026-09-02",
+          "timezone": "AoE"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "note": "Winter round 제출 마감은 아직 TBD입니다.",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "smartgridcomm-2027",
+      "acronym": "IEEE SmartGridComm 2027",
+      "name": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids 2027",
+      "location": "Tokyo, Japan",
+      "startDate": "2027-10-25",
+      "endDate": "2027-10-28",
+      "url": "https://sgc2027.ieee-smartgridcomm.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
+      "deadlines": [
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-03-31",
+          "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Workshop proposal",
+          "date": "2027-03-31",
+          "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2027-04-12",
+          "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/",
+          "timezone": "Unspecified"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2027-06-28",
+          "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    },
+    {
+      "id": "conf-ieee-healthcom-2027",
+      "acronym": "IEEE HEALTHCOM 2027",
+      "name": "IEEE International Conference on E-health Networking, Application & Services 2027",
+      "location": "London, United Kingdom",
+      "startDate": "2027-11-01",
+      "endDate": "2027-11-03",
+      "url": "https://healthcom2027.ieee-healthcom.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-e-health-networking-application-services-2027",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2027-06-08",
+          "sourceUrl": "https://healthcom2027.ieee-healthcom.org/",
+          "timezone": "Unspecified"
+        }
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "dateStatus": "confirmed",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": true
+    }
+  ],
+  "specialIssues": [
+    {
+      "id": "ojcoms-dtn-6g-2026",
+      "title": "Delay-Tolerant Networking for 6G: Architectures, Protocols, and Sustainable Connectivity",
+      "journal": "IEEE Open Journal of the Communications Society",
+      "publisher": "IEEE",
+      "deadline": "2026-12-31",
+      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
+      "sourceUrl": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
+      "topics": [
+        "Wireless LAN"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "note": "Wi-Fi 전용 특집은 아니며, CFP의 모집 주제에 Wi-Fi convergence layer가 포함됩니다.",
+      "stale": false
+    },
+    {
+      "id": "sensors-channel-modeling-2027",
+      "title": "Channel Characterization and Modeling for Future Wireless Communication Systems",
+      "journal": "Sensors — Communications",
+      "publisher": "MDPI",
+      "deadline": "2027-01-31",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
+      "sourceUrl": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
+      "topics": [
+        "Wi-Fi",
+        "Channel modeling",
+        "6G"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "stale": true
+    },
+    {
+      "id": "si-841ee11d9d3d42",
+      "title": "WireLESS Networking: crystal-free, battery-less and ultra-low power wireless communication",
+      "journal": "npj Wireless Technology",
+      "publisher": "Springer Nature",
+      "deadline": "2027-01-31",
+      "url": "https://www.nature.com/collections/adaadbchbd",
+      "sourceUrl": "https://www.nature.com/collections/adaadbchbd",
+      "topics": [
+        "Wireless LAN"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "stale": false
+    },
+    {
+      "id": "electronics-wireless-transmission-2027",
+      "title": "Future Prospects of Wireless Transmission Based on Engineering Electrical Electronic and Telecommunications: 2nd Edition",
+      "journal": "Electronics",
+      "publisher": "MDPI",
+      "deadline": "2027-02-15",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
+      "topics": [
+        "Wi-Fi",
+        "Wireless communications",
+        "5G/6G"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "모집 범위에 Wi-Fi를 포함하는 무선통신 전반의 특집입니다.",
+      "stale": true
+    },
+    {
+      "id": "npj-wifi8-beyond-2027",
+      "title": "Wi-Fi 8 and Beyond: Exploring the Future of Wireless Connectivity",
+      "journal": "npj Wireless Technology",
+      "publisher": "Springer Nature",
+      "deadline": "2027-02-15",
+      "url": "https://www.nature.com/collections/iijfcheceh",
+      "sourceUrl": "https://www.nature.com/collections/iijfcheceh",
+      "topics": [
+        "Wireless LAN"
+      ],
+      "matchedKeywords": [
+        "IEEE 802.11",
+        "WLAN",
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다.",
+      "stale": false
+    },
+    {
+      "id": "asi-smart-infrastructure-2027",
+      "title": "Intelligent Communication, Positioning and IoT Systems for Smart Infrastructure and Industrial Applications",
+      "journal": "Applied System Innovation",
+      "publisher": "MDPI",
+      "deadline": "2027-02-20",
+      "url": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
+      "sourceUrl": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
+      "topics": [
+        "Wi-Fi 6/7",
+        "IoT",
+        "Industrial wireless"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "모집 주제에 스마트 빌딩·산업 현장의 Wi-Fi 6/7 연결 기술이 명시되어 있습니다.",
+      "stale": true
+    },
+    {
+      "id": "electronics-smart-iot-2027",
+      "title": "Emerging Wireless Technologies for Smart IoT Applications",
+      "journal": "Electronics",
+      "publisher": "MDPI",
+      "deadline": "2027-04-15",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
+      "topics": [
+        "Wi-Fi 7",
+        "IoT",
+        "Wireless communications"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "모집 범위에 Wi-Fi 7을 포함하는 IoT 무선통신 특집입니다.",
+      "stale": true
+    },
+    {
+      "id": "sensors-indoor-localization-2027",
+      "title": "Indoor Localization Techniques Based on Wireless Communication",
+      "journal": "Sensors",
+      "publisher": "MDPI",
+      "deadline": "2027-04-30",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "sourceUrl": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "topics": [
+        "Wi-Fi localization",
+        "Positioning",
+        "Wireless sensing"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "note": "Wi-Fi localization이 공식 모집 키워드에 포함됩니다.",
+      "stale": true
+    }
+  ],
+  "closedIssueUrls": [
+    "comsoc.org/publications/journals/ieee-jsac/cfp/3gpp-technologies-5g-advanced-and-beyond",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/5g-wireless-communications-high-mobility",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/5g6g-precise-positioning-cooperative-intelligent-transportation",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/advanced-optimization-theory-and-algorithms-next-generation",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/advanced-waveforms-embracing-channel-dynamics-future-wireless-systems",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/advances-artificial-intelligence-and-machine-learning",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/advances-internet-routing-and-addressing",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/age-information-real-time-systems-and-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/agentic-ai-intelligent-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/antenna-array-enabled-spaceairground-communications-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/artificial-intelligence-and-machine-learning-networking-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/beyond-shannon-communications-paradigm-shift-catalyze-6g",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/beyond-transmitting-bits-context-semantics-and-task-oriented",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/building-more-secure-future-developing-unbreakable",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/co-design-communication-computing-and-control-industrial-cyber",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/communication-efficient-distributed-learning-over-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/digital-twins-mobile-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/digital-twins-wireless-networks-enabling-application-aware-and-closed-loop-optimization",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/distributed-learning-over-wireless-edge-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/distributed-optimization-learning-and-inference-over",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/edge-based-wireless-communications-technologies-counter",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/electromagnetic-nanonetworks-chip-communication-wearable-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/electromagnetic-signal-and-information-theory-communications",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/exploiting-flexible-positioning-movable-and-pinching-antennas-next-generation-wireless-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/fluid-antenna-system-and-other-next-generation-reconfigurable",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/full-duplex-and-its-applications",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/future-wi-fi-and-wireless-technologies-unlicensed-spectra",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/human-centric-communication-and-networking-metaverse-over-5g",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/integrated-ground-air-space-wireless-networks-6g-mobile",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/integrated-sensing-and-communication",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/intelligent-blockchain-future-communications-and-networking",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/intelligent-communications-real-time-computer-vision-comm4cv",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/internet-things-home-health-monitoring",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/key-technologies-towards-standardization-6g-and-nextg",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/large-ai-models-future-wireless-communication-systems",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/latest-advances-optical-networks-5g-communications-and-beyond",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/leveraging-machine-learning-sdnnfv-based-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/machine-learning-communications-and-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/machine-learning-wireless-communication",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/massive-access-5g-and-beyond",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/millimeter-wave-networking",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/multi-functional-programmable-metasurfaces-6g-and-beyond",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/multi-tier-computing-next-generation-wireless-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/multimedia-economics-future-networks-theory-methods-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/multiple-antenna-technologies-beyond-5g",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-advanced-transceiver-technologies",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-multiple-access",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-optical-communications-and-networking",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/open-ran-new-paradigm-open-virtualized-programmable-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/positioning-and-sensing-over-wireless-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/private-and-covert-communications-fundamentals-methods-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/private-information-retrieval-private-coded-computing-over",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/quantum-internet-principles-protocols-and-architectures",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/rate-splitting-future-wireless-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/recent-advances-integrated-sensing-and-communications",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/rethinking-information-identification-representation-and",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/secure-communication-sensing-and-computation-future-intelligent",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/series-network",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/smart-data-pricing-next-generation-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/space-communications-new-frontiers-near-earth-deep-space",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/spatial-modulation-emerging-wireless-systems",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/terahertz-communications-and-networking",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/towards-open-and-intelligent-6g-ran-enabling-technologies-and-system-architectures",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/uav-communications-5g-and-beyond-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/ultra-reliable-low-latency-communications-wireless-networks",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/wireless-energy-transfer-solutions-sustainable-connectivity",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/wireless-networks-empowered-reconfigurable-intelligent-surfaces",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/xurllc-6g-next-generation-ultra-reliable-and-low-latency",
+    "comsoc.org/publications/journals/ieee-jsac/cfp/zero-trust-next-generation-networking",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/advanced-wireless-communication-technologies-satellite-terrestrial-integrated-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/advancements-6g-novel-results-testbeds-and-standardization",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/advances-6g-enabled-mission-critical-communication-networks-public-safety-emergency-response-and-resilient-operations",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/aerial-wireless-networks-drones-communications-and",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/ai-powered-wireless-emergency-communications-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/augmenting-uav-capabilities-industry-40",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/blockchain-enabled-collaborative-cognitive-communication",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/challenges-and-opportunities-metaverse-based-communication",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/collaborative-ai-edge-cloud-computing-and-applications",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/communication-inspired-artificial-intelligence-beyond-5g",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/convergence-advanced-generative-ai-and-digital-twin",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/cyber-forensics-emerging-technologies",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/deep-learning-future-wireless-communications",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/distributed-edge-learning-wireless-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/edge-intelligence-immersive-communications",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/emerging-modulation-techniques-towards-6g-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/emerging-technologies-enhanced-cooperative-integrated-sensing",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/enabling-technologies-smart-communication-and-networking-6g",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/fluid-antenna-systems-next-generation-wireless-communications",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/full-duplex-transceivers-future-networks-theory-and",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/generative-ai-and-large-language-models-enhanced-6g-wireless",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/industrial-communication-networks-icnets-industry-50",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/integrated-sensing-and-communications-multi-functional",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/intelligent-communication-and-perceptual-smart-city-towards",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/intelligent-covert-communications-next-generation-wireless",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/intelligent-internet-vehicular-communications-challenges",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/large-scale-wireless-powered-networks-backscatter",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/low-power-wide-area-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/machine-learning-optical-communications-and-networking",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/multi-function-ris-6g-models-design-and-future-directions",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/multimodal-and-multi-agent-systems-6g-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/non-orthogonal-multiple-access-5g-and-beyond",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/optical-wireless-communications",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/optimization-and-economics-fogedge-networks",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/orchestrating-computing-communication-and-agentic-ai-human-centric-wireless-systems",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/rate-splitting-and-multiple-access-techniques-6g",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/reconfigurable-holographic-mimo-surfaces-6g-wireless",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/reconfigurable-intelligent-surface-based-communications-6g",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/resilient-and-trustworthy-communications-6g-smart-wireless",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/resource-efficient-collaborative-deep-learning-over-b5g6g",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/security-and-privacy-transformative-technologies-5g-and",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/software-defined-networking-and-network-function",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/softwarization-and-intelligence-edge-computing",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/towards-artificial-intelligence-things-aiot-systems",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/trustworthy-ai-enabled-edge-computing-next-generation",
+    "comsoc.org/publications/journals/ieee-ojcoms/cfp/wireless-powered-communications-future-wireless-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/collaborative-intelligence-green-internet-things-6g-era",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/communications-and-computing-green-industrial-iot-and-smart",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/design-green-near-field-wireless-communication-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/edge-intelligence-sustainable-smart-environments",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/energy-efficiency-5g-wireless",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/energy-efficiency-internet-things",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/energy-efficient-distributed-ai-over-wireless-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/energy-efficient-reconfigurable-wireless-communication-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/green-communication-and-computing-technologies-6g-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/green-communication-and-networking-connected-and-autonomous",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/green-communications-and-networking-machine-intelligence-smart",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/green-internet-things-challenges-and-future-opportunities",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/green-open-radio-access-networks-architecture-challenges-0",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/integrated-sensing-and-communications-future-green-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/intelligent-reflecting-surface-green-communication-computing",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/rate-splitting-multiple-access-future-green-communication-networks",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/selected-papers-ieee-globecom20",
+    "comsoc.org/publications/journals/ieee-tgcn/cfp/unmanned-aerial-vehicle-uav-enabled-green-communications-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/5g-security-can-5g-be-verifiably-secure",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/5g-verticals-theory-practice-and-beyond",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/advanced-artificial-intelligence-zero-touch",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/advances-communication-public-safety",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/advancing-secure-communication-era-6g",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/advancing-societal-and-sustainability-goals",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/aerial-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/affective-computing-and-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/ai-communications-and-communications-ai",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/antenna-systems-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/applications-artificial-intelligence",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/channel-modeling-and-signal-processing",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/channel-models-and-measurements-5g",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/communication-services-and-solutions-smart",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/communication-technologies-efficient-edge",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/communication-technologies-robotics-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/crowd-management",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/cybersecurity-critical-infrastructure",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/data-sets-machine-learning-wireless",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/digital-divide-closing-gap",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/digital-twins-meet-artificial-intelligence",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/direct-satellite-device-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/e-work-and-remote-collaboration-current",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/emerging-communications-technologies-smart",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/essential-technology-mobile-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/evolution-telecom-business-economy-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/evolution-telecom-business-economy-policies",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/experimentation-large-scale-wireless",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/explainable-artificial-intelligence",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/extended-reality",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/federated-learning-cognitive-network",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/fluid-antennas-next-wave-mimo-evolution-6g",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/fog-services-and-enabling-technologies",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/future-internet-architectures-and-protocols",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/future-trends-fogedge-computing-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/generative-foundation-models-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/high-speed-copper-and-coaxial-broadband",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/information-centric-networking-security",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/integrated-non-terrestrial-and-terrestrial",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/integrated-sensing-and-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/integrating-sensing-communications-multi",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-sounds",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/interplay-digital-twin-and-6g-wireless",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/large-ai-models-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/location-awareness-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/low-altitude-wireless-networks-sensing",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/low-earth-orbit-satellites-enable-access",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/machine-learning-enabled-zero-touch",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/metaverse",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/mimo-evolutions-capacity-coverage",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/modern-railways-communications-systems-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/multi-sensory-human-bond-communication",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/nano-networking-nano-micro-and-macro-scale",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/near-field-mimo-technologies-towards-6g",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/net-zero-6g-networks-enabling-technologies",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/networking-technologies-combat-covid-19",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/networks-blockchain-enabled-applications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/networks-cyber-physical-systems-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/optical-wireless-space-6g-and-x-haul",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/quantum-enabled-ai-future-communications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/quest-information-centric-networking",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/radio-protocols-6g",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/reconfigurable-intelligent-surfaces-design",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/secure-wireless-communications-vehicle",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-communication-protocols-industrial",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/semantic-communications-transmission-beyond",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/serverless-mobile-computing-theory-practice",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/social-aware-communication-networks-and",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/techno-economic-analysis-0",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/techno-economic-analysis-telecommunications",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/telecommunication-and-network-engineering",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/thz-communications-catalyst-wireless-future",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/traffic-management-next-generation-networks",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/trans-industry-time-synchronization-smart",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/transport-layer-innovations-future-networks",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/web3",
+    "comsoc.org/publications/magazines/ieee-communications-magazine/cfp/wireless-energy-transfer-future-networks",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/3gpp-rel-19-features",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/5g-advanced",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/6g-sky-enhancing-connectivity-non",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/agentic-ai-secure-intelligent-and",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-radio-access-network",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-revolutionized-network-enhance",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ambient-internet-things",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/autonomous-networks-opportunities",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/collaborative-intelligence-agentic-non-terrestrial-networks",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/dawn-internet-identity-layer-and",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/drone-networking",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/emerging-security-technologies-6g",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/empowering-robotics-6g",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/evolution-5g-nr-mimo-standards",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/future-mobile-core",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/integrated-terrestrial-and-non",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/integrating-sensing-and",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/postquantum-cryptography-and",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/recent-and-future-evolution-wi-fi",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/reconfigurable-intelligent",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/secure-and-standardized-zero",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/security-and-ai-standardization",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/security-and-privacy",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/self-organizing-networks",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/semantic-communication-near-field-communication-and-integrated-sensing-and-communication-three-musketeers-integrated-terrestrial-and",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/semantic-communications-6g",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standardization-and-integration",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standardized-middleware",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standardizing-ai-native-6g-air-interface-protocols-coordination-and-integration",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standards-edge-enhanced",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standards-major-internet",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/time-sensitive-networking-0",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/toward-6g-ntn-v2x-architectures",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ultra-low-latency-and-reliable",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/waveforms-6g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/wireless-technologies-6g-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/5g-internet-things",
+    "comsoc.org/publications/magazines/ieee-network/cfp/6g-network-ai-architecture-customized-services-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/6g-non-terrestrial-networks-intelligent-iot-services",
+    "comsoc.org/publications/magazines/ieee-network/cfp/accelerating-large-multimodal-models-learning-and-inference-resource-constrained-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/advanced-networking-and-applications-metaverse-and-web-30",
+    "comsoc.org/publications/magazines/ieee-network/cfp/advancements-network-assisted-video-streaming-optimization",
+    "comsoc.org/publications/magazines/ieee-network/cfp/agentic-ai-next-generation-wireless-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-and-6g-convergence-energy-efficiency-perspective",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-empowered-cognitive-digital-twin-future-network-ecosystems",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-empowered-mobile-edge-computing-internet-vehicles",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-enabled-networking-technologies-tackling-epidemic",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-mobile-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-native-smart-radio-environments-6g-evolving-conventional",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ai-network-traffic-control",
+    "comsoc.org/publications/magazines/ieee-network/cfp/artificial-intelligence-empowered-future-connection",
+    "comsoc.org/publications/magazines/ieee-network/cfp/big-data-intelligent-networking",
+    "comsoc.org/publications/magazines/ieee-network/cfp/blockchain-and-ai-beyond-5g-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/blockchain-based-6g-mobile-network-and-service",
+    "comsoc.org/publications/magazines/ieee-network/cfp/blockchain-envisioned-drones-realizing-5g-enabled-flying",
+    "comsoc.org/publications/magazines/ieee-network/cfp/blockchains-scalable-iot-management-access-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/bridging-gap-between-industry-and-academia-networking",
+    "comsoc.org/publications/magazines/ieee-network/cfp/connected-and-autonomous-vehicles",
+    "comsoc.org/publications/magazines/ieee-network/cfp/connected-and-collaborative-iot-edge-cloud-continuum-6g-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/converged-computing-and-communications-distributed-cloud",
+    "comsoc.org/publications/magazines/ieee-network/cfp/cyber-physical-security-cloud-and-fog-hosted-industrial",
+    "comsoc.org/publications/magazines/ieee-network/cfp/cyber-security-based-artificial-intelligence-cyber-physical",
+    "comsoc.org/publications/magazines/ieee-network/cfp/cybersecurity-issues-and-challenges-internet-energy-ioe",
+    "comsoc.org/publications/magazines/ieee-network/cfp/deep-learning-models-and-techniques-security-and-privacy",
+    "comsoc.org/publications/magazines/ieee-network/cfp/deterministic-reliable-resilient-and-programmable-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/digital-twin-6g-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/edge-enabled-collaboration-between-large-scale-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/edge-intelligence-6g-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/edge-intelligence-industrial-internet-things",
+    "comsoc.org/publications/magazines/ieee-network/cfp/emerging-intelligent-systems-and-smart-computational",
+    "comsoc.org/publications/magazines/ieee-network/cfp/emerging-technologies-regarding-spectrum-usage-and-system",
+    "comsoc.org/publications/magazines/ieee-network/cfp/empowering-future-mobile-networks-large-models",
+    "comsoc.org/publications/magazines/ieee-network/cfp/enabling-networked-services-and-technologies-connected",
+    "comsoc.org/publications/magazines/ieee-network/cfp/federated-optimizations-and-networked-edge-intelligence",
+    "comsoc.org/publications/magazines/ieee-network/cfp/fluid-antenna-system-future-wireless-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/generative-ai-secure-communications-and-networking",
+    "comsoc.org/publications/magazines/ieee-network/cfp/goal-oriented-semantic-communication-and-networking",
+    "comsoc.org/publications/magazines/ieee-network/cfp/high-reliability-and-low-latency-communications-6g-network-isac-enabled-architectures-networking-and-services",
+    "comsoc.org/publications/magazines/ieee-network/cfp/intelligent-network-assisted-cognitive-computing-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/internet-robots",
+    "comsoc.org/publications/magazines/ieee-network/cfp/internet-things-smart-cities-technologies-and-applications",
+    "comsoc.org/publications/magazines/ieee-network/cfp/interplay-between-generative-ai-and-5g-advanced-toward-6g",
+    "comsoc.org/publications/magazines/ieee-network/cfp/interplay-between-machine-learning-and-networking-systems",
+    "comsoc.org/publications/magazines/ieee-network/cfp/interplay-between-machine-learning-and-networking-systems-0",
+    "comsoc.org/publications/magazines/ieee-network/cfp/large-ai-models-internet-everything",
+    "comsoc.org/publications/magazines/ieee-network/cfp/learning-based-edge-computing-services",
+    "comsoc.org/publications/magazines/ieee-network/cfp/licensed-and-unlicensed-spectrum-future-5gb5g-wireless",
+    "comsoc.org/publications/magazines/ieee-network/cfp/low-altitude-wireless-network",
+    "comsoc.org/publications/magazines/ieee-network/cfp/managing-next-generation-networks-intelligent-services-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/multi-function-reconfigurable-intelligent-and-holographic",
+    "comsoc.org/publications/magazines/ieee-network/cfp/native-artificial-intelligence-integrated-terrestrial-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/near-field-communications-challenges-and-opportunities",
+    "comsoc.org/publications/magazines/ieee-network/cfp/network-computing-emerging-trends-edge-cloud-continuum",
+    "comsoc.org/publications/magazines/ieee-network/cfp/network-digital-twin",
+    "comsoc.org/publications/magazines/ieee-network/cfp/networked-sensing-systems-sustainable-society",
+    "comsoc.org/publications/magazines/ieee-network/cfp/networking-challenges-and-opportunities-multi-user-xr-and",
+    "comsoc.org/publications/magazines/ieee-network/cfp/networking-technologies-harsh-environments",
+    "comsoc.org/publications/magazines/ieee-network/cfp/new-network-architectures-protocols-and-algorithms-time",
+    "comsoc.org/publications/magazines/ieee-network/cfp/new-network-architectures-protocols-and-technologies-6g",
+    "comsoc.org/publications/magazines/ieee-network/cfp/next-generation-multiple-access-6g",
+    "comsoc.org/publications/magazines/ieee-network/cfp/next-generation-optical-access-networks-support-super",
+    "comsoc.org/publications/magazines/ieee-network/cfp/private-blockchain-industrial-iot",
+    "comsoc.org/publications/magazines/ieee-network/cfp/quantum-ai-synergies-empowering-iot-network-resilience",
+    "comsoc.org/publications/magazines/ieee-network/cfp/quantum-communications-and-networking",
+    "comsoc.org/publications/magazines/ieee-network/cfp/recent-advances-security-and-privacy-future-intelligent",
+    "comsoc.org/publications/magazines/ieee-network/cfp/security-and-privacy-preserving-semantic-communication",
+    "comsoc.org/publications/magazines/ieee-network/cfp/security-assurance-intelligent-connected-vehicles",
+    "comsoc.org/publications/magazines/ieee-network/cfp/semantic-communications-6g-mobile-network-and-service",
+    "comsoc.org/publications/magazines/ieee-network/cfp/smart-community-networks-and-systems",
+    "comsoc.org/publications/magazines/ieee-network/cfp/space-and-terrestrial-integrated-network-emerging-research",
+    "comsoc.org/publications/magazines/ieee-network/cfp/space-information-networks-technological-challenges-design",
+    "comsoc.org/publications/magazines/ieee-network/cfp/tactile-internet-cyber-physical-continuum",
+    "comsoc.org/publications/magazines/ieee-network/cfp/trust-security-and-privacy-6g",
+    "comsoc.org/publications/magazines/ieee-network/cfp/trustworthy-and-intelligent-6g-mobile-networks",
+    "comsoc.org/publications/magazines/ieee-network/cfp/ubiquitous-iot-integrated-space-air-ground-and-ocean",
+    "comsoc.org/publications/magazines/ieee-network/cfp/zero-touch-networks-opportunities-challenges-and-potential",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/5g-testing-and-field-trials",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/5gb-remote-e-health",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/6g-local-area-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/6g-non-terrestrial-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/6g-paradigm-future-wireless-communications",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/6g-wireless-technologies-and-systems",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/advances-security-and-privacy-techniques",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/aerial-computing-drones-multi-access-edge",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/agentic-ai-enabled-networking-heterogeneous-unmanned-systems-low-altitude-environments",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/agentified-embodied-ai-mobile-edge-general-intelligence",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-driven-theory-technology-and-application",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-open-programmable-virtualized-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-powered-telco-network-automation-5g",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/artificial-intelligence-cognitive-wireless",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/artificial-intelligence-driven-fog-radio",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/artificial-intelligence-enabled-internet",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/blockchain-and-industry-40-resilient",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/challenges-and-novel-solutions-5g-network",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/coexistence-drone-and-terrestrial-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/cognitive-and-intelligent-internet-things",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/deep-learning-driven-secure-communication",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/digital-twins-and-pervasive-intelligence",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/edge-intelligence-beyond-5g-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/emerging-information-and-communication",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/emerging-visual-iot-technologies-future",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/empowering-sustainable-energy",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/end-edge-cloud-computing-power-network-large-and-small-ai-models",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/enhanced-fronthaul-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/full-duplex-communications-theory",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/future-communication-trends-towards",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/future-ehealth-applications-solutions-and",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/green-technologies-sustainable-metaverse",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/heterogeneous-robotic-systems-5g-and-0",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/heterogeneous-robotic-systems-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/holographic-meta-surfaces-6g",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/holographic-video-communications",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/integrated-sensing-and-communications-6g",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/integrating-uavs-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/intelligent-integrated-sensing-and-covert-transmission",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/intelligent-radio-when-artificial",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/intelligent-surfaces-5g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/intelligent-ultra-reliable-and-low-latency",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/large-ai-models-agentic-ai-toward-intelligent-6g-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/massive-machine-type-communications-iot",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/mobile-ai-generated-content-aigc-6g-era",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/movable-and-reconfigurable-antennas",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/multi-satellite-collaborative",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/next-evolution-waveforms-new-6g-and-beyond",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/orbit-computing-striding-era-space-centric-intelligence",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/quantum-communications-quantum-internet-and",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/quantum-technology-5g6g-wireless",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/recent-advances-optical-wireless",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/safeguarding-5g-and-beyond-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/security-and-privacy-wireless-internet",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/semantic-communications-metaverse",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/service-oriented-space-air-ground",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/smart-communication-protocols-and",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/smart-optimal-and-explainable-orchestration",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/space-information-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/spectrum-and-energy-efficient-wireless",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/stacked-intelligent-metasurface-empowered",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/sustainable-big-ai-model-wireless-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/task-oriented-communications-future",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/terahertz-communications-and-sensing-6g-and",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/toward-practical-low-altitude-economy",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/trustworthy-6g",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/unveiling-cosmic-connection-ais-pivotal",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/wireless-communications-over-near-field",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/wireless-endogenous-security-ai-native-next-generation-wireless-networks",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/wireless-information-forensics-and-security-6g-era-foundations-intelligence-and-emerging-applications",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/wireless-innovations-leveraging-semantic",
+    "comsoc.org/publications/magazines/ieee-wireless-communications/cfp/zero-trust-security-methods-wireless",
+    "nature.com/collections/hccfecfhcd"
+  ],
+  "retiredConferenceKeys": [
+    "blackseacom|2026",
+    "camad|2026",
+    "ccnc|2026",
+    "ciciccc|2026",
+    "cits|2026",
+    "cloudnet|2026",
+    "cns|2026",
+    "cscn|2026",
+    "fnwf|2026",
+    "healthcom|2026",
+    "hpsr|2026",
+    "is2|2026",
+    "isac|2026",
+    "iswcs|2026",
+    "iwqos|2026",
+    "lanman|2026",
+    "latincom|2026",
+    "mecom|2026",
+    "meditcom|2026",
+    "milcom|2026",
+    "mobicom|2026",
+    "mobihoc|2026",
+    "netsoft|2026",
+    "nfvsdn|2026",
+    "pimrc|2026",
+    "smartgridcomm|2026",
+    "vnc|2026",
+    "vtcfall|2026",
+    "vtcspring|2026",
+    "wfiot|2026"
+  ],
+  "sources": [
+    {
+      "name": "ACM CoNEXT",
+      "url": "https://conferences.sigcomm.org/co-next/2027/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "2028: HTTP 404"
+    },
+    {
+      "name": "ACM MobiCom",
+      "url": "https://www.sigmobile.org/mobicom/2027/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 2,
+      "message": "2028: HTTP 404"
+    },
+    {
+      "name": "ACM MobiHoc",
+      "url": "https://www.sigmobile.org/mobihoc/2027/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1,
+      "message": "2027: HTTP 404; 2028: HTTP 404"
+    },
+    {
+      "name": "Applied System Innovation",
+      "url": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Computer Communications",
+      "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Computer Networks",
+      "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "IEEE CCNC",
+      "url": "https://ccnc2027.ieee-ccnc.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1,
+      "message": "2028: HTTP 401"
+    },
+    {
+      "name": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "IEEE Communications Society",
+      "url": "https://www.comsoc.org/conferences-events/search",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 49,
+      "message": "https://hpsr2027.ieee-hpsr.org/authors/call-papers: HTTP 404; https://icmlcn2027.ieee-icmlcn.org/authors/call-papers: HTTP 404; https://dyspan2027.ieee-dyspan.org/authors/call-papers: HTTP 404; https://secon2027.ieee-secon.org/authors/call-papers: HTTP 404; https://globecom2026.ieee-globecom.org/node/4411: HTTP 403"
+    },
+    {
+      "name": "IEEE Communications Standards Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "IEEE GLOBECOM",
+      "url": "https://globecom2027.ieee-globecom.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "2027: HTTP 401; 2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "name": "IEEE ICC",
+      "url": "https://icc2027.ieee-icc.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "2028: HTTP 401"
+    },
+    {
+      "name": "IEEE INFOCOM",
+      "url": "https://infocom2027.ieee-infocom.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "name": "IEEE ISIT 2027",
+      "url": "https://2027.ieee-isit.org/",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1
+    },
+    {
+      "name": "IEEE JSAC",
+      "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "IEEE OJ-COMS",
+      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1
+    },
+    {
+      "name": "IEEE PIMRC",
+      "url": "https://pimrc2027.ieee-pimrc.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1,
+      "message": "2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "name": "IEEE TGCN",
+      "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "IEEE VTC Fall",
+      "url": "https://events.vtsociety.org/vtc2027-fall/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 2,
+      "message": "2028: HTTP 404"
+    },
+    {
+      "name": "IEEE VTC Spring",
+      "url": "https://events.vtsociety.org/vtc2027-spring/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 2,
+      "message": "2028: HTTP 404"
+    },
+    {
+      "name": "IEEE WCNC",
+      "url": "https://wcnc2027.ieee-wcnc.org/",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1,
+      "message": "2028: HTTP 401"
+    },
+    {
+      "name": "IEEE Wireless Communications",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "MDPI Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues?search=wireless",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "MDPI Sensors",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues?search=wireless",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Sensors",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "Sensors — Communications",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
+      "status": "error",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0,
+      "message": "HTTP 403"
+    },
+    {
+      "name": "WiOpt 2027",
+      "url": "https://wiopt2027.github.io/",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 1
+    },
+    {
+      "name": "npj Wireless Technology",
+      "url": "https://www.nature.com/npjwireltech/collections?type=collection",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 0
+    },
+    {
+      "name": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/npjwireltech/collections?type=collection&page=2",
+      "status": "ok",
+      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "recordsFound": 2
+    }
+  ],
+  "stats": {
+    "conferences": 28,
+    "specialIssues": 8,
+    "sourcesOk": 11,
+    "sourcesFailed": 21,
+    "requests": 198
+  },
+  "coverage": {
+    "mode": "official-source-registry",
+    "allInternet": false,
+    "keywords": [
+      "IEEE 802.11",
+      "WLAN",
+      "Wireless LAN",
+      "Wi-Fi"
+    ],
+    "dateOnlyExpiryTimezone": "UTC-12:00",
+    "note": "등록된 공식 학회·출판사 페이지를 정기 수집합니다. 접근 제한·PDF 전용·구조 변경 페이지는 누락될 수 있으며 실패 시 이전 확인 자료를 유지합니다."
+  }
+}

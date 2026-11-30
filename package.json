@@ -1,0 +1,13 @@
+{
+  "name": "signal-research-lists",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Communications conferences and WLAN journal calls for papers",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tooling/build.mjs",
+    "preview": "node tooling/preview.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

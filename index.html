@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c35">
+  <meta name="description" content="국제 통신 학회 일정과 IEEE 802.11·무선랜 관련 저널 Special Issue의 논문 제출 마감을 한곳에서 확인하세요.">
+  <title>SIGNAL — 통신 연구 일정</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="SIGNAL 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h4l4-10 6 19 5-16 3 7h4"/></svg><span>SIGNAL<span class="brand-caption">통신 연구 일정</span></span></a>
+      <a class="repo-link" href="https://github.com/jhan-ai/lists" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <div class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow">COMMUNICATIONS RESEARCH CALENDAR</p>
+        <h1>연구의 다음 기회,<br><span>한눈에.</span></h1>
+        <p class="hero-description">국제 통신 학회부터 무선랜 Special Issue까지.<br class="desktop-break"> 연구에 필요한 일정과 제출 마감을 모았습니다.</p>
+      </div>
+      <div class="overview" aria-label="일정 현황">
+        <div class="stat"><span class="stat-number" id="conference-count">—</span><span class="stat-label">다가오는 학회</span></div>
+        <div class="stat"><span class="stat-number" id="issue-count">—</span><span class="stat-label">모집 중 Special Issue</span></div>
+        <div class="stat stat-deadline"><span class="stat-number" id="soon-count">—</span><span class="stat-label">30일 이내 논문 마감</span></div>
+      </div>
+    </div>
+    <div class="shell hero-footer"><span class="live-mark"><span aria-hidden="true"></span>매일 자동 수집</span><span>공식 출처 기반 · 종료된 일정 자동 숨김</span></div>
+  </header>
+
+  <main id="main" class="shell main-content">
+    <div class="section-top">
+      <div class="tabs" role="tablist" aria-label="일정 종류">
+        <button class="tab active" id="conference-tab" role="tab" aria-selected="true" aria-controls="results-panel" data-view="conferences">국제 학회 <span id="conference-tab-count">0</span></button>
+        <button class="tab" id="issue-tab" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1" data-view="specialIssues">WLAN Special Issues <span id="issue-tab-count">0</span></button>
+      </div>
+      <div class="updated" id="updated-at">일정을 불러오는 중</div>
+    </div>
+
+    <section class="workspace" aria-label="일정 검색 및 목록">
+      <div class="toolbar">
+        <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">일정 검색</span><input id="search" type="search" placeholder="학회명, 장소, 키워드 검색" autocomplete="off"></label>
+        <div class="toolbar-options">
+          <label class="check-field" id="open-filter-label"><input id="open-only" type="checkbox"><span>논문 제출 가능한 학회만</span></label>
+          <label class="sort-field"><span class="sr-only">정렬 기준</span><select id="sort"><option value="deadline">제출 마감순</option><option value="date">개최일순</option><option value="name">이름순</option></select></label>
+        </div>
+      </div>
+      <div class="results-meta"><p id="results-summary" aria-live="polite">최신 일정을 확인하고 있습니다.</p><span id="view-description">학회 종료일까지 표시됩니다</span></div>
+      <div id="results-panel" role="tabpanel" aria-labelledby="conference-tab" tabindex="0">
+        <div class="list-heading" aria-hidden="true"><span>학회</span><span>개최 일정 · 장소</span><span>제출 일정</span></div>
+        <div id="results" aria-busy="true"><div class="loading-state"><span class="spinner" aria-hidden="true"></span><p>연구 일정을 불러오고 있습니다.</p></div></div>
+      </div>
+    </section>
+
+    <div class="information-row">
+      <div class="date-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p>날짜는 공식 공지 기준입니다. 시간대가 없는 일정은 AoE(UTC−12) 하루가 끝난 뒤 숨깁니다. 제출 전 공식 페이지에서 최종 마감을 확인하세요.</p></div>
+      <button type="button" class="text-button" id="refresh-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>최신 데이터 다시 읽기</button>
+    </div>
+
+    <details class="source-details" id="source-details">
+      <summary><span>수집 상태 및 출처</span><span id="source-summary">확인 중</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="source-content"><p id="collection-note">정기 수집 결과와 출처를 확인할 수 있습니다.</p><ul id="source-list"></ul></div>
+    </details>
+  </main>
+  <footer class="shell footer"><span class="footer-brand">SIGNAL <span>통신 연구자를 위한 일정 모음</span></span><span>IEEE 802.11 · Wireless LAN · Wi-Fi</span></footer>
+  <noscript><div class="noscript-message">일정을 표시하려면 JavaScript를 켜 주세요. <a href="./data/catalog.json">원본 일정 데이터 보기</a></div></noscript>
+</body>
+</html>

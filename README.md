@@ -1,0 +1,54 @@
+# SIGNAL · 통신 연구 일정
+
+[홈페이지](https://jhan-ai.github.io/lists/) · [수집·배포 실행 기록](https://github.com/jhan-ai/lists/actions)
+
+국제 통신·네트워크 학회와 WLAN 관련 저널 Special Issue / Collection을 한곳에서 확인하는 정적 웹사이트입니다. GitHub Pages와 GitHub Actions로 운영하며 별도 서버나 유료 API 키가 필요하지 않습니다.
+
+## 제공 기능
+
+- **국제 학회**: 학회명, 개최 장소, 개최 기간, 발표된 제출 마감, 공식 출처. 제출 마감 이후에도 학회 종료일까지 표시합니다.
+- **WLAN Special Issues**: CFP 모집 범위에 IEEE 802.11, WLAN, wireless LAN, Wi-Fi가 명시된 특집·컬렉션. 신규 논문 제출 마감이 지나면 숨깁니다.
+- 검색, 마감순·개최일순 정렬, 제출 가능한 학회 필터, 모바일 화면, 수집 상태와 확인 시각.
+- 매일 **09:17 한국시간**에 공식 출처를 수집하고 `data/catalog.json`을 갱신한 뒤 재배포합니다. GitHub 예약 작업은 지연될 수 있습니다.
+- 방문 중인 페이지에서도 주기적으로 만료 여부를 재계산합니다. 날짜만 발표된 일정은 AoE(UTC−12)의 해당 날짜가 끝날 때까지 유지하며, 원문에 없는 시각·시간대를 추정해 공지하지 않습니다.
+
+## 자동 수집의 범위와 정확성
+
+`config/`에 등록된 공식 학회 일정과 출판사의 CFP 목록에서 새 항목을 찾아 상세 페이지를 확인합니다. 초기 확인 자료는 `data/seed.json`, 근거와 제외 사유는 `data/research-notes.json`에 있습니다. 통신 분야 전체를 빠짐없이 검색하는 서비스는 아닙니다. 새 출판사·학회는 수집 소스에 추가할 수 있습니다.
+
+출판사 페이지가 접근을 차단하거나 구조를 바꾸면 자동 확인이 실패할 수 있습니다. 이때 기존 확인 자료를 보존하고 수집 상태를 공개합니다. 마감 연장, 복수 제출 라운드, 아직 발표되지 않은 일정은 원문 확인이 필요합니다. 특집 제목이 WLAN 전용이 아니더라도 **모집 주제에 WLAN이 명시된 특집**을 포함하며, 단순히 편집자 소개에 Wi-Fi가 등장하는 경우는 포함하지 않습니다. 최종 원고·수정 원고 마감을 신규 논문 제출 마감으로 사용하지 않습니다.
+
+## GitHub Pages 배포
+
+저장소는 `jhan-ai/lists`, 기본 브랜치는 `main`입니다.
+
+1. 저장소 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+2. `.github/workflows/update-and-deploy.yml`이 포함된 소스를 `main`에 올립니다.
+3. **Actions → Refresh research lists and deploy Pages**에서 실행 결과를 확인합니다. 수동 실행은 **Run workflow**를 사용합니다.
+4. 배포 성공 후 `https://jhan-ai.github.io/lists/`에서 확인합니다.
+
+워크플로는 `contents: write`로 갱신 데이터를 저장하고, 배포 단계는 `pages: write` 및 `id-token: write`를 사용합니다. 테스트·수집·정적 빌드 후 동일 실행 안에서 Pages에 배포합니다. 데이터 저장 커밋으로 다음 예약 작업이 사용할 이전 수집 결과를 보존합니다. 저장소 규칙이 봇의 `main` 쓰기를 막는 경우 워크플로 실행 기록에 오류가 표시됩니다.
+
+## 로컬 실행
+
+Python 3.12 이상, Node.js 20 이상을 사용합니다.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -p 'test_*.py'
+node --test tests/*.test.mjs
+python scripts/update_data.py
+node tooling/build.mjs
+node tooling/preview.mjs
+```
+
+브라우저에서 `http://127.0.0.1:4173/lists/`를 엽니다. `dist/`에는 홈페이지와 필요한 정적 파일만 들어갑니다. 소스, 테스트, 수집 설정, 로컬 패키지는 배포 산출물에서 제외됩니다.
+
+## 유지보수
+
+- 새로운 소스: `config/`의 수집 목록을 변경합니다. 각 사이트 구조에 맞는 파서가 필요한 경우 `scripts/update_data.py`와 테스트를 함께 수정합니다.
+- 공식 확인 자료 보완: `data/seed.json`에 실제 공식 출처와 날짜를 기록합니다. 임의로 연간 날짜를 복사하지 않습니다.
+- 수집 오류: 홈페이지의 출처 상태와 Actions 로그를 확인합니다. 개별 출처 오류 때문에 기존 목록 전체를 지우지 않습니다.
+- 예약 실행: GitHub 운영 정책에 따라 예약이 지연되거나 비활성화될 수 있습니다. `data/catalog.json`의 갱신 시각과 Actions 탭에서 정상 작동을 확인할 수 있습니다.
+
+공식 배포 문서: [GitHub Pages 사용자 정의 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [GitHub Actions 예약 실행](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).

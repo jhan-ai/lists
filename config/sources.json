@@ -1,0 +1,33 @@
+{
+  "conferenceDirectories": [
+    {"name": "IEEE Communications Society", "url": "https://www.comsoc.org/conferences-events/search", "kind": "comsoc", "maxPages": 4}
+  ],
+  "conferenceSeries": [
+    {"name":"IEEE ICC","url":"https://icc{year}.ieee-icc.org/"},
+    {"name":"IEEE GLOBECOM","url":"https://globecom{year}.ieee-globecom.org/"},
+    {"name":"IEEE WCNC","url":"https://wcnc{year}.ieee-wcnc.org/"},
+    {"name":"IEEE INFOCOM","url":"https://infocom{year}.ieee-infocom.org/"},
+    {"name":"IEEE CCNC","url":"https://ccnc{year}.ieee-ccnc.org/"},
+    {"name":"IEEE PIMRC","url":"https://pimrc{year}.ieee-pimrc.org/"},
+    {"name":"IEEE VTC Spring","url":"https://events.vtsociety.org/vtc{year}-spring/"},
+    {"name":"IEEE VTC Fall","url":"https://events.vtsociety.org/vtc{year}-fall/"},
+    {"name":"ACM MobiCom","url":"https://www.sigmobile.org/mobicom/{year}/"},
+    {"name":"ACM MobiHoc","url":"https://www.sigmobile.org/mobihoc/{year}/"},
+    {"name":"ACM CoNEXT","url":"https://conferences.sigcomm.org/co-next/{year}/"}
+  ],
+  "journalDirectories": [
+    {"name":"IEEE JSAC", "journal":"IEEE Journal on Selected Areas in Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-jsac/cfp"},
+    {"name":"IEEE OJ-COMS", "journal":"IEEE Open Journal of the Communications Society", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp"},
+    {"name":"IEEE Wireless Communications", "journal":"IEEE Wireless Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp"},
+    {"name":"IEEE Communications Magazine", "journal":"IEEE Communications Magazine", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"},
+    {"name":"IEEE Network", "journal":"IEEE Network", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-network/cfp"},
+    {"name":"IEEE Communications Standards Magazine", "journal":"IEEE Communications Standards Magazine", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp"},
+    {"name":"IEEE TGCN", "journal":"IEEE Transactions on Green Communications and Networking", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-tgcn/cfp"},
+    {"name":"Computer Networks", "journal":"Computer Networks", "publisher":"Elsevier", "kind":"generic", "url":"https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers"},
+    {"name":"Computer Communications", "journal":"Computer Communications", "publisher":"Elsevier", "kind":"generic", "url":"https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers"},
+    {"name":"MDPI Sensors", "journal":"Sensors", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/sensors/special_issues?search=wireless"},
+    {"name":"MDPI Electronics", "journal":"Electronics", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/electronics/special_issues?search=wireless"},
+    {"name":"npj Wireless Technology", "journal":"npj Wireless Technology", "publisher":"Springer Nature", "kind":"generic", "url":"https://www.nature.com/npjwireltech/collections?type=collection"},
+    {"name":"npj Wireless Technology (page 2)", "journal":"npj Wireless Technology", "publisher":"Springer Nature", "kind":"generic", "url":"https://www.nature.com/npjwireltech/collections?type=collection&page=2"}
+  ]
+}

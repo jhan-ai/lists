@@ -1,0 +1,446 @@
+{
+  "asOf": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "method": "Official society, conference and publisher pages checked using the web search/open tools. When direct publisher access was blocked, indexed text from the exact official publisher URL was used. No third-party tracker dates were copied into seed data.",
+  "scope": "Seed set of confirmed upcoming communications/networking conferences and journal special issues or guest-edited collections whose CFP scope explicitly includes Wi-Fi, IEEE 802.11 or WLAN. This is not a comprehensive index of every conference or journal.",
+  "conferenceEvidence": [
+    {
+      "id": "globecom-2026",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2026",
+      "eventDates": [
+        "2026-12-07",
+        "2026-12-11"
+      ],
+      "location": "Macau, China",
+      "deadlines": [],
+      "caveat": "개최 일정은 공식 ComSoc 공지에서 확인했습니다. 제출 마감의 최신 공식 근거를 확보하지 못했습니다."
+    },
+    {
+      "id": "ccnc-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-2027",
+      "eventDates": [
+        "2027-01-09",
+        "2027-01-12"
+      ],
+      "location": "Las Vegas, Nevada, USA",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-07-01"
+        }
+      ],
+      "caveat": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요."
+    },
+    {
+      "id": "vcc-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+      "eventDates": [
+        "2027-03-02",
+        "2027-03-04"
+      ],
+      "location": "Online",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "wcnc-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-wireless-communications-and-networking-conference-2027",
+      "eventDates": [
+        "2027-04-05",
+        "2027-04-08"
+      ],
+      "location": "Panamá, Panama",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-09-15"
+        }
+      ],
+      "caveat": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요."
+    },
+    {
+      "id": "wiopt-2027",
+      "sourceUrl": "https://wiopt2027.github.io/cfp.html",
+      "eventDates": [
+        "2027-04-19",
+        "2027-04-23"
+      ],
+      "location": "Sophia Antipolis, France",
+      "deadlines": [
+        {
+          "label": "논문 등록·제출",
+          "date": "2027-01-11",
+          "timezone": "AoE"
+        },
+        {
+          "label": "최종 원고",
+          "date": "2027-03-15",
+          "timezone": "AoE"
+        }
+      ],
+      "additionalSources": [
+        "https://www.itsoc.org/news-events/upcoming-events"
+      ],
+      "explanation": "Official CFP identifies workshop and main-conference dates; IEEE Information Theory Society calendar confirms Sophia Antipolis venue.",
+      "caveat": "4월 19일 워크숍, 4월 20–23일 본 학회."
+    },
+    {
+      "id": "secon-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-sensing-communication-and-networking-2027",
+      "eventDates": [
+        "2027-05-05",
+        "2027-05-07"
+      ],
+      "location": "Lisbon, Portugal",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "ctw-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-communication-theory-workshop-2027",
+      "eventDates": [
+        "2027-05-09",
+        "2027-05-12"
+      ],
+      "location": "Jeju, South Korea",
+      "deadlines": [
+        {
+          "label": "Extended abstract",
+          "date": "2027-03-13"
+        }
+      ]
+    },
+    {
+      "id": "noms-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieeeifip-network-operations-and-management-symposium-2027",
+      "eventDates": [
+        "2027-05-10",
+        "2027-05-14"
+      ],
+      "location": "Montreal, Quebec, Canada",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "id": "dyspan-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-symposium-dynamic-spectrum-access-networks-2027",
+      "eventDates": [
+        "2027-05-17",
+        "2027-05-20"
+      ],
+      "location": "Ottawa, Ontario, Canada",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "infocom-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-2027",
+      "eventDates": [
+        "2027-05-24",
+        "2027-05-27"
+      ],
+      "location": "Honolulu, Hawaii, USA",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "id": "icc-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
+      "eventDates": [
+        "2027-05-30",
+        "2027-06-03"
+      ],
+      "location": "Washington, DC, USA",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-10-02"
+        }
+      ],
+      "caveat": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요."
+    },
+    {
+      "id": "icmlcn-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-machine-learning-communication-and-networking-2027",
+      "eventDates": [
+        "2027-06-14",
+        "2027-06-16"
+      ],
+      "location": "Paris, France",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "hpsr-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-high-performance-switching-and-routing-2027",
+      "eventDates": [
+        "2027-06-15",
+        "2027-06-18"
+      ],
+      "location": "Paris, France",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "vtc-spring-2027",
+      "sourceUrl": "https://vtsociety.org/post/announcement/vtc2027-spring-call-submissions-0",
+      "eventDates": [
+        "2027-06-20",
+        "2027-06-23"
+      ],
+      "location": "Hamburg, Germany",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2026-10-14"
+        },
+        {
+          "label": "CMP-FMC 워크숍 논문",
+          "date": "2026-12-20",
+          "sourceUrl": "https://vtsociety.org/workshop-channel-modeling-and-propagation-from-measurements-to-digital-twins"
+        }
+      ],
+      "caveat": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다."
+    },
+    {
+      "id": "isit-2027",
+      "sourceUrl": "https://2027.ieee-isit.org/",
+      "eventDates": [
+        "2027-06-27",
+        "2027-07-02"
+      ],
+      "location": "Sorrento, Italy",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2027-01-10",
+          "timezone": "AoE"
+        },
+        {
+          "label": "튜토리얼 제안",
+          "date": "2027-02-26"
+        },
+        {
+          "label": "최종 원고",
+          "date": "2027-04-17",
+          "timezone": "AoE"
+        }
+      ]
+    },
+    {
+      "id": "pimrc-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-symposium-personal-indoor-and-mobile-radio-communications-2027",
+      "eventDates": [
+        "2027-09-07",
+        "2027-09-10"
+      ],
+      "location": "Lisbon, Portugal",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2027-03-12"
+        }
+      ]
+    },
+    {
+      "id": "vtc-fall-2027",
+      "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/",
+      "eventDates": [
+        "2027-09-27",
+        "2027-09-30"
+      ],
+      "location": "Osaka, Japan",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2027-02-01"
+        },
+        {
+          "label": "워크숍 제안",
+          "date": "2027-01-25"
+        },
+        {
+          "label": "튜토리얼 제안",
+          "date": "2027-03-03"
+        }
+      ]
+    },
+    {
+      "id": "mobicom-2027",
+      "sourceUrl": "https://sigmobile.org/mobicom/2027/cfp.html",
+      "eventDates": [
+        "2027-10-18",
+        "2027-10-22"
+      ],
+      "location": "Athens, Greece",
+      "deadlines": [
+        {
+          "label": "Summer 초록 등록",
+          "date": "2026-08-26",
+          "timezone": "AoE"
+        },
+        {
+          "label": "Summer 논문 제출",
+          "date": "2026-09-02",
+          "timezone": "AoE"
+        }
+      ],
+      "additionalSources": [
+        "https://www.sigmobile.org/mobicom/2027/"
+      ],
+      "explanation": "Main site confirms Athens; official CFP has Summer dates and leaves Winter dates TBD.",
+      "caveat": "Winter round 제출 마감은 아직 TBD입니다."
+    },
+    {
+      "id": "smartgridcomm-2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
+      "eventDates": [
+        "2027-10-25",
+        "2027-10-28"
+      ],
+      "location": "Tokyo, Japan",
+      "deadlines": [
+        {
+          "label": "논문 제출",
+          "date": "2027-03-31"
+        }
+      ]
+    }
+  ],
+  "specialIssueEvidence": [
+    {
+      "id": "ojcoms-dtn-6g-2026",
+      "sourceUrl": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
+      "deadline": "2026-12-31",
+      "matchEvidence": "CFP scope explicitly welcomes DTN convergence layers connecting Wi-Fi to 5G/6G, low-power networks and non-terrestrial systems.",
+      "relevance": "included topic"
+    },
+    {
+      "id": "sensors-channel-modeling-2027",
+      "sourceUrl": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
+      "deadline": "2027-01-31",
+      "matchEvidence": "CFP calls for channel measurement, standards and modeling for both Wi-Fi and 6G systems.",
+      "relevance": "included topic"
+    },
+    {
+      "id": "npj-wifi8-beyond-2027",
+      "sourceUrl": "https://www.nature.com/collections/iijfcheceh/collection-policies",
+      "deadline": "2027-02-15",
+      "matchEvidence": "Collection focuses on next-generation Wi-Fi and explicitly lists IEEE 802.11bn, 802.11bf, 802.11bq, 802.11az and 802.11bk.",
+      "relevance": "dedicated WLAN collection",
+      "accessNote": "Nature open request redirects to its identity service; indexed official collection policies give status Open and deadline. Publisher collection directory corroborates open status.",
+      "additionalSources": [
+        "https://www.nature.com/npjwireltech/collections?page=2",
+        "https://grouper.ieee.org/groups/802/11/email/stds-802-11/msg09045.html"
+      ]
+    },
+    {
+      "id": "electronics-wireless-transmission-2027",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
+      "deadline": "2027-02-15",
+      "matchEvidence": "Scope includes Wi-Fi alongside cellular, satellite and wireless sensor networks.",
+      "relevance": "included topic"
+    },
+    {
+      "id": "asi-smart-infrastructure-2027",
+      "sourceUrl": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
+      "deadline": "2027-02-20",
+      "matchEvidence": "Requested contributions explicitly include Wi-Fi 6/7 connectivity for industrial sites and smart buildings.",
+      "relevance": "included topic"
+    },
+    {
+      "id": "electronics-smart-iot-2027",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
+      "deadline": "2027-04-15",
+      "matchEvidence": "Special issue description names Wi-Fi 7 as one of the advanced wireless systems supporting smart IoT.",
+      "relevance": "included topic"
+    },
+    {
+      "id": "sensors-indoor-localization-2027",
+      "sourceUrl": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "deadline": "2027-04-30",
+      "matchEvidence": "CFP names Wi-Fi among localization technologies and includes Wi-Fi localization in the keyword list.",
+      "relevance": "included topic"
+    }
+  ],
+  "omitted": [
+    {
+      "name": "IEEE NetSoft 2027",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-network-softwarization-2027",
+      "reason": "Official record title and paper deadline say 2027 but event range says 28 June–2 July 2026. Omitted rather than silently guessing the corrected year."
+    },
+    {
+      "name": "IEEE GLOBECOM 2027",
+      "sourceUrl": "https://www.comsoc.org/about/board-governors/board-governors-2026/board-governors-meetings",
+      "reason": "Society meeting schedule mentions Abu Dhabi in December 2027, but this is not a verified conference date range. No conference event dates inferred from a governance meeting."
+    },
+    {
+      "name": "The Future of Wi-Fi and Wireless Technologies in Unlicensed Spectra",
+      "sourceUrl": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
+      "reason": "Official JSAC CFP directory marks submission Closed; old publication date must not be used as an open submission deadline."
+    },
+    {
+      "name": "Standardized Middleware for Deterministic Wireless Connectivity in Industry 4.0",
+      "sourceUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/standardized-middleware",
+      "reason": "Initial submission deadline is 2026-08-01 and has passed. Final-manuscript deadline in December is not a new-submission opportunity."
+    },
+    {
+      "name": "Advanced and Intelligent Industrial IoT Systems for Industry 5.0",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/t4897zehpl",
+      "reason": "Search result Wi-Fi/IEEE 802.11 hits were in a guest editor biography; excluded without explicit topical CFP evidence."
+    },
+    {
+      "name": "Advances in Intelligent Wireless Networks",
+      "sourceUrl": "https://www.mdpi.com/journal/applsci/special_issues/ROS190I6G3",
+      "reason": "Search result Wi-Fi hit was in a guest editor biography; excluded without explicit topical CFP evidence."
+    }
+  ],
+  "qualityNotes": [
+    "Some ComSoc directory deadlines can lag the conference's own extension announcements. ICC, WCNC and CCNC seed records label this caveat. Secondary trackers suggested later dates but direct official corroboration could not be retrieved; those dates were not imported.",
+    "A deadline with no published timezone is stored as a date without invented timezone. Only explicit AoE evidence is labeled AoE.",
+    "A missing paper deadline is represented by an empty deadlines array, not an inferred annual date.",
+    "Special-issue inclusion checks the call's scientific scope, not guest editor interests, references, navigation, or publication-date metadata."
+  ],
+  "usefulDiscoverySources": [
+    "https://www.comsoc.org/conferences-events",
+    "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
+    "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp",
+    "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+    "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+    "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+    "https://www.nature.com/npjwireltech/collections?type=collection",
+    "https://www.nature.com/npjwireltech/collections?page=2",
+    "https://www.mdpi.com/journal/sensors/special_issues",
+    "https://www.mdpi.com/journal/electronics/special_issues",
+    "https://www.mdpi.com/journal/asi/special_issues",
+    "https://www.itsoc.org/news-events/upcoming-events"
+  ]
+}
