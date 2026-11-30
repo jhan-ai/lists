@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T13:44:26.762324Z",
+  "generatedAt": "2026-11-30T13:44:45.482284Z",
   "lastSuccessfulUpdate": null,
-  "lastPartialUpdate": "2026-11-30T13:44:26.762324Z",
+  "lastPartialUpdate": "2026-11-30T13:44:45.482284Z",
   "conferences": [
     {
       "id": "conf-ieee-hk6gws-2026",
@@ -17,9 +17,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "stale": true
+      "stale": false
     },
     {
       "id": "globecom-2026",
@@ -36,16 +36,22 @@
           "date": "2026-03-01",
           "sourceUrl": "https://globecom2026.ieee-globecom.org/",
           "timezone": "Unspecified"
+        },
+        {
+          "label": "Paper submission",
+          "date": "2026-05-03",
+          "sourceUrl": "https://globecom2026.ieee-globecom.org/",
+          "timezone": "Unspecified"
         }
       ],
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "개최 일정은 공식 ComSoc 공지에서 확인했습니다. 제출 마감의 최신 공식 근거를 확보하지 못했습니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-commnet-2026",
@@ -60,9 +66,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "stale": true
+      "stale": false
     },
     {
       "id": "conf-ieee-ants-2026",
@@ -84,16 +90,16 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "ccnc-2027",
       "acronym": "IEEE CCNC 2027",
-      "name": "IEEE Consumer Communications and Networking Conference",
-      "location": "Las Vegas, Nevada, USA",
+      "name": "IEEE Consumer Communications and Networking Conference 2027",
+      "location": "Las Vegas, Nevada, United States",
       "startDate": "2027-01-09",
       "endDate": "2027-01-12",
       "url": "https://ccnc2027.ieee-ccnc.org/",
@@ -107,43 +113,43 @@
         }
       ],
       "topics": [
-        "Consumer communications",
-        "Networking"
+        "Communications"
       ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z"
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "dateStatus": "confirmed"
     },
     {
       "id": "vcc-2027",
       "acronym": "IEEE VCC 2027",
-      "name": "IEEE Virtual Conference on Communications",
+      "name": "IEEE Virtual Conference on Communications 2027",
       "location": "Online",
       "startDate": "2027-03-02",
       "endDate": "2027-03-04",
-      "url": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+      "url": "https://vcc2027.ieee-vcc.org/",
       "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
       "deadlines": [
         {
           "label": "Paper submission",
-          "date": "2026-11-06",
-          "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-virtual-conference-communications-2027",
+          "date": "2026-11-27",
+          "sourceUrl": "https://vcc2027.ieee-vcc.org/",
           "timezone": "Unspecified"
         }
       ],
       "topics": [
-        "Communications",
-        "Networking"
+        "Communications"
       ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false,
+      "dateStatus": "confirmed"
     },
     {
       "id": "wcnc-2027",
       "acronym": "IEEE WCNC 2027",
-      "name": "IEEE Wireless Communications and Networking Conference",
+      "name": "IEEE Wireless Communications and Networking Conference 2027",
       "location": "Panamá, Panama",
       "startDate": "2027-04-05",
       "endDate": "2027-04-08",
@@ -170,13 +176,13 @@
         }
       ],
       "topics": [
-        "Wireless",
-        "Networking"
+        "Communications"
       ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": false
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false,
+      "dateStatus": "confirmed"
     },
     {
       "id": "wiopt-2027",
@@ -211,10 +217,10 @@
         "Optimization",
         "Networking"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "4월 19일 워크숍, 4월 20–23일 본 학회.",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-ieee-latiniot-2027",
@@ -229,7 +235,7 @@
         {
           "label": "Paper submission",
           "date": "2026-12-20",
-          "sourceUrl": "https://latiniot2027.iot.ieee.org/call-papers",
+          "sourceUrl": "https://latiniot2027.iot.ieee.org/",
           "timezone": "Unspecified"
         },
         {
@@ -242,10 +248,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "secon-2027",
@@ -279,10 +285,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "ctw-2027",
@@ -304,10 +310,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "noms-2027",
@@ -329,10 +335,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-ieee-vnc-2027",
@@ -360,10 +366,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "dyspan-2027",
@@ -385,10 +391,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "infocom-2027",
@@ -416,16 +422,16 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "icc-2027",
       "acronym": "IEEE ICC 2027",
-      "name": "IEEE International Conference on Communications",
-      "location": "Washington, DC, USA",
+      "name": "IEEE International Conference on Communications 2027",
+      "location": "Washington, District of Columbia, United States",
       "startDate": "2027-05-30",
       "endDate": "2027-06-03",
       "url": "https://icc2027.ieee-icc.org/",
@@ -439,14 +445,13 @@
         }
       ],
       "topics": [
-        "Communications",
-        "Wireless",
-        "Networking"
+        "Communications"
       ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "마감은 ComSoc에 게시된 날짜입니다. 연장 여부는 학회 공식 CFP를 확인하세요.",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z"
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "dateStatus": "confirmed"
     },
     {
       "id": "conf-ieee-icbc-2027",
@@ -474,10 +479,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "icmlcn-2027",
@@ -499,10 +504,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "hpsr-2027",
@@ -517,27 +522,27 @@
         {
           "label": "Paper submission",
           "date": "2026-12-18",
-          "sourceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers",
+          "sourceUrl": "https://hpsr2027.ieee-hpsr.org/",
           "timezone": "Unspecified"
         }
       ],
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "vtc-spring-2027",
-      "acronym": "IEEE VTC 2027 Spring",
+      "acronym": "IEEE VTC Spring 2027",
       "name": "IEEE 105th Vehicular Technology Conference",
-      "location": "Hamburg, Germany",
+      "location": "Hamburg Germany",
       "startDate": "2027-06-20",
       "endDate": "2027-06-23",
       "url": "https://events.vtsociety.org/vtc2027-spring/",
-      "sourceUrl": "https://vtsociety.org/post/announcement/vtc2027-spring-call-submissions-0",
+      "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/",
       "deadlines": [
         {
           "label": "논문 제출",
@@ -557,13 +562,13 @@
         }
       ],
       "topics": [
-        "Wireless",
-        "Vehicular communications"
+        "Communications"
       ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다.",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false,
+      "dateStatus": "confirmed"
     },
     {
       "id": "isit-2027",
@@ -603,9 +608,9 @@
         "Information theory",
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-ieee-meditcom-2027",
@@ -627,10 +632,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-ieee-wf-iot-2027",
@@ -652,10 +657,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "pimrc-2027",
@@ -677,10 +682,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "vtc-fall-2027",
@@ -714,10 +719,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "mobicom-2027",
@@ -749,11 +754,11 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "Winter round 제출 마감은 아직 TBD입니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "smartgridcomm-2027",
@@ -793,10 +798,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     },
     {
       "id": "conf-ieee-healthcom-2027",
@@ -818,10 +823,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-11-30T13:44:26.762324Z",
-      "stale": true
+      "deadlinesVerifiedAt": "2026-11-30T13:44:45.482284Z",
+      "stale": false
     }
   ],
   "specialIssues": [
@@ -839,7 +844,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "Wi-Fi 전용 특집은 아니며, CFP의 모집 주제에 Wi-Fi convergence layer가 포함됩니다.",
       "stale": false
     },
@@ -876,7 +881,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "stale": false
     },
     {
@@ -915,7 +920,7 @@
         "WLAN",
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-11-30T13:44:26.762324Z",
+      "verifiedAt": "2026-11-30T13:44:45.482284Z",
       "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다.",
       "stale": false
     },
@@ -1418,7 +1423,7 @@
       "name": "ACM CoNEXT",
       "url": "https://conferences.sigcomm.org/co-next/2027/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "2028: HTTP 404"
     },
@@ -1426,7 +1431,7 @@
       "name": "ACM MobiCom",
       "url": "https://www.sigmobile.org/mobicom/2027/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 2,
       "message": "2028: HTTP 404"
     },
@@ -1434,7 +1439,7 @@
       "name": "ACM MobiHoc",
       "url": "https://www.sigmobile.org/mobihoc/2027/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1,
       "message": "2027: HTTP 404; 2028: HTTP 404"
     },
@@ -1442,7 +1447,7 @@
       "name": "Applied System Innovation",
       "url": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1450,7 +1455,7 @@
       "name": "Computer Communications",
       "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1458,7 +1463,7 @@
       "name": "Computer Networks",
       "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1466,7 +1471,7 @@
       "name": "Electronics",
       "url": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1474,7 +1479,7 @@
       "name": "Electronics",
       "url": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1482,7 +1487,7 @@
       "name": "IEEE CCNC",
       "url": "https://ccnc2027.ieee-ccnc.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1,
       "message": "2028: HTTP 401"
     },
@@ -1490,14 +1495,14 @@
       "name": "IEEE Communications Magazine",
       "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "IEEE Communications Society",
       "url": "https://www.comsoc.org/conferences-events/search",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 49,
       "message": "https://hpsr2027.ieee-hpsr.org/authors/call-papers: HTTP 404; https://icmlcn2027.ieee-icmlcn.org/authors/call-papers: HTTP 404; https://dyspan2027.ieee-dyspan.org/authors/call-papers: HTTP 404; https://secon2027.ieee-secon.org/authors/call-papers: HTTP 404; https://globecom2026.ieee-globecom.org/node/4411: HTTP 403"
     },
@@ -1505,22 +1510,22 @@
       "name": "IEEE Communications Standards Magazine",
       "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "IEEE GLOBECOM",
       "url": "https://globecom2027.ieee-globecom.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
-      "message": "2027: HTTP 401; 2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+      "message": "2027: HTTP 401; 2028: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "name": "IEEE ICC",
       "url": "https://icc2027.ieee-icc.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "2028: HTTP 401"
     },
@@ -1528,58 +1533,58 @@
       "name": "IEEE INFOCOM",
       "url": "https://infocom2027.ieee-infocom.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
-      "message": "2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+      "message": "2028: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "name": "IEEE ISIT 2027",
       "url": "https://2027.ieee-isit.org/",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1
     },
     {
       "name": "IEEE JSAC",
       "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "IEEE Network",
       "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "IEEE OJ-COMS",
       "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1
     },
     {
       "name": "IEEE PIMRC",
       "url": "https://pimrc2027.ieee-pimrc.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1,
-      "message": "2028: <urlopen error [Errno 11001] getaddrinfo failed>"
+      "message": "2028: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "name": "IEEE TGCN",
       "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "IEEE VTC Fall",
       "url": "https://events.vtsociety.org/vtc2027-fall/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 2,
       "message": "2028: HTTP 404"
     },
@@ -1587,7 +1592,7 @@
       "name": "IEEE VTC Spring",
       "url": "https://events.vtsociety.org/vtc2027-spring/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 2,
       "message": "2028: HTTP 404"
     },
@@ -1595,7 +1600,7 @@
       "name": "IEEE WCNC",
       "url": "https://wcnc2027.ieee-wcnc.org/",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1,
       "message": "2028: HTTP 401"
     },
@@ -1603,14 +1608,14 @@
       "name": "IEEE Wireless Communications",
       "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "MDPI Electronics",
       "url": "https://www.mdpi.com/journal/electronics/special_issues?search=wireless",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1618,7 +1623,7 @@
       "name": "MDPI Sensors",
       "url": "https://www.mdpi.com/journal/sensors/special_issues?search=wireless",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1626,7 +1631,7 @@
       "name": "Sensors",
       "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1634,7 +1639,7 @@
       "name": "Sensors — Communications",
       "url": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
       "status": "error",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0,
       "message": "HTTP 403"
     },
@@ -1642,21 +1647,21 @@
       "name": "WiOpt 2027",
       "url": "https://wiopt2027.github.io/",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 1
     },
     {
       "name": "npj Wireless Technology",
       "url": "https://www.nature.com/npjwireltech/collections?type=collection",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 0
     },
     {
       "name": "npj Wireless Technology (page 2)",
       "url": "https://www.nature.com/npjwireltech/collections?type=collection&page=2",
       "status": "ok",
-      "checkedAt": "2026-11-30T13:44:26.762324Z",
+      "checkedAt": "2026-11-30T13:44:45.482284Z",
       "recordsFound": 2
     }
   ],
@@ -1665,7 +1670,7 @@
     "specialIssues": 8,
     "sourcesOk": 11,
     "sourcesFailed": 21,
-    "requests": 198
+    "requests": 195
   },
   "coverage": {
     "mode": "official-source-registry",
