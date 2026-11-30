@@ -1,0 +1,8 @@
+.python-libs/
+__pycache__/
+*.py[cod]
+*.tmp.html
+dist/
+.cache/
+node_modules/
+*.zip
