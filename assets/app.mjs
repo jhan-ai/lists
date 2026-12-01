@@ -1,7 +1,8 @@
-import {activeItems, selectItems, soonCount, expiryTime, isOpen, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
+import {activeItems, selectItems, upcomingDeadlines, soonCount, expiryTime, nextExpiry, timezoneLabel, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
 
 const $ = id => document.getElementById(id);
-const state = {catalog:null,view:'conferences',query:'',openOnly:false,sort:'deadline',loadedAt:0,loading:false,error:null};
+const state = {catalog:null,view:'conferences',query:'',loadedAt:0,loading:false,error:null};
+let expiryTimer;
 const mapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const calendarIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16M8 15h2M14 15h2"/></svg>';
 
@@ -25,18 +26,20 @@ function topics(values = []) {
 }
 
 function deadlineHTML(deadline, now) {
-  const expiry = expiryTime(deadline.date);
-  if (expiry === null) return '';
-  const open = isOpen(deadline.date,now);
+  const expiry = expiryTime(deadline.date,deadline.timezone);
+  if (expiry === null || expiry < now) return '';
   const remaining = Math.ceil((expiry - now) / 86_400_000);
-  const label = !open ? '마감' : remaining <= 1 ? '24시간 이내' : `D-${remaining}`;
-  const tone = !open ? 'closed' : remaining <= 14 ? 'urgent' : '';
-  const zone = deadline.timezone ? ` · ${e(deadline.timezone)}` : '';
-  return `<li class="deadline ${open ? '' : 'closed'}"><div class="deadline-header"><time class="deadline-date" datetime="${e(deadline.date)}">${formatDate(deadline.date)}</time><span class="status-tag ${tone}">${label}</span></div><span class="deadline-label">${e(deadline.label || '논문 제출')}${zone}</span>${deadline.sourceUrl ? sourceLink(deadline.sourceUrl,'마감 출처') : ''}</li>`;
+  const label = remaining <= 1 ? '24시간 이내' : `D-${remaining}`;
+  const tone = remaining <= 14 ? 'urgent' : '';
+  const clock = /T(\d{2}:\d{2}(?::\d{2})?)/.exec(deadline.date)?.[1];
+  const instantZone = clock ? (deadline.date.endsWith('Z') ? 'UTC' : `UTC${deadline.date.slice(-6)}`) : '';
+  const zoneName = instantZone || timezoneLabel(deadline.timezone);
+  const zone = zoneName ? ` · ${e(zoneName)}` : '';
+  return `<li class="deadline"><div class="deadline-header"><time class="deadline-date" datetime="${e(deadline.date)}">${formatDate(deadline.date)}${clock ? ` ${e(clock)}` : ''}</time><span class="status-tag ${tone}">${label}</span></div><span class="deadline-label">${e(deadline.label || '논문 제출')}${zone}</span>${deadline.sourceUrl ? sourceLink(deadline.sourceUrl,'마감 출처') : ''}</li>`;
 }
 
 function conferenceHTML(item, now) {
-  const deadlines = (Array.isArray(item.deadlines) ? item.deadlines : []).filter(d => expiryTime(d.date) !== null);
+  const deadlines = upcomingDeadlines(item,'conferences',now);
   const start = formatDate(item.startDate);
   const end = formatDate(item.endDate);
   const eventDate = start === end ? start : `${start} – ${start.slice(0,4) === end.slice(0,4) ? end.slice(5) : end}`;
@@ -44,7 +47,7 @@ function conferenceHTML(item, now) {
   return `<article class="conference-card" aria-label="${e(item.acronym || item.name)}">
     <div class="conference-title"><span class="acronym-mark" aria-hidden="true"></span><div><h2 class="conference-name">${titleLink(item.url,item.acronym || item.name)}</h2><p class="full-name">${e(item.name || '')}</p>${topics(item.topics)}${item.note ? `<p class="item-note">${e(item.note)}</p>` : ''}</div></div>
     <div class="event-info"><span class="mini-label">개최 일정 · 장소</span><div class="event-dates"><time datetime="${e(item.startDate)}">${e(eventDate)}</time></div>${started ? '<span class="status-tag ongoing">개최 기간</span>' : ''}<div class="location">${mapIcon}<span>${e(item.location || '장소 미정')}</span></div><div class="record-source">${sourceLink(item.sourceUrl || item.url)}${verifiedAtHTML(item.verifiedAt)}</div></div>
-    <div class="deadline-block"><span class="mini-label">제출 일정</span>${deadlines.length ? `<ul class="deadline-list">${deadlines.map(d => deadlineHTML(d,now)).join('')}</ul>` : '<span class="unknown-date">제출 마감 미정</span><span class="unknown-note">공식 공지를 확인하는 중입니다</span>'}</div>
+    <div class="deadline-block"><span class="mini-label">접수 중인 논문 제출 마감</span><ul class="deadline-list">${deadlines.map(d => deadlineHTML(d,now)).join('')}</ul></div>
   </article>`;
 }
 
@@ -54,9 +57,15 @@ function issueHTML(item, now) {
 
 function emptyHTML(items, active) {
   if (state.error && !state.catalog) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>일정을 불러오지 못했습니다</h2><p>네트워크 연결을 확인한 뒤 다시 시도해 주세요.</p><button class="primary-button" type="button" data-action="retry">다시 불러오기</button></div>`;
-  if (active.length && !items.length) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>검색 조건에 맞는 일정이 없습니다</h2><p>다른 검색어를 입력하거나 제출 가능 필터를 해제해 보세요.</p><button class="primary-button" type="button" data-action="reset">검색 조건 초기화</button></div>`;
+  if (active.length && !items.length) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>검색 조건에 맞는 일정이 없습니다</h2><p>다른 학회명, 장소 또는 키워드로 검색해 보세요.</p><button class="primary-button" type="button" data-action="reset">검색 조건 초기화</button></div>`;
   if (state.view === 'specialIssues') return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 모집 중 Special Issue가 없습니다</h2><p>IEEE 802.11, Wireless LAN, WLAN, Wi-Fi를 명시한 저널 공고를 수집합니다.<br>새 공고와 제출 마감이 확인되면 이곳에 자동으로 표시됩니다.</p></div>`;
-  return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 다가오는 학회가 없습니다</h2><p>공식 일정이 확인된 국제 통신 학회가 이곳에 표시됩니다.<br>아래 수집 상태에서 최신 확인 결과를 볼 수 있습니다.</p></div>`;
+  return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 논문 접수 중 학회가 없습니다</h2><p>논문·초록·워크숍·포스터 등의 제출 마감이 남은 학회만 표시합니다.<br>새 제출 마감이 확인되면 자동으로 추가됩니다.</p></div>`;
+}
+
+function scheduleExpiry(now) {
+  clearTimeout(expiryTimer);
+  const next = nextExpiry(state.catalog,now);
+  if (next !== null) expiryTimer = setTimeout(render,Math.min(2_147_483_647,Math.max(1,next - now + 1)));
 }
 
 function render() {
@@ -76,6 +85,7 @@ function render() {
   $('results').innerHTML = items.length ? items.map(item => state.view === 'conferences' ? conferenceHTML(item,now) : issueHTML(item,now)).join('') : emptyHTML(items,active);
   $('results').setAttribute('aria-busy','false');
   renderStatus(now);
+  scheduleExpiry(now);
 }
 
 function localTimestamp(value) {
@@ -89,17 +99,20 @@ function renderStatus(now) {
   const generated = catalog.generatedAt || catalog.lastSuccessfulUpdate;
   const timestamp = Date.parse(generated);
   const stale = !Number.isFinite(timestamp) || now - timestamp > 2 * 86_400_000;
-  $('updated-at').textContent = state.error ? '다시 읽기 실패 · 이전 데이터 표시 중' : `${stale ? '업데이트 확인 필요 · ' : ''}${localTimestamp(generated)} KST 갱신`;
+  $('updated-at').textContent = state.error ? '데이터 다시 읽기 실패 · 이전 수집본 표시 중' : `${stale ? '최근 수집 지연 · ' : ''}${localTimestamp(generated)} KST 갱신`;
   $('updated-at').classList.toggle('stale',stale || Boolean(state.error));
   const sources = Array.isArray(catalog.sources) ? catalog.sources : [];
-  const failed = sources.filter(source => source.status !== 'ok');
-  $('source-summary').textContent = sources.length ? `${sources.length}개 출처${failed.length ? ` · ${failed.length}개 확인 필요` : ' · 확인 완료'}` : '초기 확인 데이터';
+  const failed = sources.filter(source => source.status === 'error');
+  const pending = sources.filter(source => source.status !== 'ok' && source.status !== 'error');
+  $('source-summary').textContent = sources.length ? failed.length ? `일부 출처 확인 실패 · ${failed.length}/${sources.length}개` : pending.length ? `자동 수집 대기 · ${pending.length}개 출처` : `${sources.length}개 출처 수집 완료` : '초기 확인 데이터';
   const lastSuccess = catalog.lastSuccessfulUpdate ? ` 최근 수집 성공: ${localTimestamp(catalog.lastSuccessfulUpdate)} KST.` : '';
-  $('collection-note').textContent = `등록된 공식 학회·출판사 페이지를 매일 확인합니다. 웹사이트 구조나 접근 제한에 따라 일부 공고 수집이 지연될 수 있으며, 전체 공고를 보장하지 않습니다.${failed.length ? ' 접근하지 못한 출처는 마지막으로 확인된 정보를 유지합니다.' : ''}${lastSuccess}`;
+  $('collection-note').textContent = `공식 출처는 매일 09:17 KST에 자동 수집하도록 예약되어 있습니다. ‘확인 실패’는 원문 접근 제한, 아직 없는 페이지 또는 네트워크 오류로 자동 수집이 완료되지 않았다는 뜻입니다. 일부 페이지에서 공고를 수집했더라도 같은 출처의 다른 페이지가 실패할 수 있습니다. 확인된 기존 정보는 유지하며 다음 실행에서 다시 시도합니다. ‘해당 공고 0건’은 접속에 성공했지만 수집 조건에 맞는 공고를 찾지 못한 경우입니다.${lastSuccess}`;
   $('source-list').innerHTML = sources.map(source => {
     const message = String(source.message || '').replace(/\s+/g,' ').trim();
     const shortMessage = message.length > 180 ? `${message.slice(0,177)}…` : message;
-    return `<li><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}</div><span class="source-status ${source.status !== 'ok' ? 'error' : ''}">${source.status === 'ok' ? '확인 완료' : '확인 필요'}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
+    const count = Number.isFinite(source.recordsFound) ? source.recordsFound : null;
+    const status = source.status === 'ok' ? count === 0 ? '수집 완료 · 해당 공고 0건' : `수집 완료${count === null ? '' : ` · ${count}건`}` : source.status === 'error' ? count > 0 ? `일부 페이지 실패 · ${count}건 수집` : '원문 수집 실패' : '자동 수집 대기';
+    return `<li><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}</div><span class="source-status ${source.status !== 'ok' ? 'error' : ''}">${status}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
   }).join('');
 }
 
@@ -114,14 +127,11 @@ function changeView(view, focus = false) {
   });
   const conferenceView = view === 'conferences';
   $('results-panel').setAttribute('aria-labelledby',conferenceView ? 'conference-tab' : 'issue-tab');
-  $('open-filter-label').hidden = !conferenceView;
   $('search').placeholder = conferenceView ? '학회명, 장소, 키워드 검색' : '저널명, Special Issue, 키워드 검색';
-  $('view-description').textContent = conferenceView ? '학회 종료일까지 표시됩니다' : '제출 마감 전인 공고만 표시됩니다';
+  $('view-description').textContent = '제출 마감이 남은 공고만 표시됩니다';
   const heading = document.querySelector('.list-heading');
   heading.classList.toggle('issue-heading',!conferenceView);
-  heading.innerHTML = conferenceView ? '<span>학회</span><span>개최 일정 · 장소</span><span>제출 일정</span>' : '<span>저널 · Special Issue</span><span>논문 제출 마감</span>';
-  $('sort').querySelector('[value="date"]').disabled = !conferenceView;
-  if (!conferenceView && state.sort === 'date') {$('sort').value = 'deadline';state.sort = 'deadline';}
+  heading.innerHTML = conferenceView ? '<span>학회</span><span>개최 일정 · 장소</span><span>접수 중인 논문 제출 마감</span>' : '<span>저널 · Special Issue</span><span>논문 제출 마감</span>';
   render();
 }
 
@@ -142,8 +152,6 @@ async function loadData() {
 }
 
 $('search').addEventListener('input',event => {state.query = event.target.value;render();});
-$('open-only').addEventListener('change',event => {state.openOnly = event.target.checked;render();});
-$('sort').addEventListener('change',event => {state.sort = event.target.value;render();});
 document.querySelectorAll('[role="tab"]').forEach(tab => {
   tab.addEventListener('click',() => changeView(tab.dataset.view));
   tab.addEventListener('keydown',event => {
@@ -157,7 +165,7 @@ $('refresh-button').addEventListener('click',loadData);
 $('results').addEventListener('click',event => {
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'retry') loadData();
-  if (action === 'reset') {state.query = '';state.openOnly = false;$('search').value = '';$('open-only').checked = false;render();$('search').focus();}
+  if (action === 'reset') {state.query = '';$('search').value = '';render();$('search').focus();}
 });
 document.addEventListener('visibilitychange',() => {
   if (!document.hidden) {render();if (Date.now() - state.loadedAt > 15 * 60_000) loadData();}

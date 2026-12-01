@@ -183,8 +183,9 @@ def extract_deadlines(soup, source_url):
         else:
             label = "Paper submission"
         # Extended dates usually follow the original date in the same block.
-        candidate = {"label": label, "date": max(values), "sourceUrl": source_url,
-                     "timezone": "AoE" if re.search(r"\bAoE\b|anywhere on earth", snippet, re.I) else "Unspecified"}
+        candidate = {"label": label, "date": max(values), "sourceUrl": source_url}
+        if re.search(r"\bAoE\b|anywhere on earth", snippet, re.I):
+            candidate["timezone"] = "AoE"
         candidates.append((candidate, bool(re.search(r"regular|full(?:/short)?\s+paper|technical\s+paper|symposium", snippet, re.I))))
     specialized = {item["date"] for item, _ in candidates if item["label"] == "Recent results paper"}
     result = {}
@@ -561,6 +562,17 @@ def collect_journal(source, fetcher):
     return results, source_report(source, fetcher.now, len(results), errors), closed
 
 
+def normalize_timezone_fields(record):
+    """Omit legacy placeholders while retaining timezones backed by evidence."""
+    normalized = dict(record)
+    for field in ("timezone", "deadlineTimezone"):
+        if clean(normalized.get(field)).casefold() == "unspecified":
+            normalized.pop(field)
+    if "deadlines" in normalized:
+        normalized["deadlines"] = [normalize_timezone_fields(item) for item in normalized["deadlines"]]
+    return normalized
+
+
 def merge_records(seed, previous, fresh, field, now, closed=()):
     """Saved evidence beats seeds; new evidence updates it; failures retain it."""
     merged = {}
@@ -617,7 +629,7 @@ def merge_records(seed, previous, fresh, field, now, closed=()):
             continue
         if k not in fresh_keys:
             record["stale"] = True
-        output.append(record)
+        output.append(normalize_timezone_fields(record))
     return sorted(output, key=lambda r: (r.get("startDate", r.get("deadline", "")), r.get("name", r.get("title", ""))))
 
 

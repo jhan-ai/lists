@@ -29,6 +29,11 @@ class Dates(unittest.TestCase):
 
 
 class Extraction(unittest.TestCase):
+    def test_unknown_timezone_is_omitted(self):
+        html = "<p>Paper Submission Deadline: 1 February 2027</p>"
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org")
+        self.assertNotIn("timezone", result[0])
+
     def test_struck_out_old_deadline_and_final_manuscript(self):
         html = """<main><p>Manuscript Submission Deadline: <del>1 January 2027</del> 15 January 2027 (extended)</p>
         <p>Revised manuscript due: 15 March 2027</p><p>Final Manuscript Submission: 1 May 2027</p></main>"""
@@ -184,6 +189,32 @@ class Merge(unittest.TestCase):
     def test_corrected_expired_conference_cannot_resurrect_from_seed(self):
         result = c.merge_records({"conferences": [self.conference()]}, {}, [], "conferences", NOW, ["icc|2027"])
         self.assertEqual(result, [])
+
+    def test_legacy_unknown_deadline_timezone_is_removed_from_all_inputs(self):
+        for input_kind in ("seed", "previous", "fresh"):
+            with self.subTest(input_kind=input_kind):
+                record = self.conference(deadlines=[
+                    {"label": "Paper submission", "date": "2027-01-10", "timezone": " Unspecified "},
+                    {"label": "Workshop proposal", "date": "2027-01-20", "timezone": "AoE"},
+                ])
+                seed = {"conferences": [record]} if input_kind == "seed" else {}
+                previous = {"conferences": [record]} if input_kind == "previous" else {}
+                fresh = [record] if input_kind == "fresh" else []
+                result = c.merge_records(seed, previous, fresh, "conferences", NOW)
+                self.assertNotIn("timezone", result[0]["deadlines"][0])
+                self.assertEqual(result[0]["deadlines"][1]["timezone"], "AoE")
+                self.assertEqual(record["deadlines"][0]["timezone"], " Unspecified ")
+
+    def test_special_issue_legacy_timezone_placeholder_is_removed(self):
+        issue = {"id": "one", "title": "Wi-Fi", "url": "https://example.org/one", "deadline": "2027-01-01",
+                 "timezone": "Unspecified", "deadlineTimezone": "unspecified"}
+        result = c.merge_records({}, {"specialIssues": [issue]}, [], "specialIssues", NOW)
+        self.assertNotIn("timezone", result[0])
+        self.assertNotIn("deadlineTimezone", result[0])
+        self.assertEqual(issue["timezone"], "Unspecified")
+        issue["timezone"] = "AoE"
+        result = c.merge_records({}, {}, [issue], "specialIssues", NOW)
+        self.assertEqual(result[0]["timezone"], "AoE")
 
 
 if __name__ == "__main__":
