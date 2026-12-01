@@ -19,6 +19,18 @@
 .record-source .source-link,.issue-card .record-source .source-link{margin-top:0}
 .verified-at{font-size:12px;color:#8290a4}
 .source-description{min-width:0}
+.status-tag.tentative{color:#8a6824;background:#fbf4e6;margin-top:5px}
+.source-content>ul{grid-template-columns:1fr}
+.source-entry{padding-block:10px;border-bottom:1px solid #e5eaf1}
+.source-entry:last-child{border-bottom:0}
+.source-entry>.source-description{flex:1}
+.source-status.partial{color:#966617}.source-status.blocked{color:#9b5b37}.source-status.pending{color:#758299}
+.source-pages{margin-top:8px}.source-pages summary{padding:0;font-size:13px;font-weight:400;color:#5a7192;display:list-item;list-style:disclosure-closed;cursor:pointer}.source-pages[open] summary{list-style:disclosure-open}
+.source-pages ol{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.source-pages ol li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:8px 10px;background:#fff;border:1px solid #e3e9f1;border-radius:6px}
+.source-pages li a{overflow-wrap:anywhere;font-size:13px}.page-check{font-size:12px;white-space:nowrap;color:#758299}.page-check.ok{color:#39806a}.page-check.blocked,.page-check.unparsed,.page-check.error{color:#9b5b37}
+.page-check-message,.redirect-note{grid-column:1/-1;font-size:12px;color:#8290a4;overflow-wrap:anywhere}
+@media(max-width:560px){.source-entry{flex-direction:column}.source-entry>.source-status{text-align:left}.source-pages ol li{grid-template-columns:1fr}.page-check{white-space:normal}.source-description{width:100%}}
 .source-message{font-size:12px;color:#8290a4;line-height:1.7;margin:3px 0 0;overflow-wrap:anywhere}
 .fixed-sort{margin:0;font-size:14px;color:#61718b;white-space:nowrap}
 .date-note p+p{margin-top:7px}

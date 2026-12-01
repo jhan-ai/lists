@@ -580,6 +580,25 @@
       ],
       "verifiedAt": "2026-11-30T00:00:00+09:00",
       "note": "Wi-Fi localization이 공식 모집 키워드에 포함됩니다."
+    },
+    {
+      "id": "electronics-ai-localization-2027",
+      "title": "Localization, Navigation, and Channel Modeling: AI Solutions for Complex Indoor and Urban Environments",
+      "journal": "Electronics",
+      "publisher": "MDPI",
+      "deadline": "2027-05-31",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
+      "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
+      "topics": [
+        "Wi-Fi localization",
+        "Channel modeling",
+        "AI"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-12-01T13:22:47.028Z",
+      "note": "Wi-Fi를 활용한 실내 위치 추정이 공식 모집 범위에 포함됩니다. 공식 페이지 문서 열람으로 수동 확인한 공고이며 MDPI 자동 수집 접근 제한은 별도로 표시됩니다."
     }
   ]
 }

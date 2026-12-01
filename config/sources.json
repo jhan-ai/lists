@@ -13,7 +13,7 @@
     {"name":"IEEE VTC Fall","url":"https://events.vtsociety.org/vtc{year}-fall/"},
     {"name":"ACM MobiCom","url":"https://www.sigmobile.org/mobicom/{year}/"},
     {"name":"ACM MobiHoc","url":"https://www.sigmobile.org/mobihoc/{year}/"},
-    {"name":"ACM CoNEXT","url":"https://conferences.sigcomm.org/co-next/{year}/"}
+    {"name":"ACM CoNEXT","url":"https://conferences.sigcomm.org/co-next/{year}/","kind":"conext-angular"}
   ],
   "journalDirectories": [
     {"name":"IEEE JSAC", "journal":"IEEE Journal on Selected Areas in Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-jsac/cfp"},
@@ -25,9 +25,9 @@
     {"name":"IEEE TGCN", "journal":"IEEE Transactions on Green Communications and Networking", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-tgcn/cfp"},
     {"name":"Computer Networks", "journal":"Computer Networks", "publisher":"Elsevier", "kind":"generic", "url":"https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers"},
     {"name":"Computer Communications", "journal":"Computer Communications", "publisher":"Elsevier", "kind":"generic", "url":"https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers"},
-    {"name":"MDPI Sensors", "journal":"Sensors", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/sensors/special_issues?search=wireless"},
-    {"name":"MDPI Electronics", "journal":"Electronics", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/electronics/special_issues?search=wireless"},
-    {"name":"npj Wireless Technology", "journal":"npj Wireless Technology", "publisher":"Springer Nature", "kind":"generic", "url":"https://www.nature.com/npjwireltech/collections?type=collection"},
-    {"name":"npj Wireless Technology (page 2)", "journal":"npj Wireless Technology", "publisher":"Springer Nature", "kind":"generic", "url":"https://www.nature.com/npjwireltech/collections?type=collection&page=2"}
+    {"name":"MDPI Sensors", "journal":"Sensors", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/sensors/special_issues", "maxPages": 7},
+    {"name":"MDPI Electronics", "journal":"Electronics", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/electronics/special_issues", "maxPages": 7},
+    {"name":"MDPI Applied System Innovation", "journal":"Applied System Innovation", "publisher":"MDPI", "kind":"generic", "url":"https://www.mdpi.com/journal/asi/special_issues", "maxPages": 3},
+    {"name":"npj Wireless Technology", "journal":"npj Wireless Technology", "publisher":"Springer Nature", "kind":"generic", "url":"https://www.nature.com/npjwireltech/collections?type=collection", "maxPages": 5}
   ]
 }

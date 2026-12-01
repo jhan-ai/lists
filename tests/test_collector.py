@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 from datetime import datetime, timezone
 import unittest
+from urllib.error import HTTPError
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "update_data.py"
 spec = importlib.util.spec_from_file_location("collector", SCRIPT)
@@ -15,6 +16,7 @@ class Dates(unittest.TestCase):
     def test_complete_dates_only(self):
         self.assertEqual(c.parse_dates("31 December 2026; Jan. 11, 2027; 2027-02-01"), ["2026-12-31", "2027-01-11", "2027-02-01"])
         self.assertEqual(c.parse_dates("31 February 2027; January 2027; 12/04/27; February 1"), [])
+        self.assertEqual(c.parse_dates("Paper Submission Deadline: 2027 March 12"), ["2027-03-12"])
 
     def test_ranges(self):
         for text, expected in [("7 - 11 December 2026", ("2026-12-07", "2026-12-11")),
@@ -215,6 +217,250 @@ class Merge(unittest.TestCase):
         issue["timezone"] = "AoE"
         result = c.merge_records({}, {}, [issue], "specialIssues", NOW)
         self.assertEqual(result[0]["timezone"], "AoE")
+
+    def test_refreshed_page_replaces_wrong_old_track_label_and_keeps_explicit_zone(self):
+        url = "https://example.org/recent-results/"
+        previous = {"conferences": [self.conference(deadlines=[
+            {"label": "Paper submission", "date": "2027-02-01", "sourceUrl": url},
+            {"label": "Recent results paper", "date": "2027-01-01", "sourceUrl": url, "timezone": "AoE"},
+        ])]}
+        fresh = self.conference(deadlines=[{"label": "Recent results paper", "date": "2027-02-01", "sourceUrl": url}], refreshedDeadlineSources=[url])
+        result = c.merge_records({}, previous, [fresh], "conferences", NOW)
+        self.assertEqual(len(result[0]["deadlines"]), 1)
+        self.assertEqual(result[0]["deadlines"][0]["label"], "Recent results paper")
+        self.assertEqual(result[0]["deadlines"][0]["timezone"], "AoE")
+
+
+class FakeFetcher:
+    def __init__(self, pages, known=None):
+        self.now = NOW
+        self.pages = pages
+        self.called = []
+        self.final_urls = {}
+        self.known_events = known or {}
+
+    def get(self, url):
+        self.called.append(url)
+        value = self.pages.get(url, HTTPError(url, 404, "Not Found", {}, None))
+        if isinstance(value, Exception):
+            raise value
+        self.final_urls[url] = url
+        return value
+
+
+class OfficialNavigation(unittest.TestCase):
+    def page(self, content):
+        return "<main><p>Official conference information for authors and the communications research community.</p>" + content + "</main>"
+
+    def test_original_navigation_and_two_level_authors_hub_are_followed(self):
+        home = "https://example.org/"
+        pages = {home: self.page("<nav><a href='/authors'>Authors</a></nav>"),
+                 home + "authors": self.page("<a href='/call-papers'>Technical Papers</a>"),
+                 home + "call-papers": self.page("<p>Paper Submission Deadline: 22 December 2026</p>")}
+        fetcher = FakeFetcher(pages)
+        event = {"url": home, "startDate": "2027-05-01"}
+        result, checks = c.enrich_event(event, fetcher)
+        self.assertEqual(result["deadlines"][0]["date"], "2026-12-22")
+        self.assertIn(home + "call-papers", fetcher.called)
+        self.assertTrue(all("finalUrl" in check for check in checks))
+
+    def test_working_navigation_replaces_only_equivalent_broken_news_alias(self):
+        home = "https://example.org/"
+        pages = {home: self.page("<nav><a href='/call-papers'>Technical Papers</a></nav><a href='/authors/call-papers'>Call for Papers</a>"),
+                 home + "call-papers": self.page("<p>Paper Submission Deadline: 18 December 2026</p>")}
+        fetcher = FakeFetcher(pages)
+        event, checks = c.enrich_event({"url": home, "startDate": "2027-05-01"}, fetcher)
+        self.assertNotIn(home + "authors/call-papers", fetcher.called)
+        self.assertEqual(c.source_report({"name": "Test", "url": home}, NOW, 1, pages=checks)["status"], "ok")
+
+    def test_extra_failed_workshop_remains_partial(self):
+        home = "https://example.org/"
+        pages = {home: self.page("<nav><a href='/call-papers'>Technical Papers</a><a href='/workshop-new'>New workshop</a></nav>"),
+                 home + "call-papers": self.page("<p>Paper Submission Deadline: 18 December 2026</p>")}
+        fetcher = FakeFetcher(pages)
+        event, checks = c.enrich_event({"url": home, "startDate": "2027-05-01"}, fetcher)
+        self.assertEqual(c.source_report({"name": "Test", "url": home}, NOW, 1, pages=checks)["status"], "partial")
+
+    def test_optional_unannounced_editions_do_not_fail_working_series(self):
+        url = "https://example.org/2027/"
+        html = self.page('<script type="application/ld+json">{"@type":"Event","startDate":"2027-05-01","endDate":"2027-05-03","location":{"address":{"addressLocality":"Paris"}}}</script><p>Paper Submission Deadline: 1 January 2027</p>')
+        fetcher = FakeFetcher({url: html})
+        results, report = c.collect_series({"name": "Test", "url": "https://example.org/{year}/"}, fetcher)
+        self.assertEqual(report["status"], "ok")
+        self.assertEqual(report["url"], url)
+        self.assertTrue(any(page["status"] == "unannounced" and page["optional"] for page in report["pages"]))
+
+    def test_genuine_publisher_403_is_blocked(self):
+        url = "https://example.org/cfp"
+        fetcher = FakeFetcher({})
+        check = c.failed_page(url, fetcher, HTTPError(url, 403, "Forbidden", {}, None))
+        report = c.source_report({"name": "Journal", "url": url}, NOW, pages=[check])
+        self.assertEqual(report["status"], "blocked")
+
+    def test_www_equivalence_and_vetted_workshop_links(self):
+        self.assertTrue(c.official_link("https://www.example.org/cfp", "https://example.org/"))
+        self.assertTrue(c.official_link("https://silverbullet9.github.io/infocom-2027-cnc/", "https://infocom2027.ieee-infocom.org/"))
+        self.assertFalse(c.official_link("https://silverbullet9.github.io/unrelated/", "https://infocom2027.ieee-infocom.org/"))
+        self.assertFalse(c.official_link("https://untrusted.example/cfp", "https://example.org/"))
+
+    def test_real_next_page_is_discovered(self):
+        self.assertEqual(c.next_directory_page("<a rel='next' href='?page=2'>Next</a>", "https://example.org/collections"), "https://example.org/collections?page=2")
+
+    def test_conext_public_literals_and_distinct_rounds(self):
+        base = "https://conferences.sigcomm.org/co-next/2027/"
+        home = '<script src="js/variables.js?updated=20240802"></script><script src="js/app.js?updated=20240802"></script>'
+        variables = 'var conference_year = 2027; var conference_location = "Rio de Janeiro, Brazil"; var conference_dates = "December 6-9, 2027 (To be confirmed)";'
+        app = 'templateUrl: "partials/cfp.html";'
+        fetcher = FakeFetcher({base + "js/variables.js?updated=20240802": variables, base + "js/app.js?updated=20240802": app})
+        event, pages = c.conext_event(home, base, 2027, fetcher)
+        self.assertEqual(event["dateStatus"], "tentative")
+        self.assertEqual(event["startDate"], "2027-12-06")
+        self.assertEqual(event["cfpUrls"], [base + "partials/cfp.html"])
+        cfp = """<h3>Important Dates</h3><p><b><i>December</i> submission:</b></p><ul>
+        <li>Paper Registration: November 27, 2026</li><li>Paper Submission: December 4, 2026</li></ul>
+        <p>For papers given the one-shot major revision option:</p><ul><li>Major revision due May 28, 2027</li></ul>
+        <p><b><i>June</i> submission:</b></p><ul><li>Paper Registration: May 28, 2027</li><li>Paper Submission: June 4, 2027</li></ul>
+        <p>All deadline times are at 23:59 Anywhere on Earth (AoE).</p>"""
+        deadlines = c.extract_deadlines(c.soup_for(cfp), base + "partials/cfp.html")
+        self.assertEqual([(item["label"], item["date"]) for item in deadlines], [
+            ("Abstract registration (December round)", "2026-11-27"), ("Paper submission (December round)", "2026-12-04"),
+            ("Abstract registration (June round)", "2027-05-28"), ("Paper submission (June round)", "2027-06-04")])
+        self.assertTrue(all(item.get("timezone") == "AoE" for item in deadlines))
+
+    def test_text_pdf_preserves_submission_label_and_date(self):
+        html = c.pdf_html("Call for Papers\nPaper submission deadline:\nDecember 29, 2026\nNotification: February 1, 2027")
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/cfp.pdf")
+        self.assertEqual(result[0]["date"], "2026-12-29")
+
+    def test_pdf_abbreviated_month_and_wrapped_year(self):
+        self.assertEqual(c.parse_dates("20 Dec. 2026"), ["2026-12-20"])
+        self.assertEqual(c.parse_dates("20 Dec.2026"), ["2026-12-20"])
+        html = c.pdf_html("Workshop CFP\nPaper Submission Deadline: 20 Dec.\n2026\nFinal Paper Submission: TBD")
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/workshop-cfp.pdf")
+        self.assertEqual(result[0]["date"], "2026-12-20")
+        html = c.pdf_html("IEEE VTC Workshop 7\nSubmit through the website for paper submission. Paper Submission Deadline: 20 Dec. 2026\nFinal Paper Submission: TBD")
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/workshop-cfp.pdf")
+        self.assertEqual(result[0]["date"], "2026-12-20")
+
+    def test_empty_main_does_not_hide_real_page_content(self):
+        html = '<main></main><section><h1>Official Conference</h1><p>Important Dates: Paper Submission: October 10, 2026.</p></section>'
+        self.assertIn("October 10, 2026", c.body_for(c.soup_for(html)).get_text())
+
+    def test_commnet_label_and_date_split_by_br(self):
+        html = '<div class="content"><p><span class="datedescr">Paper Submission:</span><br><span class="datedate"><font color="red">October 10, 2026 <!-- October 10, 2025 --></font></span></p></div>'
+        result = c.extract_deadlines(c.soup_for(html), "http://www.commnet-conf.org/")
+        self.assertEqual(result[0]["date"], "2026-10-10")
+
+    def test_ieee_header_iso_interval(self):
+        html = '<h4 class="fw-normal my-4"><time datetime="2027-05-30T08:00:00-04:00/2027-06-03T08:00:00-04:00">30 May - 3 June 2027</time></h4>'
+        event = c.parse_generic_event(html, "https://icc2027.ieee-icc.org/", "IEEE ICC", 2027, NOW)
+        self.assertEqual((event["startDate"], event["endDate"]), ("2027-05-30", "2027-06-03"))
+
+    def test_aside_dates_and_provisional_deadline_are_preserved(self):
+        html = '<main>Workshop scope</main><aside class="date-box"><p>Author deadlines are provisional.</p><dl><div><dt>Paper submission</dt><dd><time datetime="2026-12-29">December 29, 2026</time></dd></div></dl></aside>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/cfp")
+        self.assertEqual(result[0]["date"], "2026-12-29")
+        self.assertEqual(result[0]["status"], "tentative")
+
+    def test_final_information_and_slides_are_not_paper_deadlines(self):
+        html = '<div><h4>Submission of Final Information</h4><time>2 April 2027</time></div><p>Slides Submission: 22 March 2027</p><p>Paper Submission Deadline: 30 October 2026</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/authors")
+        self.assertEqual([(item["label"], item["date"]) for item in result], [("Paper submission", "2026-10-30")])
+
+    def test_special_session_actual_title_overrides_misleading_tutorial_url(self):
+        html = '<h1>Call for Special Sessions</h1><p>Paper submission deadline: 31 January 2027</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/call-tutorial-proposals")
+        self.assertEqual(result[0]["label"], "Special session paper")
+
+    def test_combined_tutorial_page_retains_explicit_workshop_paper(self):
+        html = '<h1>Call for Workshops and Tutorials</h1><p>Workshop and Tutorial Paper Submission Deadline: 14 February 2027</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/authors/call-workshops-and-tutorials")
+        self.assertEqual(result[0]["label"], "Workshop paper")
+
+    def test_workshop_pdf_is_not_the_main_conference_track(self):
+        html = c.pdf_html('IEEE 105th Vehicular Technology Conference\n20-23 June 2027\nResilience FOR and THROUGH Integrated Networks\nThis workshop focuses on resilience.\nPaper Submission: 20 December 2026')
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/VTC-27-CFP.pdf")
+        self.assertTrue(result[0]["label"].startswith("Workshop paper"))
+
+    def test_infocom_abstract_due_and_anywhere_on_earth_zone(self):
+        html = '<p>Abstract Due: Friday, 24 July 2026 (11:59 p.m. AOE)</p><p>Full Paper Due: Friday, 31 July 2026 (11:59 p.m. AOE)</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/call-papers")
+        self.assertEqual([(item["label"], item["date"], item["timezone"]) for item in result], [('Abstract', '2026-07-24', 'AoE'), ('Paper submission', '2026-07-31', 'AoE')])
+
+    def test_equal_date_keeps_detail_page_explicit_timezone(self):
+        home = "https://example.org/"
+        pages = {home: self.page("<p>Paper Submission: 1 January 2027</p><nav><a href='/call-papers'>Call for Papers</a></nav>"),
+                 home + "call-papers": self.page("<p>Paper Submission: 1 January 2027 AoE</p>")}
+        event, _ = c.enrich_event({"url": home, "startDate": "2027-05-01"}, FakeFetcher(pages))
+        self.assertEqual(event["deadlines"][0]["timezone"], "AoE")
+
+    def test_equal_date_keeps_detail_page_tentative_status(self):
+        home = "https://example.org/"
+        pages = {home: self.page("<p>Workshop Paper Submission: 7 March 2027</p><nav><a href='/call-workshop-papers'>Workshop papers</a></nav>"),
+                 home + "call-workshop-papers": self.page("<h1>Call for Workshop Papers</h1><p>Proposed timeline</p><p>Paper Submission: 7 March 2027</p>")}
+        event, _ = c.enrich_event({"url": home, "startDate": "2027-05-01"}, FakeFetcher(pages))
+        self.assertEqual(event["deadlines"][0]["status"], "tentative")
+
+    def test_unparsed_same_page_warning_is_not_a_superseded_alias(self):
+        url = "https://example.org/"
+        fetcher = FakeFetcher({})
+        pages = [c.page_check(url, fetcher, count=1), c.page_check(url, fetcher, "unparsed", message="Scan limit reached")]
+        self.assertEqual(c.source_report({"name": "Test", "url": url}, NOW, pages=pages)["status"], "partial")
+
+    def test_optional_401_preserves_access_restriction_status(self):
+        url = "https://example.org/2028/"
+        page = c.failed_page(url, FakeFetcher({}), HTTPError(url, 401, "Unauthorized", {}, None), optional=True)
+        self.assertEqual(page["status"], "blocked")
+        self.assertTrue(page["optional"])
+
+    def test_official_workshop_hub_keeps_allowlisted_nonkeyword_labels(self):
+        html = '<a href="https://silverbullet9.github.io/infocom-2027-cnc/">Cloud-Network Convergence (CNC)</a><a href="https://indsocws-pixel.github.io/doict-indsoc/">DOICT-IndSoc: Fusion of Technologies</a>'
+        links = c.cfp_links(html, "https://infocom2027.ieee-infocom.org/call-workshop-papers")
+        self.assertEqual(len(links), 2)
+        self.assertTrue(all(link["family"] == "workshop" for link in links))
+
+    def test_linked_workshop_scope_uses_verified_common_deadline(self):
+        home = "https://example.org/"
+        pages = {home: self.page('<p>Workshop Paper Submission: 12 September 2026</p><a href="/workshop-ai">Workshop on AI</a>'),
+                 home + 'workshop-ai': self.page('<h1>Workshop on AI</h1><p>This workshop studies wireless networks and communications systems.</p>')}
+        event, checks = c.enrich_event({'url': home, 'startDate': '2026-12-17'}, FakeFetcher(pages))
+        shared = next(item for item in event['deadlines'] if item.get('sharedDeadline'))
+        self.assertEqual(shared['date'], '2026-09-12')
+        self.assertEqual(shared['sourceUrl'], home)
+        self.assertTrue(all(check['status'] == 'ok' for check in checks))
+
+    def test_verified_event_without_a_public_cfp_is_not_a_parser_failure(self):
+        home = "https://example.org/"
+        event, checks = c.enrich_event({'url': home, 'startDate': '2027-05-01'}, FakeFetcher({home: self.page('<h1>Invited talks program</h1><p>Speakers and session times will be listed here.</p><h2>Important Dates</h2><p>Conference Begins: 1 May 2027</p>')}))
+        self.assertEqual(event['submissionStatus'], 'not-published')
+        self.assertTrue(all(check['status'] == 'ok' for check in checks))
+
+    def test_diagnostic_redirect_identifiers_are_not_published(self):
+        url = "https://www.nature.com/collections/test?type=collection&page=2&error=cookies_not_supported&code=temporary-id"
+        self.assertEqual(c.public_url(url), "https://www.nature.com/collections/test?type=collection&page=2")
+        self.assertEqual(c.public_url("https://example.org/js/app.js?updated=20240802"), "https://example.org/js/app.js?updated=20240802")
+
+    def test_journal_collection_generic_submission_deadline(self):
+        html = '<main><h1>Wi-Fi 8 and beyond</h1><p>Submission deadline: 15 February 2027</p><h2>Scope</h2><p>Wireless LAN and IEEE 802.11.</p></main>'
+        issue = c.parse_issue(html, {"url": "https://www.nature.com/collections/test"}, {"journal": "npj Wireless Technology", "publisher": "Springer Nature"}, NOW)
+        self.assertEqual(issue["deadline"], "2027-02-15")
+
+    def test_call_for_workshop_is_not_all_deadlines_aoe(self):
+        html = '<h2>Technical Papers</h2><p>Paper Submission: 18 December 2026</p><h2>Call for Workshop Proposals</h2><p>Proposal Deadline: 23 November 2026 AoE</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/authors")
+        main = next(item for item in result if item["label"] == "Paper submission")
+        self.assertNotIn("timezone", main)
+
+    def test_authors_sections_preserve_main_wip_workshop_and_experience(self):
+        html = '<h2>Technical Papers</h2><p>Paper Submission: 3 December 2026</p><h2>Work-in-progress papers</h2><p>Paper Submission: 5 October 2026</p><h2>Workshops</h2><p>Paper Submission: 7 March 2027</p><h2>Experience Session Papers</h2><p>Paper Submission: 15 December 2026</p>'
+        result = c.extract_deadlines(c.soup_for(html), "https://example.org/authors")
+        self.assertEqual({(item["label"], item["date"]) for item in result}, {
+            ("Paper submission", "2026-12-03"), ("Work-in-progress paper", "2026-10-05"),
+            ("Workshop paper", "2027-03-07"), ("Experience session paper", "2026-12-15")})
+
+    def test_demo_page_does_not_produce_a_main_paper_deadline(self):
+        result = c.extract_deadlines(c.soup_for('<h1>Call for Demo Papers</h1><p>Paper Submission: 31 January 2027</p>'), "https://example.org/authors/call-demo-papers")
+        self.assertEqual(result[0]["label"], "Poster / Demo")
 
 
 if __name__ == "__main__":

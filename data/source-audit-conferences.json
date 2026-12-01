@@ -1,0 +1,1056 @@
+{
+  "checkedAt": "2026-12-01T13:22:45Z",
+  "asOfDate": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "method": "Read official homepages and actual navigation links, then HTTP-fetch linked CFP/Authors pages. For CoNEXT, follow homepage-linked script template paths and inspect plain text variables without executing JavaScript. Consult official society indexes and official-domain search when an edition is absent. HTTP 200 alone is not considered content verification.",
+  "scope": "All 11 conference-series failure records plus the ComSoc directory and its failed event-detail links in the pre-repair catalog.",
+  "entries": [
+    {
+      "name": "IEEE ICC",
+      "homepage": "https://icc2027.ieee-icc.org/",
+      "verifiedDetailUrls": [
+        "https://icc2027.ieee-icc.org/authors",
+        "https://icc2027.ieee-icc.org/authors/call-symposium-papers",
+        "https://icc2027.ieee-icc.org/authors/call-workshop-papers"
+      ],
+      "event": {
+        "startDate": "2027-05-30",
+        "endDate": "2027-06-03",
+        "location": "Washington, DC, USA",
+        "sourceUrl": "https://icc2027.ieee-icc.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Symposium paper (firm)",
+          "date": "2026-10-30",
+          "sourceUrl": "https://icc2027.ieee-icc.org/authors/call-symposium-papers"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2027-01-17",
+          "sourceUrl": "https://icc2027.ieee-icc.org/authors"
+        }
+      ],
+      "issuesFound": [
+        "The current 2027 homepage, Authors hub and symposium CFP all return HTTP 200 with substantive content.",
+        "The workshop CFP page only says Coming soon, but the Authors hub publishes the workshop paper deadline.",
+        "The reported series failure is from an optional 2028 URL returning HTTP 401, not the published 2027 source."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Traverse the Authors hub even when a dedicated CFP is a placeholder.",
+        "Keep the symposium and workshop paper deadlines distinct.",
+        "Record the 2028 probe separately from current-edition source health."
+      ]
+    },
+    {
+      "name": "IEEE GLOBECOM",
+      "homepage": "https://globecom2026.ieee-globecom.org/",
+      "verifiedDetailUrls": [
+        "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
+        "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers",
+        "https://www.comsoc.org/conferences-events/portfolio-conferences-events/conferences-events-history"
+      ],
+      "event": {
+        "startDate": "2026-12-07",
+        "endDate": "2026-12-11",
+        "location": "Macau S.A.R., China",
+        "sourceUrl": "https://globecom2026.ieee-globecom.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Symposium paper (firm)",
+          "date": "2026-05-03",
+          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers"
+        },
+        {
+          "label": "Workshop paper (extended)",
+          "date": "2026-08-19",
+          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
+        }
+      ],
+      "issuesFound": [
+        "Published 2026 homepage and canonical CFP pages return HTTP 200.",
+        "Homepage news link /node/4411 returns HTTP 403 although the canonical symposium CFP works.",
+        "The 2027 candidate returns HTTP 401 and its contents cannot be verified. The 2028 candidate has no DNS resolution.",
+        "ComSoc event search/history currently confirm the 2026 edition; no verified 2027 CFP was found in the checked official sources."
+      ],
+      "status": "verified_current_cfp_next_edition_unverified",
+      "recommendations": [
+        "Use the canonical CFP navigation link instead of the failing news alias.",
+        "Keep 2026 closed submission dates out of the active submission list.",
+        "Retain a truthful unavailable/unverified state for the protected 2027 candidate; do not claim its contents were checked.",
+        "Do not let an optional 2028 probe mark verified 2026 content as failed."
+      ]
+    },
+    {
+      "name": "IEEE WCNC",
+      "homepage": "https://wcnc2027.ieee-wcnc.org/",
+      "verifiedDetailUrls": [
+        "https://wcnc2027.ieee-wcnc.org/authors/call-papers",
+        "https://wcnc2027.ieee-wcnc.org/authors/call-workshop-papers"
+      ],
+      "event": {
+        "startDate": "2027-04-05",
+        "endDate": "2027-04-08",
+        "location": "Panama City, Panama",
+        "sourceUrl": "https://wcnc2027.ieee-wcnc.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main paper (firm)",
+          "date": "2026-11-09",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2026-11-30",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-workshop-papers"
+        }
+      ],
+      "issuesFound": [
+        "The current homepage and both CFP pages return HTTP 200.",
+        "The reported series failure is an optional 2028 URL returning HTTP 401.",
+        "Both published submission deadlines have passed as of this audit."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Preserve separate paper and workshop tracks and remove their expired opportunities.",
+        "Do not substitute the February 2027 camera-ready date as a new submission deadline.",
+        "Separate the speculative future probe from current source health."
+      ]
+    },
+    {
+      "name": "IEEE INFOCOM",
+      "homepage": "https://infocom2027.ieee-infocom.org/",
+      "verifiedDetailUrls": [
+        "https://infocom2027.ieee-infocom.org/call-papers",
+        "https://infocom2027.ieee-infocom.org/call-workshop-papers",
+        "https://infocom2027.ieee-infocom.org/workshop-integrated-sensing-and-communication-cognition-isac2-program",
+        "https://indsocws-pixel.github.io/doict-indsoc/",
+        "https://infocom2027.ieee-infocom.org/workshop-agentic-wireless-ai-research-and-experimentation-aware-2027",
+        "https://infocom2027.ieee-infocom.org/workshop-quantum-networked-applications-and-protocols-qunap-2027",
+        "https://infocom2027.ieee-infocom.org/workshop-digital-twins-over-nextg-wireless-networks",
+        "https://infocom2027.ieee-infocom.org/workshop-ai-enabled-cyber-physical-systems-and-security-and-privacy-ai-cps-secpri-cfp",
+        "https://infocom2027.ieee-infocom.org/workshop-air-ground-networking-low-altitude-economy-laenet-cfp",
+        "https://infocom2027.ieee-infocom.org/workshop-ai-native-distributed-intelligence-6g-networks-6g-ai-ran-cfp",
+        "https://infocom2027.ieee-infocom.org/workshop-intelligent-cloud-computing-and-networking-iccn-cfp",
+        "https://infocom2027.ieee-infocom.org/workshop-deep-learning-wireless-communications-sensing-and-security",
+        "https://silverbullet9.github.io/infocom-2027-cnc/",
+        "https://infocom2027.ieee-infocom.org/workshop-age-and-semantics-information-asoi-cfp"
+      ],
+      "event": {
+        "startDate": "2027-05-24",
+        "endDate": "2027-05-27",
+        "location": "Honolulu, Hawaii, USA",
+        "sourceUrl": "https://infocom2027.ieee-infocom.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main-paper abstract",
+          "date": "2026-07-24",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-papers",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "Main full paper",
+          "date": "2026-07-31",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-papers",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "Integrated Sensing and Communication with Cognition (ISAC²) - Program",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-integrated-sensing-and-communication-cognition-isac2-program",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "DOICT-IndSoc 2027 | IEEE INFOCOM Workshop",
+          "date": "2026-12-29",
+          "sourceUrl": "https://indsocws-pixel.github.io/doict-indsoc/",
+          "track": "workshop paper"
+        },
+        {
+          "label": "Agentic Wireless AI for Research and Experimentation (AWARE 2027)",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-agentic-wireless-ai-research-and-experimentation-aware-2027",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "Quantum Networked Applications and Protocols (QuNAP 2027)",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-quantum-networked-applications-and-protocols-qunap-2027",
+          "track": "workshop paper"
+        },
+        {
+          "label": "Digital Twins over NextG Wireless Networks",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-digital-twins-over-nextg-wireless-networks",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "AI-Enabled Cyber-Physical Systems and Security/Privacy (AI-CPS-SecPri) - CFP",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-ai-enabled-cyber-physical-systems-and-security-and-privacy-ai-cps-secpri-cfp",
+          "track": "workshop paper"
+        },
+        {
+          "label": "Air-Ground Networking for the Low-Altitude Economy (LAENet) - CFP",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-air-ground-networking-low-altitude-economy-laenet-cfp",
+          "track": "workshop paper"
+        },
+        {
+          "label": "AI Native Distributed Intelligence for 6G Networks (6G AI-RAN) - CFP",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-ai-native-distributed-intelligence-6g-networks-6g-ai-ran-cfp",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "Intelligent Cloud Computing and Networking (ICCN) - CFP",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-intelligent-cloud-computing-and-networking-iccn-cfp",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "Deep Learning for Wireless Communications, Sensing, and Security",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-deep-learning-wireless-communications-sensing-and-security",
+          "track": "workshop paper"
+        },
+        {
+          "label": "CNC 2027 | International Workshop on Cloud-Network Convergence | IEEE INFOCOM",
+          "date": "2026-12-29",
+          "sourceUrl": "https://silverbullet9.github.io/infocom-2027-cnc/",
+          "track": "workshop paper",
+          "tentative": true
+        },
+        {
+          "label": "Age and Semantics of Information (ASoI) - CFP",
+          "date": "2026-12-29",
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/workshop-age-and-semantics-information-asoi-cfp",
+          "track": "workshop paper"
+        }
+      ],
+      "issuesFound": [
+        "The main CFP explicitly supplies AoE; the homepage summary does not.",
+        "The workshop directory is a list of links, not a no-deadline CFP. All 12 linked workshop pages return HTTP 200 and publish a December 29 paper deadline.",
+        "Two official directory links lead to external organizer websites: indsocws-pixel.github.io/doict-indsoc/ and silverbullet9.github.io/infocom-2027-cnc/.",
+        "Several workshop schedules explicitly say proposed/provisional; do not silently promote them to confirmed.",
+        "The DOICT organizer page says the exact cutoff/timezone is to be announced; its countdown at 00:00 UTC must not become the submission cutoff.",
+        "The reported series failure is the optional 2028 hostname failing DNS resolution."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Follow the official workshop directory one further level and label each workshop separately.",
+        "Preserve explicit AoE on main submissions and preserve proposed-date qualification where given.",
+        "Use narrow external-link acceptance based on the official directory links.",
+        "Do not treat October 9 early rejection or February camera-ready dates as initial paper submission deadlines."
+      ]
+    },
+    {
+      "name": "IEEE CCNC",
+      "homepage": "https://ccnc2027.ieee-ccnc.org/",
+      "verifiedDetailUrls": [
+        "https://ccnc2027.ieee-ccnc.org/authors/call-technical-papers",
+        "https://ccnc2027.ieee-ccnc.org/authors/call-work-progress-papers",
+        "https://ccnc2027.ieee-ccnc.org/authors/call-workshop-papers"
+      ],
+      "event": {
+        "startDate": "2027-01-09",
+        "endDate": "2027-01-12",
+        "location": "Las Vegas, Nevada, USA",
+        "sourceUrl": "https://ccnc2027.ieee-ccnc.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Technical paper (firm)",
+          "date": "2026-08-31",
+          "sourceUrl": "https://ccnc2027.ieee-ccnc.org/authors/call-technical-papers"
+        },
+        {
+          "label": "Work-in-progress paper (firm)",
+          "date": "2026-10-05",
+          "sourceUrl": "https://ccnc2027.ieee-ccnc.org/authors/call-work-progress-papers"
+        },
+        {
+          "label": "Workshop paper (extended)",
+          "date": "2026-10-19",
+          "sourceUrl": "https://ccnc2027.ieee-ccnc.org/authors/call-workshop-papers"
+        }
+      ],
+      "issuesFound": [
+        "All three current CFPs return HTTP 200; their distinct submission windows are closed.",
+        "The source failure is caused by an optional 2028 HTTP 401 probe.",
+        "The workshop and WiP pages use generic Paper Submission labels in places, so context is needed to avoid overwriting the technical-paper date."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Keep technical, WiP and workshop tracks distinct.",
+        "Remove these expired opportunities; do not show November camera-ready dates as new submissions.",
+        "Track 2028 probe status independently."
+      ]
+    },
+    {
+      "name": "IEEE PIMRC",
+      "homepage": "https://pimrc2027.ieee-pimrc.org/",
+      "verifiedDetailUrls": [
+        "https://pimrc2027.ieee-pimrc.org/authors/call-papers"
+      ],
+      "event": {
+        "startDate": "2027-09-07",
+        "endDate": "2027-09-10",
+        "location": "Lisbon, Portugal",
+        "sourceUrl": "https://pimrc2027.ieee-pimrc.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Paper",
+          "date": "2027-03-12",
+          "sourceUrl": "https://pimrc2027.ieee-pimrc.org/authors/call-papers"
+        }
+      ],
+      "issuesFound": [
+        "Current homepage and CFP return HTTP 200 and contain full event and submission information.",
+        "The reported failure is the optional 2028 hostname failing DNS resolution."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Use the verified March 12, 2027 paper deadline.",
+        "Do not treat July 16 final manuscript upload as a new submission.",
+        "Separate optional future discovery from current-source status."
+      ]
+    },
+    {
+      "name": "IEEE VTC Spring",
+      "homepage": "https://events.vtsociety.org/vtc2027-spring/",
+      "verifiedDetailUrls": [
+        "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/",
+        "https://events.vtsociety.org/vtc2027-spring/recent-results/",
+        "https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+      ],
+      "event": {
+        "startDate": "2027-06-20",
+        "endDate": "2027-06-23",
+        "location": "Hamburg, Germany",
+        "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/"
+      },
+      "relevantDates": [
+        {
+          "label": "Regular paper (final extension; closed)",
+          "date": "2026-10-14",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2026-12-20",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+        },
+        {
+          "label": "Recent Results paper",
+          "date": "2027-02-01",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/recent-results/"
+        }
+      ],
+      "issuesFound": [
+        "All three separate current track pages return HTTP 200.",
+        "The regular-paper CFP is explicitly marked CLOSED; February 1 belongs to Recent Results.",
+        "The reported series failure is an optional 2028 HTTP 404 probe."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Retain Workshop and Recent Results as separate active tracks.",
+        "Never overwrite the closed main-paper deadline with Recent Results.",
+        "Follow the actual current nav links; the main CFP slug is call-for-papers-2."
+      ]
+    },
+    {
+      "name": "IEEE VTC Fall",
+      "homepage": "https://events.vtsociety.org/vtc2027-fall/",
+      "verifiedDetailUrls": [
+        "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
+      ],
+      "event": {
+        "startDate": "2027-09-27",
+        "endDate": "2027-09-30",
+        "location": "Osaka, Japan",
+        "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/"
+      },
+      "relevantDates": [
+        {
+          "label": "Regular paper",
+          "date": "2027-02-01",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
+        },
+        {
+          "label": "Workshop proposal",
+          "date": "2027-01-25",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/",
+          "kind": "proposal",
+          "isInitialPaper": false
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-03-03",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/",
+          "kind": "proposal",
+          "isInitialPaper": false
+        }
+      ],
+      "issuesFound": [
+        "Current homepage and CFP return HTTP 200.",
+        "March 3 is the tutorial proposal deadline; it is not the regular-paper deadline.",
+        "The reported series failure is an optional 2028 HTTP 404 probe."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Associate dates within DOM rows rather than shifting between flattened labels.",
+        "Show February 1 for paper submissions; exclude proposals from the paper-only listing."
+      ]
+    },
+    {
+      "name": "ACM MobiCom",
+      "homepage": "https://www.sigmobile.org/mobicom/2027/",
+      "verifiedDetailUrls": [
+        "https://www.sigmobile.org/mobicom/2027/cfp.html"
+      ],
+      "event": {
+        "startDate": "2027-10-18",
+        "endDate": "2027-10-22",
+        "location": "Athens, Greece",
+        "sourceUrl": "https://www.sigmobile.org/mobicom/2027/"
+      },
+      "relevantDates": [
+        {
+          "label": "Summer abstract registration",
+          "date": "2026-08-26",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "Summer paper",
+          "date": "2026-09-02",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "Winter abstract registration",
+          "date": null,
+          "publishedValue": "TBD",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html"
+        },
+        {
+          "label": "Winter paper",
+          "date": null,
+          "publishedValue": "TBD",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html"
+        }
+      ],
+      "issuesFound": [
+        "Current homepage and CFP return HTTP 200.",
+        "Both winter dates are explicitly TBD, not January dates inferred from prior editions.",
+        "The reported failure is an optional 2028 HTTP 404 probe."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Keep the published summer dates closed and the winter deadlines unknown.",
+        "Revisit the real 2027 CFP for changes; do not invent a winter window."
+      ]
+    },
+    {
+      "name": "ACM MobiHoc",
+      "homepage": "https://sigmobile.org/grav/events/conferences/mobihoc",
+      "verifiedDetailUrls": [
+        "https://www.sigmobile.org/mobihoc/2026/"
+      ],
+      "event": {
+        "startDate": "2026-11-23",
+        "endDate": "2026-11-26",
+        "location": "Tokyo, Japan",
+        "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/"
+      },
+      "relevantDates": [
+        {
+          "label": "2026 main-paper registration",
+          "date": "2026-04-13",
+          "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "2026 main paper",
+          "date": "2026-04-20",
+          "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/",
+          "timezone": "AoE",
+          "time": "23:59"
+        }
+      ],
+      "issuesFound": [
+        "The current SIGMOBILE series directory lists editions through 2026; it does not publish a 2027 edition in the checked content.",
+        "The 2026 event site has substantive content and the event ended November 26.",
+        "The configured 2027 and 2028 candidates return HTTP 404; neither has a verified future CFP."
+      ],
+      "status": "no_future_edition_found_in_checked_official_sources",
+      "recommendations": [
+        "Monitor the authoritative SIGMOBILE series page for a new edition.",
+        "Use a no-published-future-edition state rather than claiming a verified 2027 CFP or keeping expired 2026 active."
+      ]
+    },
+    {
+      "name": "ACM CoNEXT",
+      "homepage": "https://conferences.sigcomm.org/co-next/2027/",
+      "verifiedDetailUrls": [
+        "https://conferences.sigcomm.org/co-next/2027/js/app.js?updated=20240802",
+        "https://conferences.sigcomm.org/co-next/2027/js/variables.js?updated=20240802",
+        "https://conferences.sigcomm.org/co-next/2027/partials/home.html?updated=200122",
+        "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+      ],
+      "event": {
+        "startDate": "2027-12-06",
+        "endDate": "2027-12-09",
+        "location": "Rio de Janeiro, Brazil",
+        "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/home.html?updated=200122",
+        "tentative": true,
+        "publishedQualification": "To be confirmed"
+      },
+      "relevantDates": [
+        {
+          "label": "December-round paper registration",
+          "date": "2026-11-27",
+          "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "December-round paper",
+          "date": "2026-12-04",
+          "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "June-round paper registration",
+          "date": "2027-05-28",
+          "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        },
+        {
+          "label": "June-round paper",
+          "date": "2027-06-04",
+          "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html",
+          "timezone": "AoE",
+          "time": "23:59"
+        }
+      ],
+      "issuesFound": [
+        "The HTTP 200 homepage has no static body text because content is loaded with Angular; it is not an unpublished site.",
+        "The homepage links app.js, whose templateUrl values identify the home and CFP partials. Both partials return HTTP 200 with substantive 2027 content.",
+        "The linked variables.js and home partial publish Rio de Janeiro and December 6–9, explicitly subject to confirmation.",
+        "Round labels are paragraph/bold/italic elements, not headings. Revision deadlines appear in separate lists and must not replace new-paper dates.",
+        "The optional 2028 candidate returns HTTP 404."
+      ],
+      "status": "verified_cfp_event_dates_tentative",
+      "recommendations": [
+        "Add a narrow adapter to read homepage-linked template paths and plain configuration values without executing remote code.",
+        "Surface the current December 4 and June 4 paper deadlines with AoE.",
+        "Display event dates as tentative, or support unknown confirmed dates while still listing known paper deadlines.",
+        "Keep paper registration, main paper and major revisions semantically distinct."
+      ]
+    },
+    {
+      "name": "IEEE HPSR",
+      "homepage": "https://hpsr2027.ieee-hpsr.org/",
+      "verifiedDetailUrls": [
+        "https://hpsr2027.ieee-hpsr.org/call-papers"
+      ],
+      "event": {
+        "startDate": "2027-06-15",
+        "endDate": "2027-06-18",
+        "location": "Paris, France",
+        "sourceUrl": "https://hpsr2027.ieee-hpsr.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main paper",
+          "date": "2026-12-18",
+          "sourceUrl": "https://hpsr2027.ieee-hpsr.org/call-papers"
+        }
+      ],
+      "issuesFound": [
+        "The homepage news link authors/call-papers returns HTTP 404, but the actual Technical Papers menu points to call-papers, which returns HTTP 200 with the current CFP.",
+        "The homepage marks the paper deadline as extended."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Prefer canonical navigation CFP links and retain failed news aliases as secondary-link diagnostics.",
+        "Refresh stored deadlines from the canonical CFP; do not preserve an older seed date over a verified extension."
+      ]
+    },
+    {
+      "name": "IEEE ICMLCN",
+      "homepage": "https://icmlcn2027.ieee-icmlcn.org/",
+      "verifiedDetailUrls": [
+        "https://icmlcn2027.ieee-icmlcn.org/call-papers"
+      ],
+      "event": {
+        "startDate": "2027-06-14",
+        "endDate": "2027-06-16",
+        "location": "Paris, France",
+        "sourceUrl": "https://icmlcn2027.ieee-icmlcn.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main paper",
+          "date": "2026-12-30",
+          "sourceUrl": "https://icmlcn2027.ieee-icmlcn.org/call-papers"
+        }
+      ],
+      "issuesFound": [
+        "The homepage news link authors/call-papers returns HTTP 404, but the actual Technical Papers menu points to call-papers, which returns HTTP 200 with the current CFP.",
+        "Homepage acceptance year is inconsistent (2026); the detailed CFP gives March 13, 2027.",
+        "The CFP is published, but its Submit a Paper link is marked Coming Soon."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Prefer canonical navigation CFP links and retain failed news aliases as secondary-link diagnostics.",
+        "Refresh stored deadlines from the canonical CFP; do not preserve an older seed date over a verified extension."
+      ]
+    },
+    {
+      "name": "IEEE DySPAN",
+      "homepage": "https://dyspan2027.ieee-dyspan.org/",
+      "verifiedDetailUrls": [
+        "https://dyspan2027.ieee-dyspan.org/call-papers",
+        "https://dyspan2027.ieee-dyspan.org/authors/call-posters-and-demos"
+      ],
+      "event": {
+        "startDate": "2027-05-17",
+        "endDate": "2027-05-20",
+        "location": "Ottawa, Canada",
+        "sourceUrl": "https://dyspan2027.ieee-dyspan.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main paper",
+          "date": "2026-12-07",
+          "sourceUrl": "https://dyspan2027.ieee-dyspan.org/call-papers"
+        },
+        {
+          "label": "Poster/demo abstract",
+          "date": "2027-01-15",
+          "sourceUrl": "https://dyspan2027.ieee-dyspan.org/authors/call-posters-and-demos",
+          "track": "poster/demo"
+        }
+      ],
+      "issuesFound": [
+        "The homepage news link authors/call-papers returns HTTP 404, but the actual Technical Papers menu points to call-papers, which returns HTTP 200 with the current CFP.",
+        "Poster/demo abstract deadline is distinct from the main paper deadline."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Prefer canonical navigation CFP links and retain failed news aliases as secondary-link diagnostics.",
+        "Refresh stored deadlines from the canonical CFP; do not preserve an older seed date over a verified extension.",
+        "Keep the poster/demo abstract opportunity separately labeled."
+      ]
+    },
+    {
+      "name": "IEEE SECON",
+      "homepage": "https://secon2027.ieee-secon.org/",
+      "verifiedDetailUrls": [
+        "https://secon2027.ieee-secon.org/call-papers"
+      ],
+      "event": {
+        "startDate": "2027-05-05",
+        "endDate": "2027-05-07",
+        "location": "Lisbon, Portugal",
+        "sourceUrl": "https://secon2027.ieee-secon.org/"
+      },
+      "relevantDates": [
+        {
+          "label": "Main paper",
+          "date": "2026-12-22",
+          "sourceUrl": "https://secon2027.ieee-secon.org/call-papers"
+        }
+      ],
+      "issuesFound": [
+        "The homepage news link authors/call-papers returns HTTP 404, but the actual Technical Papers menu points to call-papers, which returns HTTP 200 with the current CFP.",
+        "The canonical CFP explicitly marks the paper date as extended.",
+        "December 7 workshop proposal and December 11 special-session proposal are not paper submissions."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Prefer canonical navigation CFP links and retain failed news aliases as secondary-link diagnostics.",
+        "Refresh stored deadlines from the canonical CFP; do not preserve an older seed date over a verified extension."
+      ]
+    },
+    {
+      "name": "IEEE Communications Society conference directory",
+      "homepage": "https://www.comsoc.org/conferences-events/search",
+      "verifiedDetailUrls": [
+        "https://www.comsoc.org/conferences-events/portfolio-conferences-events/conferences-events-history"
+      ],
+      "event": null,
+      "relevantDates": [],
+      "issuesFound": [
+        "The conference directory returns HTTP 200 and lists 20 events in 2027 in the checked content.",
+        "The reported partial failures are four broken news aliases on individual event sites and one protected GLOBECOM news node, not failure of the directory itself.",
+        "The directory includes current 2026 events; submission status must be checked on their own CFP pages."
+      ],
+      "status": "verified_current_cfp",
+      "recommendations": [
+        "Preserve good directory discoveries while recording individual detail failures.",
+        "Follow published event navigation/Authors links rather than guessed authors/call-papers patterns.",
+        "Use verified canonical CFP content before declaring a conference unavailable."
+      ]
+    }
+  ],
+  "futureProbeChecks": [
+    {
+      "url": "https://globecom2027.ieee-globecom.org/",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "url": "https://icc2028.ieee-icc.org/",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "url": "https://wcnc2028.ieee-wcnc.org/",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "url": "https://ccnc2028.ieee-ccnc.org/",
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    {
+      "url": "https://infocom2028.ieee-infocom.org/",
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "url": "https://pimrc2028.ieee-pimrc.org/",
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "url": "https://globecom2028.ieee-globecom.org/",
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "url": "https://events.vtsociety.org/vtc2028-spring/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://events.vtsociety.org/vtc2028-fall/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://www.sigmobile.org/mobicom/2028/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://www.sigmobile.org/mobihoc/2028/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://conferences.sigcomm.org/co-next/2028/",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "followUpFindings": [
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "SECON special-session papers",
+      "sourceUrl": "https://secon2027.ieee-secon.org/call-for-papers/call-tutorial-proposals",
+      "verifiedTitle": "Call for Special Sessions",
+      "findings": [
+        "The URL contains tutorial-proposals, but the actual title and CFP body describe Special Sessions.",
+        "Special-session proposal submission is December 11, 2026; special-session paper submission is January 31, 2027.",
+        "The January 31 paper date must be a separate Special session paper track, not overwrite the regular December 22, 2026 deadline and not be discarded as a tutorial proposal."
+      ],
+      "relevantDates": [
+        {
+          "label": "Special session paper",
+          "date": "2027-01-31"
+        },
+        {
+          "label": "Special session proposal",
+          "date": "2026-12-11",
+          "isInitialPaper": false
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "SECON workshop papers",
+      "sourceUrl": "https://secon2027.ieee-secon.org/call-for-papers/call-workshop-proposals",
+      "findings": [
+        "The proposal CFP also contains an explicit separate workshop-paper schedule.",
+        "Workshop paper submission is January 31, 2027; organizer proposal submission is December 7, 2026.",
+        "Retain the real workshop-paper date without naming the paper track Call for Workshop Proposals."
+      ],
+      "relevantDates": [
+        {
+          "label": "Workshop paper",
+          "date": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "HPSR workshop reference schedule",
+      "sourceUrl": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
+      "findings": [
+        "The page gives a reference workshop-paper timeline ending March 15, 2027.",
+        "It explicitly says the chairs will confirm the timeline after workshop proposal decisions; this is a tentative date.",
+        "The organizer proposal deadline is November 23, 2026 AoE and must not be confused with workshop papers."
+      ],
+      "relevantDates": [
+        {
+          "label": "Workshop paper",
+          "date": "2027-03-15",
+          "status": "tentative"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "DySPAN workshop papers",
+      "sourceUrl": "https://dyspan2027.ieee-dyspan.org/authors/call-workshops-and-tutorials",
+      "findings": [
+        "The workshop/tutorial proposal call explicitly publishes February 14, 2027 for workshop/tutorial paper submission and December 7, 2026 for proposals.",
+        "Preserve the paper date as a separate workshop opportunity, not as a named workshop called Call for Workshops and Tutorials."
+      ],
+      "relevantDates": [
+        {
+          "label": "Workshop paper",
+          "date": "2027-02-14"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "ICC and WCNC Authors hub classification",
+      "sourceUrls": [
+        "https://icc2027.ieee-icc.org/authors",
+        "https://wcnc2027.ieee-wcnc.org/authors"
+      ],
+      "findings": [
+        "The April 2, 2027 ICC and January 15, 2027 WCNC dates are Submission of Final Information, not paper submissions.",
+        "Each is inside one div.important-date with its own h4 label and time element. The error is classification of final information, not date/label ordering.",
+        "These dates must not overwrite ICC October 30, 2026 or WCNC November 9, 2026 paper deadlines."
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "CNC workshop semantic date sidebar",
+      "sourceUrl": "https://silverbullet9.github.io/infocom-2027-cnc/",
+      "findings": [
+        "The actual December 29, 2026 paper deadline is inside aside#dates.date-box, with dt Paper submission and time datetime=2026-12-29.",
+        "The same aside explicitly states author deadlines are provisional.",
+        "Deleting all aside elements erases the schedule and can incorrectly classify this published CFP as unannounced; preserve semantic date containers."
+      ],
+      "relevantDates": [
+        {
+          "label": "CNC workshop paper",
+          "date": "2026-12-29",
+          "status": "tentative"
+        }
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "INFOCOM date wording and timezone preservation",
+      "sourceUrl": "https://infocom2027.ieee-infocom.org/call-papers",
+      "findings": [
+        "The detailed CFP uses Abstract Due and Full Paper Due in separate p elements, each with 11:59 p.m. AoE.",
+        "Extraction must recognize Abstract Due in addition to Abstract Submission Deadline.",
+        "When homepage and detail dates agree, merge the detail timezone rather than keep the less precise homepage row."
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:40:04Z",
+      "name": "IEEE event-date metadata",
+      "sourceUrls": [
+        "https://icc2027.ieee-icc.org/",
+        "https://infocom2027.ieee-infocom.org/",
+        "https://globecom2026.ieee-globecom.org/",
+        "https://ccnc2027.ieee-ccnc.org/"
+      ],
+      "findings": [
+        "All four homepages contain their event range in h4.fw-normal.my-4 > time[datetime].",
+        "The datetime attribute is an ISO start/end interval and provides reliable event dates even when a text heuristic fails.",
+        "The shared CMS offset is not evidence of the local venue timezone and must not be used to infer submission cutoff zones."
+      ]
+    }
+  ],
+  "additionalTrackChecks": [
+    {
+      "checkedAt": "2026-12-01T13:47:10Z",
+      "name": "NOMS track separation",
+      "sourceUrls": [
+        "https://noms2027.ieee-noms.org/authors",
+        "https://noms2027.ieee-noms.org/authors/call-technical-session-paper",
+        "https://noms2027.ieee-noms.org/authors/call-experience-session-papers",
+        "https://noms2027.ieee-noms.org/authors/call-demo-papers",
+        "https://noms2027.ieee-noms.org/authors/call-dissertation-digest-papers",
+        "https://noms2027.ieee-noms.org/authors/call-doctoral-symposium-papers"
+      ],
+      "relevantDates": [
+        {
+          "label": "Technical-session paper",
+          "date": "2026-11-30",
+          "qualification": "firm"
+        },
+        {
+          "label": "Experience-session paper",
+          "date": "2026-12-15",
+          "qualification": "extended"
+        },
+        {
+          "label": "Demo paper",
+          "date": "2027-01-31"
+        },
+        {
+          "label": "Doctoral-symposium paper",
+          "date": "2026-11-23"
+        },
+        {
+          "label": "Dissertation-digest paper",
+          "date": "2026-01-11",
+          "qualification": "Published this way on both Authors hub and detailed CFP; do not silently change year."
+        }
+      ],
+      "findings": [
+        "Generic labels in the Authors hub require their enclosing section heading to identify the track.",
+        "January 31 is a demo submission date, not the technical-paper deadline.",
+        "Experience-session papers remain open through December 15 and must not disappear when merged with other tracks."
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:47:10Z",
+      "name": "ICBC track separation",
+      "sourceUrls": [
+        "https://icbc2027.ieee-icbc.org/authors",
+        "https://icbc2027.ieee-icbc.org/authors/call-papers",
+        "https://icbc2027.ieee-icbc.org/authors/call-workshop-papers"
+      ],
+      "relevantDates": [
+        {
+          "label": "Main full/short paper",
+          "date": "2026-12-03"
+        },
+        {
+          "label": "Poster/demo",
+          "date": "2026-12-03"
+        },
+        {
+          "label": "Workshop paper",
+          "date": "2027-03-07",
+          "status": "tentative"
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-03-07",
+          "isInitialPaper": false
+        }
+      ],
+      "findings": [
+        "The Authors hub uses Submission Due for multiple distinct tracks.",
+        "The workshop proposal CFP explicitly calls its March 7 paper schedule a proposed timeline.",
+        "March 7 must not overwrite the main December 3 deadline."
+      ]
+    },
+    {
+      "checkedAt": "2026-12-01T13:47:10Z",
+      "name": "HPSR timezone scope",
+      "sourceUrl": "https://hpsr2027.ieee-hpsr.org/authors",
+      "findings": [
+        "AoE occurs only in the November 23 workshop-proposal date block, not the December 18 main-paper block.",
+        "The main-paper deadline must not inherit this AoE qualifier.",
+        "A global all-deadlines expression without word boundaries can match the letters all inside Call and wrongly spread a local timezone to all tracks."
+      ]
+    }
+  ],
+  "pdfChecks": [
+    {
+      "checkedAt": "2026-12-01T13:51:17Z",
+      "url": "http://events.vtsociety.org/vtc2027-spring/wp-content/uploads/sites/52/2026/11/VTC-Spring2027-W7-CFP_Updated-1.pdf",
+      "status": 200,
+      "findings": [
+        "The initial workshop-paper deadline is December 20, 2026, expressed with an abbreviated month followed by a period.",
+        "Only final-paper submission is TBD; the initial paper CFP is already published.",
+        "This page must not be classified as unannounced merely because an unrelated later milestone says TBD."
+      ],
+      "deadline": "2026-12-20",
+      "track": "Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoV"
+    },
+    {
+      "checkedAt": "2026-12-01T13:51:17Z",
+      "url": "https://pimrc2027.ieee-pimrc.org/sites/default/files/downloads/2026-07/pimrc-2027_call-for-papers_0.pdf",
+      "status": 200,
+      "findings": [
+        "The initial-paper deadline is March 12, 2027, written in year-month-name-day order.",
+        "This agrees with the verified HTML CFP.",
+        "A PDF parsing failure here is a supported date-format gap, not missing published CFP content."
+      ],
+      "deadline": "2027-03-12"
+    }
+  ],
+  "additionalSourceFindings": [
+    {
+      "reportedAt": "2026-12-01T13:57:18Z",
+      "reportedBy": "frontend audit via root",
+      "name": "IEEE ANTS 2026 workshop pages",
+      "sourceUrls": [
+        "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
+        "https://ants2026.ieee-ants.org/call-papers/authors",
+        "https://ants2026.ieee-ants.org/workshop"
+      ],
+      "deadline": "2026-09-12",
+      "findings": [
+        "The workshop-paper CFP and Authors hub publish a common September 12, 2026 firm deadline and list all nine workshops.",
+        "The individual WS01–WS09 topic pages omit separate dates because the common schedule supplies the submission deadline.",
+        "The /workshop page is an event-schedule image, not a missing paper CFP.",
+        "The WS08 external Google Sites page has an older August 13 date that conflicts with the current official common schedule; prefer the verified current conference CFP."
+      ],
+      "verificationScope": "Primary-page findings supplied by the team's separate frontend audit; no independent repeat fetch was performed in this agent."
+    },
+    {
+      "reportedAt": "2026-12-01T13:57:18Z",
+      "reportedBy": "frontend audit via root",
+      "name": "CommNet 2026",
+      "homepage": "http://www.commnet-conf.org/",
+      "deadline": "2026-10-10",
+      "findings": [
+        "The source HTML contains an October 10 submission deadline despite a previous empty-content extraction.",
+        "The separate audit confirmed an empty article#node-page-6 was preferred over substantive homepage content. The homepage and five linked workshops publish the same October 10 deadline; all are closed as of this audit."
+      ],
+      "verificationScope": "Confirmed by the team's separate frontend audit from official page contents; this agent did not repeat the network fetch."
+    },
+    {
+      "reportedAt": "2026-12-01T13:57:18Z",
+      "reportedBy": "frontend audit via root",
+      "name": "Hong Kong 6G Wireless Summit 2026",
+      "homepage": "https://hk6gws2026.ieee-hk6gws.org/",
+      "findings": [
+        "The separate audit checked the homepage and /poster-information. The poster page contains December 3 session times and presenter names, not a submission deadline.",
+        "No public call for papers, submission deadline, or linked CFP PDF was found in those checked official pages. This describes the checked evidence rather than asserting that no submission process exists anywhere."
+      ],
+      "status": "no_public_submission_deadline_in_checked_official_pages"
+    }
+  ],
+  "notes": [
+    "An optional next-year URL failure is not evidence that an established current edition failed.",
+    "HTTP 401 on a future candidate is recorded as unavailable/unverified, not proof that the event is cancelled or unpublished.",
+    "No guessed submission deadlines were added. Dates marked TBD remain unknown. Tentative event/workshop dates retain that qualification.",
+    "Expired deadlines are included in this audit only as evidence for correct removal and track classification."
+  ]
+}

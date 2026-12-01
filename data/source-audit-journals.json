@@ -1,0 +1,941 @@
+{
+  "auditedAt": "2026-12-01T13:22:47.028Z",
+  "asOfDate": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "purpose": "Audit actual configured journal sources, distinguish reachable human links from successful automated collection, and identify discovery gaps.",
+  "methods": {
+    "http": "One ordinary request per directory using the collector identifying User-Agent; no proxy, cookie borrowing, identity spoofing or challenge bypass.",
+    "browser": "Ordinary installed headless Chromium, default headers, one navigation per requested blocked provider; stopped on access restriction.",
+    "manualWeb": "Official publisher pages and navigation inspected through web search/open. Some responses are cached/indexed; these are manual evidence only, never automated collection success.",
+    "detailReview": "All 19 dated open IEEE calls and all 22 Nature collection candidates across the two current pages were fetched using the collector identifying User-Agent. Scope keyword matches were compared with entire page text."
+  },
+  "summary": {
+    "directoryProbes": 17,
+    "successfulDirectories": 9,
+    "accessRestrictedDirectories": 8,
+    "detailPagesChecked": 41,
+    "detailHttpFailures": 0,
+    "openIEEEWlanMatches": 1,
+    "openNatureWlanMatches": 2,
+    "knownMdpiIssuesManuallyRechecked": 5,
+    "knownDeadlineCorrections": 0,
+    "newManuallyVerifiedEligibleIssues": 1
+  },
+  "directories": [
+    {
+      "name": "IEEE JSAC",
+      "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:15:55.804Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 1,
+      "closedDirectoryCount": 69,
+      "detailPagesChecked": 1,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE OJ-COMS",
+      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:15:57.419Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 1,
+      "closedDirectoryCount": 46,
+      "detailPagesChecked": 1,
+      "detailHttpFailures": 0,
+      "wlanMatches": [
+        {
+          "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
+          "deadline": "2026-12-31",
+          "openAsOfAudit": true,
+          "keywords": [
+            "Wi-Fi"
+          ]
+        }
+      ],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE Wireless Communications",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:15:58.935Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 3,
+      "closedDirectoryCount": 72,
+      "detailPagesChecked": 3,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:00.470Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 8,
+      "closedDirectoryCount": 77,
+      "detailPagesChecked": 8,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:01.984Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 4,
+      "closedDirectoryCount": 80,
+      "detailPagesChecked": 4,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE Communications Standards Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:03.506Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 2,
+      "closedDirectoryCount": 36,
+      "detailPagesChecked": 2,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "IEEE TGCN",
+      "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:05.031Z",
+      "title": "Call For Papers | IEEE Communications Society",
+      "automatedRetrieval": "success",
+      "candidateCount": 0,
+      "closedDirectoryCount": 18,
+      "detailPagesChecked": 0,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "Computer Networks",
+      "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:06.548Z",
+      "title": "ScienceDirect",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "Computer Communications",
+      "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:08.363Z",
+      "title": "ScienceDirect",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "MDPI Sensors",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues?search=wireless",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:10.073Z",
+      "title": "Access Denied",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "MDPI Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues?search=wireless",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:11.672Z",
+      "title": "Access Denied",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "npj Wireless Technology",
+      "url": "https://www.nature.com/npjwireltech/collections?type=collection",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:13.213Z",
+      "title": "Collections | npj Wireless Technology",
+      "automatedRetrieval": "success",
+      "candidateCount": 12,
+      "closedDirectoryCount": 0,
+      "detailPagesChecked": 12,
+      "detailHttpFailures": 0,
+      "wlanMatches": [],
+      "falseZeroFound": false
+    },
+    {
+      "name": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/npjwireltech/collections?type=collection&page=2",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-01T13:16:16.478Z",
+      "title": "Collections | npj Wireless Technology",
+      "automatedRetrieval": "success",
+      "candidateCount": 10,
+      "closedDirectoryCount": 0,
+      "detailPagesChecked": 10,
+      "detailHttpFailures": 0,
+      "wlanMatches": [
+        {
+          "url": "https://www.nature.com/collections/iijfcheceh",
+          "deadline": "2027-02-15",
+          "openAsOfAudit": true,
+          "keywords": [
+            "IEEE 802.11",
+            "WLAN",
+            "Wi-Fi"
+          ]
+        },
+        {
+          "url": "https://www.nature.com/collections/adaadbchbd",
+          "deadline": "2027-01-31",
+          "openAsOfAudit": true,
+          "keywords": [
+            "Wi-Fi"
+          ]
+        },
+        {
+          "url": "https://www.nature.com/collections/hccfecfhcd",
+          "deadline": "2026-11-01",
+          "openAsOfAudit": false,
+          "keywords": [
+            "Wi-Fi"
+          ]
+        }
+      ],
+      "falseZeroFound": false
+    },
+    {
+      "name": "MDPI Electronics canonical",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:19.482Z",
+      "title": "Access Denied",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "MDPI Sensors canonical",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:21.044Z",
+      "title": "Access Denied",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "MDPI ASI canonical",
+      "url": "https://www.mdpi.com/journal/asi/special_issues",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:22.663Z",
+      "title": "Access Denied",
+      "automatedRetrieval": "access_restricted"
+    },
+    {
+      "name": "Elsevier subject CFP index",
+      "url": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+      "httpStatus": 403,
+      "checkedAt": "2026-12-01T13:16:24.186Z",
+      "title": "ScienceDirect",
+      "automatedRetrieval": "access_restricted"
+    }
+  ],
+  "browserChecks": [
+    {
+      "name": "MDPI known Sensors issue",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "checkedAt": "2026-12-01T13:20:05.058Z",
+      "httpStatus": 403,
+      "title": "Access Denied",
+      "mode": "ordinary-headless-chromium-no-overrides",
+      "outcome": "access_restricted",
+      "evidence": "Rendered Access Denied message.",
+      "recommendation": "Do not introduce a browser fallback on this evidence; it also failed."
+    },
+    {
+      "name": "Elsevier Computer Networks CFP",
+      "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+      "checkedAt": "2026-12-01T13:20:10.434Z",
+      "httpStatus": 403,
+      "title": "ScienceDirect",
+      "mode": "ordinary-headless-chromium-no-overrides",
+      "outcome": "access_restricted",
+      "evidence": "Rendered content-delivery error CPE00001.",
+      "recommendation": "Do not introduce a browser fallback on this evidence; it also failed."
+    }
+  ],
+  "publisherFindings": [
+    {
+      "publisher": "MDPI",
+      "correctUrls": true,
+      "canonicalDirectories": [
+        "https://www.mdpi.com/journal/sensors/special_issues",
+        "https://www.mdpi.com/journal/electronics/special_issues",
+        "https://www.mdpi.com/journal/asi/special_issues"
+      ],
+      "navigationEvidence": [
+        "https://www.mdpi.com/journal/sensors",
+        "https://www.mdpi.com/journal/electronics",
+        "https://www.mdpi.com/journal/asi"
+      ],
+      "pagination": {
+        "currentParameter": "page",
+        "observedNext": "https://www.mdpi.com/journal/electronics/special_issues?page=2",
+        "itemsPerPage": 12,
+        "electronicsPagesObserved": 80,
+        "asiPagesObserved": 2,
+        "note": "The current site lists open/closed labels and per-card Deadline dates. Some cached older pages use page_no; follow actual Next anchors rather than synthesizing old query forms."
+      },
+      "searchScope": "Current visible search field says title or keyword. A single wireless query does not establish coverage of every Wi-Fi/802.11 scope mention; no current supported search query parameter was established in this audit.",
+      "subjectSections": [
+        {
+          "journal": "Sensors",
+          "url": "https://www.mdpi.com/journal/sensors/sections/communications",
+          "navigation": "Journal section → Open Special Issues",
+          "listUrl": "https://www.mdpi.com/journal/sensors/special_issues?facets=NobwRAlgJmBcYGcCmBjALhA9gOwWANGAG4CGANgK5JxgCMADPQCwFhkkBGSZNAwpgFsBFbBBQkMOPAF984aDQRoJFPIVKVq8TAAck2Vuy494AZQocBEBAiy4ABLv1hpAXSA",
+          "pagesObserved": 7,
+          "note": "The literal linked facet URL is evidence, not a stable identifier to synthesize. Prefer discovering this link from the section page."
+        },
+        {
+          "journal": "Electronics",
+          "url": "https://www.mdpi.com/journal/electronics/sections/microwave_and_wireless_communications",
+          "navigation": "Journal section → Open Special Issues",
+          "note": "Narrower official entry point than all 80 journal-list pages. Networks is another potentially relevant section; scope filtering remains necessary."
+        }
+      ],
+      "accessFinding": "Canonical directory URLs also returned 403, so canonicalization alone does not solve the collector failure. Runtime Chromium received the same restriction on a valid known issue.",
+      "feedsAndAlternates": "Official pages show RSS and flyer controls, but no current suitable CFP-specific RSS/JSON or reachable known-issue PDF alternative was verified. Do not fabricate an endpoint or claim RSS contains CFPs."
+    },
+    {
+      "publisher": "Elsevier",
+      "correctUrls": true,
+      "canonicalDirectories": [
+        "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers"
+      ],
+      "alternateOfficialDirectory": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+      "accessFinding": "Both journal directories and the official subject index return 403 with the current collector identity. Ordinary Chromium on the Computer Networks directory also rendered content-delivery error CPE00001. No working fallback was demonstrated.",
+      "manualEvidence": "The official subject-index search result contains open calls, but the direct page cannot be freshly retrieved. Therefore 403 cannot be interpreted as zero calls or a dead URL.",
+      "unresolvedCandidates": [
+        {
+          "journal": "Computer Networks",
+          "title": "Wireless beyond limits: AI, 6G, Quantum, and new horizons",
+          "listedDeadline": "2027-01-31",
+          "evidenceUrl": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+          "evidenceType": "official-domain indexed result only",
+          "readyToSeed": false,
+          "reason": "Fresh primary scope and exact CFP detail link not verified. Do not promote to an automated successful result."
+        },
+        {
+          "journal": "Computer Communications",
+          "title": "Special Issue of IFIP Networking 2026",
+          "listedDeadline": "2027-01-29",
+          "evidenceUrl": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+          "evidenceType": "official-domain indexed result; conference organizer confirms selected-paper special issue exists",
+          "organizerUrl": "https://networking.ifip.org/2026/",
+          "readyToSeed": false,
+          "reason": "Explicit WLAN scope, eligibility and fresh primary deadline unverified; selected-paper invitation may restrict eligibility."
+        }
+      ],
+      "feedsAndAlternates": "No suitable openly documented CFP RSS/JSON or official alternative hosting was verified."
+    },
+    {
+      "publisher": "IEEE ComSoc",
+      "canonicalUrlsCorrect": true,
+      "openDatedDetailsChecked": 19,
+      "allDetailsHttp200": true,
+      "confirmedOpenWlanMatches": 1,
+      "falseZeroFound": false,
+      "note": "All zero-match open call details lacked IEEE802.11/WLAN/Wi-Fi both in scope and full text. Historical Wi-Fi-specific JSAC and Standards Magazine issues are marked Closed. TGCN exposes periodic general/proposal calls but no dated open matching special issue."
+    },
+    {
+      "publisher": "Springer Nature",
+      "canonicalCollectionUrl": "https://www.nature.com/npjwireltech/collections",
+      "currentConfiguredPagesWork": true,
+      "collectionsChecked": 22,
+      "confirmedOpenWlanMatches": 2,
+      "falseZeroFound": false,
+      "pagination": "The current first page links page=2; follow Next links dynamically because two fixed pages may become incomplete when new collections are added.",
+      "expiredMatchingCollection": {
+        "url": "https://www.nature.com/collections/hccfecfhcd",
+        "deadline": "2026-11-01",
+        "include": false
+      },
+      "scopeOnlyCaution": {
+        "url": "https://www.nature.com/collections/hcjjigeedi",
+        "finding": "Full page contains Wi-Fi but extracted call scope does not; retain scope-only matching to avoid treating published article text as CFP evidence."
+      },
+      "linkedRss": {
+        "url": "https://www.nature.com/npjwireltech.rss",
+        "officiallyLinked": true,
+        "cfpCoverageVerified": false,
+        "note": "Journal article RSS is not established as a collection-discovery feed."
+      },
+      "accessNote": "Web reader sometimes failed on cookie-related redirects, while direct collector requests completed with 200 and real collection content. Do not confuse that reader limitation with runtime source failure."
+    }
+  ],
+  "knownMdpiIssues": [
+    {
+      "id": "sensors-channel-modeling-2027",
+      "journal": "Sensors — Communications",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
+      "deadline": "2027-01-31",
+      "scopeSummary": "The stated scope includes measurement and models for Wi-Fi systems and channels.",
+      "manualRead": "Official publisher detail page retrieved by web tool; crawler cache age reported as five days.",
+      "reviewedAt": "2026-12-01T13:22:47.028Z",
+      "seedDeadlineCorrection": null,
+      "automationStatus": "access_restricted",
+      "automationSuccess": false
+    },
+    {
+      "id": "electronics-wireless-transmission-2027",
+      "journal": "Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
+      "deadline": "2027-02-15",
+      "scopeSummary": "The introduction explicitly includes Wi-Fi among transmission technologies covered.",
+      "manualRead": "Initial web open returned HTTP 429; later official-domain search retrieval returned full publisher content, with three-week crawl age. This is not evidence of current runtime HTTP success.",
+      "reviewedAt": "2026-12-01T13:22:47.028Z",
+      "seedDeadlineCorrection": null,
+      "automationStatus": "access_restricted",
+      "automationSuccess": false
+    },
+    {
+      "id": "asi-smart-infrastructure-2027",
+      "journal": "Applied System Innovation",
+      "url": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
+      "deadline": "2027-02-20",
+      "scopeSummary": "Scope includes Wi-Fi 6/7 connectivity for buildings and industrial applications.",
+      "manualRead": "Followed ASI home to Special Issues list to this issue; list and detail agree on deadline.",
+      "reviewedAt": "2026-12-01T13:22:47.028Z",
+      "seedDeadlineCorrection": null,
+      "automationStatus": "access_restricted",
+      "automationSuccess": false
+    },
+    {
+      "id": "electronics-smart-iot-2027",
+      "journal": "Electronics",
+      "url": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
+      "deadline": "2027-04-15",
+      "scopeSummary": "Solicited topics explicitly include Wi-Fi 7, next-generation WLAN protocols and performance.",
+      "manualRead": "Official publisher detail page and deadline retrieved by web tool; crawl age one week.",
+      "reviewedAt": "2026-12-01T13:22:47.028Z",
+      "seedDeadlineCorrection": null,
+      "automationStatus": "access_restricted",
+      "automationSuccess": false
+    },
+    {
+      "id": "sensors-indoor-localization-2027",
+      "journal": "Sensors",
+      "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
+      "deadline": "2027-04-30",
+      "scopeSummary": "Topics explicitly include FTM and CSI-based Wi-Fi localization.",
+      "manualRead": "Official publisher detail page retrieved by web tool with current-day crawl label; ordinary runtime Chromium still returned HTTP 403.",
+      "reviewedAt": "2026-12-01T13:22:47.028Z",
+      "seedDeadlineCorrection": null,
+      "automationStatus": "access_restricted",
+      "automationSuccess": false
+    }
+  ],
+  "newCandidates": [
+    {
+      "readyToSeed": {
+        "id": "electronics-ai-localization-2027",
+        "title": "Localization, Navigation, and Channel Modeling: AI Solutions for Complex Indoor and Urban Environments",
+        "journal": "Electronics",
+        "publisher": "MDPI",
+        "deadline": "2027-05-31",
+        "url": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
+        "sourceUrl": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
+        "topics": [
+          "Wi-Fi localization",
+          "Channel modeling",
+          "AI"
+        ],
+        "matchedKeywords": [
+          "Wi-Fi"
+        ],
+        "verifiedAt": "2026-12-01T13:22:47.028Z",
+        "note": "Wi-Fi를 활용한 실내 위치 추정이 공식 모집 범위에 포함됩니다. 공식 페이지 문서 열람으로 수동 확인한 공고이며 MDPI 자동 수집 접근 제한은 별도로 표시됩니다."
+      },
+      "scopeEvidence": {
+        "url": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
+        "section": "Special Issue Information",
+        "summary": "Indoor-positioning discussion explicitly names Wi-Fi among relevant methods. The topic list includes localization, radio maps and learned propagation models.",
+        "deadlineLabel": "Submission deadline",
+        "deadline": "2027-05-31",
+        "manualRetrieval": "Full official publisher page opened through web tool, crawl age six days.",
+        "automatedCollectionVerified": false
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "high",
+      "action": "Keep URLs for valid but restricted MDPI/Elsevier sources and label them automated-access restricted rather than missing or zero-result."
+    },
+    {
+      "priority": "high",
+      "action": "Do not implement Chromium fallback as a claimed repair: the ordinary browser probe also failed for both restricted providers."
+    },
+    {
+      "priority": "medium",
+      "action": "Follow current publisher pagination Next links; use MDPI section navigation and scope validation, with a bounded crawl budget and explicit partial-coverage status."
+    },
+    {
+      "priority": "medium",
+      "action": "Retain successful IEEE zero-match results as successful scans with no current WLAN match; retain existing OJ-COMS and Nature matching calls."
+    },
+    {
+      "priority": "medium",
+      "action": "Add the newly verified MDPI localization call as a manually verified seed if desired, while preserving separate automated-access status."
+    },
+    {
+      "priority": "low",
+      "action": "Do not count generic journal RSS, historical PDFs, related published article Wi-Fi mentions or cached snippets as successful current CFP acquisition."
+    }
+  ],
+  "detailAudit": [
+    {
+      "source": "IEEE JSAC",
+      "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems",
+      "directoryDeadline": "2027-03-31",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE OJ-COMS",
+      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
+      "directoryDeadline": "2026-12-31",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [
+        "Wi-Fi"
+      ],
+      "wlanAnywhereKeywords": [
+        "Wi-Fi"
+      ],
+      "parsedDeadline": "2026-12-31",
+      "error": null
+    },
+    {
+      "source": "IEEE Wireless Communications",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing",
+      "directoryDeadline": "2027-03-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Wireless Communications",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
+      "directoryDeadline": "2027-01-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Wireless Communications",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/ai-empowered-underwater-wireless-optical-communications-science-exploration-and-defense-applications",
+      "directoryDeadline": "2026-12-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/intelligent-electromagnetic-environments-and-adaptive-transceiver-design-6g-and-beyond",
+      "directoryDeadline": "2027-04-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense",
+      "directoryDeadline": "2027-03-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment",
+      "directoryDeadline": "2027-03-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-agentic-ai-environment",
+      "directoryDeadline": "2027-02-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/post-quantum-cryptography-real-world-deployment",
+      "directoryDeadline": "2027-02-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-agents-communications-and-networking-architectures-protocols-and-orchestration",
+      "directoryDeadline": "2027-02-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication",
+      "directoryDeadline": "2027-01-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-and-privacy-multimodal-embodied-iot",
+      "directoryDeadline": "2026-12-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing",
+      "directoryDeadline": "2027-04-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
+      "directoryDeadline": "2027-03-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
+      "directoryDeadline": "2026-12-31",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Network",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/towards-intellicise-agent-communication-networks-autonomous-integration-and-evolution-humans-and-networks",
+      "directoryDeadline": "2026-12-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Standards Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures",
+      "directoryDeadline": "2027-06-15",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "IEEE Communications Standards Magazine",
+      "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/post-quantum-secure-and-ai-native-standards-6g-and-intelligent-iot-networks",
+      "directoryDeadline": "2026-12-01",
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/hfbccjjega",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/eefbadbefd",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/bfibgaefcf",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/hfjefeefcc",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/ihagddgeha",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/higgaabaji",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/idbidaajei",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/dahejbcjce",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/jabfiifabf",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/acidgebfid",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/jabgadbjig",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology",
+      "url": "https://www.nature.com/collections/jibcdicije",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/hecdcdaahf",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/iijfcheceh",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [
+        "IEEE 802.11",
+        "WLAN",
+        "Wi-Fi"
+      ],
+      "wlanAnywhereKeywords": [
+        "IEEE 802.11",
+        "WLAN",
+        "Wi-Fi"
+      ],
+      "parsedDeadline": "2027-02-15",
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/adaadbchbd",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [
+        "Wi-Fi"
+      ],
+      "wlanAnywhereKeywords": [
+        "Wi-Fi"
+      ],
+      "parsedDeadline": "2027-01-31",
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/bhhidcebed",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/echiaccddg",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/hccfecfhcd",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [
+        "Wi-Fi"
+      ],
+      "wlanAnywhereKeywords": [
+        "Wi-Fi"
+      ],
+      "parsedDeadline": "2026-11-01",
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/jjcccafcah",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/jgjdfdhjfd",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/hbfcgcbggg",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [],
+      "parsedDeadline": null,
+      "error": null
+    },
+    {
+      "source": "npj Wireless Technology (page 2)",
+      "url": "https://www.nature.com/collections/hcjjigeedi",
+      "directoryDeadline": null,
+      "httpStatus": 200,
+      "wlanScopeKeywords": [],
+      "wlanAnywhereKeywords": [
+        "Wi-Fi"
+      ],
+      "parsedDeadline": null,
+      "error": null
+    }
+  ],
+  "privacy": "Connection IPs, request IDs, browser-visible User-Agent strings and screenshots are excluded from this report."
+}
