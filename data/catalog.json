@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T14:04:37.004522Z",
+  "generatedAt": "2026-12-01T14:15:33.605922Z",
   "lastSuccessfulUpdate": null,
-  "lastPartialUpdate": "2026-12-01T14:04:37.004522Z",
+  "lastPartialUpdate": "2026-12-01T14:15:33.605922Z",
   "conferences": [
     {
       "id": "conf-ieee-hk6gws-2026",
@@ -17,9 +17,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "stale": false,
+      "stale": true,
       "submissionStatus": "not-published"
     },
     {
@@ -48,20 +48,6 @@
           "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
         },
         {
-          "label": "Workshop paper (Workshop Program)",
-          "date": "2026-08-19",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers",
-          "track": "Workshop Program",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Workshop on Key AI principles and mainstream applications)",
-          "date": "2026-08-19",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers",
-          "track": "Workshop on Key AI principles and mainstream applications",
-          "sharedDeadline": true
-        },
-        {
           "label": "Poster / Demo",
           "date": "2026-10-30",
           "sourceUrl": "https://globecom2026.ieee-globecom.org/authors"
@@ -75,11 +61,11 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "개최 일정은 공식 ComSoc 공지에서 확인했습니다. 제출 마감의 최신 공식 근거를 확보하지 못했습니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://globecom2026.ieee-globecom.org/",
         "https://globecom2026.ieee-globecom.org/authors",
@@ -90,8 +76,6 @@
         "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
         "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
         "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-        "https://globecom2026.ieee-globecom.org/workshop-key-ai-principles-and-mainstream-applications",
-        "https://globecom2026.ieee-globecom.org/workshops",
         "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
         "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
         "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
@@ -144,16 +128,16 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
       "cfpUrls": [
         "https://conferences.sigcomm.org/co-next/2026/partials/cfp.html"
       ],
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "refreshedDeadlineSources": [
         "https://conferences.sigcomm.org/co-next/2026/partials/cfp.html"
       ],
-      "stale": false
+      "stale": true
     },
     {
       "id": "conf-commnet-2026",
@@ -179,16 +163,15 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "stale": false,
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "stale": true,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "refreshedDeadlineSources": [
         "http://www.commnet-conf.org/",
         "http://www.commnet-conf.org/AIEH.php",
         "http://www.commnet-conf.org/CTC.php",
         "http://www.commnet-conf.org/ComSys.php",
-        "http://www.commnet-conf.org/SADS.php",
         "http://www.commnet-conf.org/Wmath.php"
       ]
     },
@@ -226,78 +209,15 @@
           "label": "Workshop paper",
           "date": "2026-09-12",
           "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/authors"
-        },
-        {
-          "label": "Workshop paper (WS-01: International Workshop on Flexible and Pinching Antenna Systems for 6G and Beyond Wireless)",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-01: International Workshop on Flexible and Pinching Antenna Systems for 6G and Beyond Wireless",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-02: RF Sensing: Radar, Localization, and Integrated Sensing-and- Communication (ISAC) for Intelligent 6G Networks)",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-02: RF Sensing: Radar, Localization, and Integrated Sensing-and- Communication (ISAC) for Intelligent 6G Networks",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-03: Quantum-Safe Security, Trust, and Intelligence for 6G and Beyond Communication Networks)",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-03: Quantum-Safe Security, Trust, and Intelligence for 6G and Beyond Communication Networks",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-04: International Workshop on Quantum Computing, Communications and Networking (QComNet’26))",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-04: International Workshop on Quantum Computing, Communications and Networking (QComNet’26)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-05: International Workshop on Trustworthy AI for Next-Generation Networks and Cybersecurity (TAI-NetSec 2026))",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-05: International Workshop on Trustworthy AI for Next-Generation Networks and Cybersecurity (TAI-NetSec 2026)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-06: Zero Trust and Zero-Knowledge Frameworks for Next-Generation Cyber-Physical Systems and 6G Networks (ZTK-CPS))",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-06: Zero Trust and Zero-Knowledge Frameworks for Next-Generation Cyber-Physical Systems and 6G Networks (ZTK-CPS)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-07: Second Workshop on Cloud, Edge, and Fog Computing for Smart Industries (CLEF))",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-07: Second Workshop on Cloud, Edge, and Fog Computing for Smart Industries (CLEF)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-08: 4th Workshop on 6G-Driven Distributed Computing for IoT in Terrestrial, Non-Terrestrial and Vehicular Networks (6DCIoT))",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-08: 4th Workshop on 6G-Driven Distributed Computing for IoT in Terrestrial, Non-Terrestrial and Vehicular Networks (6DCIoT)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (WS-09: Standardization Roadmap for Next-Generation Wireless Networks)",
-          "date": "2026-09-12",
-          "sourceUrl": "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-          "track": "WS-09: Standardization Roadmap for Next-Generation Wireless Networks",
-          "sharedDeadline": true
         }
       ],
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://ants2026.ieee-ants.org/",
         "https://ants2026.ieee-ants.org/call-papers/authors",
@@ -307,17 +227,7 @@
         "https://ants2026.ieee-ants.org/call-papers/call-papers-women-engineering-wie",
         "https://ants2026.ieee-ants.org/call-papers/call-tutorial-proposals",
         "https://ants2026.ieee-ants.org/call-papers/call-workshop-papers",
-        "https://ants2026.ieee-ants.org/call-papers/call-workshop-proposals",
-        "https://ants2026.ieee-ants.org/workshop",
-        "https://ants2026.ieee-ants.org/ws-01-international-workshop-flexible-and-pinching-antenna-systems-6g-and-beyond-wireless",
-        "https://ants2026.ieee-ants.org/ws-02-rf-sensing-radar-localization-and-integrated-sensing-and-communication-isac-intelligent-6g",
-        "https://ants2026.ieee-ants.org/ws-03-quantum-safe-security-trust-and-intelligence-6g-and-beyond-communication-networks",
-        "https://ants2026.ieee-ants.org/ws-04-international-workshop-quantum-computing-communications-and-networking-qcomnet26",
-        "https://ants2026.ieee-ants.org/ws-05-international-workshop-trustworthy-ai-next-generation-networks-and-cybersecurity-tai-netsec",
-        "https://ants2026.ieee-ants.org/ws-06-zero-trust-and-zero-knowledge-frameworks-next-generation-cyber-physical-systems-and-6g",
-        "https://ants2026.ieee-ants.org/ws-07-second-workshop-cloud-edge-and-fog-computing-smart-industries-clef",
-        "https://ants2026.ieee-ants.org/ws-08-4th-workshop-6g-driven-distributed-computing-iot-terrestrial-non-terrestrial-and-vehicular",
-        "https://ants2026.ieee-ants.org/ws-09-standardization-roadmap-next-generation-wireless-networks"
+        "https://ants2026.ieee-ants.org/call-papers/call-workshop-proposals"
       ]
     },
     {
@@ -364,9 +274,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://ccnc2027.ieee-ccnc.org/",
@@ -377,8 +287,7 @@
         "https://ccnc2027.ieee-ccnc.org/call-demonstrations",
         "https://ccnc2027.ieee-ccnc.org/call-posters",
         "https://ccnc2027.ieee-ccnc.org/call-tutorial-proposals",
-        "https://ccnc2027.ieee-ccnc.org/call-workshop-proposals",
-        "https://ccnc2027.ieee-ccnc.org/pages/workshops-0"
+        "https://ccnc2027.ieee-ccnc.org/call-workshop-proposals"
       ]
     },
     {
@@ -399,8 +308,7 @@
         {
           "label": "Tutorial proposal",
           "date": "2026-09-29",
-          "sourceUrl": "https://vcc2027.ieee-vcc.org/authors/call-tutorial-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://vcc2027.ieee-vcc.org/authors/call-tutorial-proposals"
         },
         {
           "label": "Paper submission",
@@ -411,9 +319,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://vcc2027.ieee-vcc.org/",
@@ -440,8 +348,7 @@
         {
           "label": "Tutorial proposal",
           "date": "2026-11-30",
-          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-tutorial-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/"
         },
         {
           "label": "Workshop paper",
@@ -457,9 +364,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://wcnc2027.ieee-wcnc.org/",
@@ -506,10 +413,10 @@
         "Optimization",
         "Networking"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "4월 19일 워크숍, 4월 20–23일 본 학회.",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://wiopt2027.github.io/",
         "https://wiopt2027.github.io/cfp.html",
@@ -545,10 +452,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://latiniot2027.iot.ieee.org/",
         "https://latiniot2027.iot.ieee.org/authors",
@@ -596,10 +503,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://secon2027.ieee-secon.org/",
         "https://secon2027.ieee-secon.org/authors",
@@ -635,10 +542,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://ctw2027.ieee-ctw.org/",
         "https://ctw2027.ieee-ctw.org/authors",
@@ -689,10 +596,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://noms2027.ieee-noms.org/",
         "https://noms2027.ieee-noms.org/authors",
@@ -729,10 +636,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://vnc2027.ieee-vnc.org/",
         "https://vnc2027.ieee-vnc.org/authors",
@@ -773,10 +680,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://dyspan2027.ieee-dyspan.org/",
         "https://dyspan2027.ieee-dyspan.org/authors",
@@ -810,14 +717,12 @@
         {
           "label": "Workshop proposal",
           "date": "2026-10-28",
-          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-workshop-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-workshop-proposals"
         },
         {
           "label": "Workshop paper",
           "date": "2026-12-29",
-          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-workshop-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://infocom2027.ieee-infocom.org/call-workshop-proposals"
         },
         {
           "label": "Workshop paper (Cloud-Network Convergence (CNC))",
@@ -901,10 +806,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://infocom2027.ieee-infocom.org/",
         "https://infocom2027.ieee-infocom.org/authors",
@@ -932,7 +837,7 @@
       "startDate": "2027-05-30",
       "endDate": "2027-06-03",
       "url": "https://icc2027.ieee-icc.org/",
-      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
+      "sourceUrl": "https://icc2027.ieee-icc.org/",
       "deadlines": [
         {
           "label": "Paper submission",
@@ -942,20 +847,17 @@
         {
           "label": "Tutorial proposal",
           "date": "2026-10-30",
-          "sourceUrl": "https://icc2027.ieee-icc.org/authors/call-tutorial-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://icc2027.ieee-icc.org/authors/call-tutorial-proposals"
         },
         {
           "label": "Workshop proposal",
           "date": "2026-11-15",
-          "sourceUrl": "https://icc2027.ieee-icc.org/call-workshop-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://icc2027.ieee-icc.org/call-workshop-proposals"
         },
         {
           "label": "Workshop paper",
           "date": "2027-01-17",
-          "sourceUrl": "https://icc2027.ieee-icc.org/call-workshop-proposals",
-          "status": "tentative"
+          "sourceUrl": "https://icc2027.ieee-icc.org/authors"
         },
         {
           "label": "Proposal",
@@ -966,9 +868,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://icc2027.ieee-icc.org/authors",
@@ -976,7 +878,6 @@
         "https://icc2027.ieee-icc.org/authors/call-research-collaboration-pitch-proposals",
         "https://icc2027.ieee-icc.org/authors/call-symposium-papers",
         "https://icc2027.ieee-icc.org/authors/call-tutorial-proposals",
-        "https://icc2027.ieee-icc.org/authors/call-workshop-papers",
         "https://icc2027.ieee-icc.org/call-workshop-proposals",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-call-for-tutorials_0.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-call-for-workshop-proposals_1.pdf",
@@ -1048,10 +949,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://icbc2027.ieee-icbc.org/",
         "https://icbc2027.ieee-icbc.org/authors",
@@ -1095,10 +996,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://icmlcn2027.ieee-icmlcn.org/",
         "https://icmlcn2027.ieee-icmlcn.org/authors",
@@ -1128,8 +1029,7 @@
           "label": "Workshop proposal",
           "date": "2026-11-23",
           "sourceUrl": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
-          "timezone": "AoE",
-          "status": "tentative"
+          "timezone": "AoE"
         },
         {
           "label": "Paper submission",
@@ -1146,9 +1046,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://hpsr2027.ieee-hpsr.org/",
@@ -1168,8 +1068,9 @@
       "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/",
       "deadlines": [
         {
-          "label": "논문 제출",
-          "date": "2026-10-14"
+          "label": "Paper submission",
+          "date": "2026-10-14",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/"
         },
         {
           "label": "Workshop paper",
@@ -1177,115 +1078,16 @@
           "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/"
         },
         {
-          "label": "Workshop paper (3rd Workshop on AI-Driven Connectivity for Vehicular and Wireless Networks)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "3rd Workshop on AI-Driven Connectivity for Vehicular and Wireless Networks",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (6th Workshop on Next Generation Intelligent Wireless Emergency Communications)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "6th Workshop on Next Generation Intelligent Wireless Emergency Communications",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (7th International Workshop on Mission Critical and Wireless Real-Time Communications)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "7th International Workshop on Mission Critical and Wireless Real-Time Communications",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Channel Modeling and Propagation for Future Mobile Communications: From Measurements to Digital Twins)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Channel Modeling and Propagation for Future Mobile Communications: From Measurements to Digital Twins",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Conference Policies)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/",
-          "track": "Conference Policies",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Fluid Antenna System (FAS) for 6G)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Fluid Antenna System (FAS) for 6G",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (From Algorithms to Implementations: Radio Access Network for xG (A2I-xG))",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "From Algorithms to Implementations: Radio Access Network for xG (A2I-xG)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Intelligent Space-Air-Ground-Water Integrated Communication Systems)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Intelligent Space-Air-Ground-Water Integrated Communication Systems",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (International Workshop on Sustainability, Security and Resilience for Connected and Automated Mobility (S2R-CAM))",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "International Workshop on Sustainability, Security and Resilience for Connected and Automated Mobility (S2R-CAM)",
-          "sharedDeadline": true
-        },
-        {
           "label": "Workshop paper (Resilience FOR and THROUGH Integrated Terrestrial and Non-Terrestrial Networks)",
           "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Resilience FOR and THROUGH Integrated Terrestrial and Non-Terrestrial Networks",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (The 4th Workshop on Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "The 4th Workshop on Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (The 7th International Workshop on Edge AI and AI-Native Multi-Domain Networks for 6G Mobility (6G-SAGA): Communications, Sensing, and Autono)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "The 7th International Workshop on Edge AI and AI-Native Multi-Domain Networks for 6G Mobility (6G-SAGA): Communications, Sensing, and Autono",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Token Communications for AI-Native 6G Networks (TokenCom))",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Token Communications for AI-Native 6G Networks (TokenCom)",
-          "sharedDeadline": true
-        },
-        {
-          "label": "Workshop paper (Workshop on 5G & Beyond for Railways - Challenges and Opportunities for Operational and Passenger Connectivity)",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Workshop on 5G & Beyond for Railways - Challenges and Opportunities for Operational and Passenger Connectivity",
-          "sharedDeadline": true
+          "sourceUrl": "http://events.vtsociety.org/vtc2027-spring/wp-content/uploads/sites/52/2026/11/VTC-27-CFP.pdf",
+          "track": "Resilience FOR and THROUGH Integrated Terrestrial and Non-Terrestrial Networks"
         },
         {
           "label": "Workshop paper (Workshop on Channel Modeling and Propagation for Future Mobile Communications: From Measurements to Digital Twins)",
           "date": "2026-12-20",
           "sourceUrl": "https://vtsociety.org/workshop-channel-modeling-and-propagation-from-measurements-to-digital-twins",
           "track": "Workshop on Channel Modeling and Propagation for Future Mobile Communications: From Measurements to Digital Twins"
-        },
-        {
-          "label": "Workshop paper (Workshop on Foundation Models, Generative AI, and Agentic Intelligence for AI-Native Radio Access Networks (AI-RAN))",
-          "date": "2026-12-20",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-          "track": "Workshop on Foundation Models, Generative AI, and Agentic Intelligence for AI-Native Radio Access Networks (AI-RAN)",
-          "sharedDeadline": true
         },
         {
           "label": "Recent results paper",
@@ -1296,29 +1098,15 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다.",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://events.vtsociety.org/vtc2027-spring/",
-        "https://events.vtsociety.org/vtc2027-spring/call-for-workshops-2/",
+        "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/",
         "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w1/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w10/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w11/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w12/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w13/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w14/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w2/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w3/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w4/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w5/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w6/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w7/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w8/",
-        "https://events.vtsociety.org/vtc2027-spring/current-workshops/w9/",
         "https://events.vtsociety.org/vtc2027-spring/recent-results/",
         "https://vtsociety.org/workshop-channel-modeling-and-propagation-from-measurements-to-digital-twins",
         "http://events.vtsociety.org/vtc2027-spring/wp-content/uploads/sites/52/2026/11/VTC-27-CFP.pdf",
@@ -1377,9 +1165,9 @@
         "Information theory",
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://2027.ieee-isit.org/",
         "https://2027.ieee-isit.org/call-papers",
@@ -1425,10 +1213,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://netsoft2027.ieee-netsoft.org/",
         "https://netsoft2027.ieee-netsoft.org/authors",
@@ -1460,10 +1248,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://meditcom2027.ieee-meditcom.org/authors",
         "https://meditcom2027.ieee-meditcom.org/authors/call-papers",
@@ -1490,10 +1278,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://wfiot2027.iot.ieee.org/",
         "https://wfiot2027.iot.ieee.org/authors",
@@ -1525,10 +1313,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://pimrc2027.ieee-pimrc.org/",
         "https://pimrc2027.ieee-pimrc.org/authors",
@@ -1559,8 +1347,8 @@
         },
         {
           "label": "Paper submission",
-          "date": "2027-03-03",
-          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/"
+          "date": "2027-02-01",
+          "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/"
         },
         {
           "label": "Tutorial proposal",
@@ -1576,10 +1364,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://events.vtsociety.org/vtc2027-fall/",
         "https://events.vtsociety.org/vtc2027-fall/call-for-papers/",
@@ -1622,11 +1410,11 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "Winter round 제출 마감은 아직 TBD입니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://www.sigmobile.org/mobicom/2027/",
         "https://www.sigmobile.org/mobicom/2027/cfp.html"
@@ -1661,27 +1449,19 @@
           "label": "Workshop paper",
           "date": "2027-06-28",
           "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/authors"
-        },
-        {
-          "label": "Workshop paper (Call for Workshop Proposals)",
-          "date": "2027-06-28",
-          "sourceUrl": "https://sgc2027.ieee-smartgridcomm.org/call-papers",
-          "track": "Call for Workshop Proposals",
-          "sharedDeadline": true
         }
       ],
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://sgc2027.ieee-smartgridcomm.org/",
         "https://sgc2027.ieee-smartgridcomm.org/authors",
-        "https://sgc2027.ieee-smartgridcomm.org/call-papers",
-        "https://sgc2027.ieee-smartgridcomm.org/call-workshop-proposals"
+        "https://sgc2027.ieee-smartgridcomm.org/call-papers"
       ]
     },
     {
@@ -1703,10 +1483,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
-      "stale": false,
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
+      "stale": true,
       "refreshedDeadlineSources": [
         "https://healthcom2027.ieee-healthcom.org/",
         "https://healthcom2027.ieee-healthcom.org/authors",
@@ -1755,16 +1535,16 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "dateStatus": "tentative",
       "cfpUrls": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
-      "deadlinesVerifiedAt": "2026-12-01T14:04:37.004522Z",
+      "deadlinesVerifiedAt": "2026-12-01T14:15:33.605922Z",
       "refreshedDeadlineSources": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
-      "stale": false
+      "stale": true
     }
   ],
   "specialIssues": [
@@ -1782,7 +1562,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "Wi-Fi 전용 특집은 아니며, CFP의 모집 주제에 Wi-Fi convergence layer가 포함됩니다.",
       "stale": false
     },
@@ -1819,7 +1599,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "stale": false
     },
     {
@@ -1858,7 +1638,7 @@
         "WLAN",
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-01T14:04:37.004522Z",
+      "verifiedAt": "2026-12-01T14:15:33.605922Z",
       "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다.",
       "stale": false
     },
@@ -2383,7 +2163,7 @@
       "name": "ACM CoNEXT",
       "url": "https://conferences.sigcomm.org/co-next/2027/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 2,
       "pages": [
         {
@@ -2471,7 +2251,7 @@
       "name": "ACM MobiCom",
       "url": "https://www.sigmobile.org/mobicom/2027/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -2515,7 +2295,7 @@
       "name": "ACM MobiHoc",
       "url": "https://www.sigmobile.org/mobihoc/2026/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2545,7 +2325,7 @@
       "name": "Applied System Innovation · Intelligent Communication, Positioning and IoT Systems for Smart Infrastructure and Industrial Applications",
       "url": "https://www.mdpi.com/journal/asi/special_issues/FB87GFRBR0",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2562,7 +2342,7 @@
       "name": "Computer Communications",
       "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2579,7 +2359,7 @@
       "name": "Computer Networks",
       "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2596,7 +2376,7 @@
       "name": "Electronics · Emerging Wireless Technologies for Smart IoT Applications",
       "url": "https://www.mdpi.com/journal/electronics/special_issues/R4424E7L69",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2613,7 +2393,7 @@
       "name": "Electronics · Future Prospects of Wireless Transmission Based on Engineering Electrical Electronic and Telecommunications: 2nd Edition",
       "url": "https://www.mdpi.com/journal/electronics/special_issues/V47HK0X86C",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2630,7 +2410,7 @@
       "name": "Electronics · Localization, Navigation, and Channel Modeling: AI Solutions for Complex Indoor and Urban Environments",
       "url": "https://www.mdpi.com/journal/electronics/special_issues/E05U87X48Z",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2647,7 +2427,7 @@
       "name": "IEEE CCNC",
       "url": "https://ccnc2027.ieee-ccnc.org/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -2725,8 +2505,7 @@
           "finalUrl": "https://ccnc2027.ieee-ccnc.org/pages/workshops-0",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ccnc2027.ieee-ccnc.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://ccnc2026.ieee-ccnc.org/",
@@ -2748,7 +2527,7 @@
       "name": "IEEE Communications Magazine",
       "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2820,7 +2599,7 @@
       "name": "IEEE Communications Society",
       "url": "https://www.comsoc.org/conferences-events/search",
       "status": "partial",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 24,
       "pages": [
         {
@@ -2912,8 +2691,7 @@
           "finalUrl": "https://sgc2027.ieee-smartgridcomm.org/call-workshop-proposals",
           "status": "ok",
           "optional": true,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://sgc2027.ieee-smartgridcomm.org/call-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://www.comsoc.org/conferences-events/ieee-international-symposium-personal-indoor-and-mobile-radio-communications-2027",
@@ -3098,34 +2876,6 @@
           "recordsFound": 1
         },
         {
-          "url": "https://hpsr2027.ieee-hpsr.org/",
-          "finalUrl": "https://hpsr2027.ieee-hpsr.org/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://hpsr2027.ieee-hpsr.org/authors",
-          "finalUrl": "https://hpsr2027.ieee-hpsr.org/authors",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 2
-        },
-        {
-          "url": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
-          "finalUrl": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 2
-        },
-        {
-          "url": "https://hpsr2027.ieee-hpsr.org/call-papers",
-          "finalUrl": "https://hpsr2027.ieee-hpsr.org/call-papers",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
           "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-machine-learning-communication-and-networking-2027",
           "finalUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-machine-learning-communication-and-networking-2027",
           "status": "ok",
@@ -3284,8 +3034,7 @@
           "finalUrl": "https://icc2027.ieee-icc.org/authors/call-workshop-papers",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://icc2027.ieee-icc.org/authors"
+          "recordsFound": 0
         },
         {
           "url": "https://icc2027.ieee-icc.org/call-workshop-proposals",
@@ -4041,8 +3790,7 @@
           "finalUrl": "https://ccnc2027.ieee-ccnc.org/pages/workshops-0",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ccnc2027.ieee-ccnc.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-advanced-networks-and-telecommunications-systems-8",
@@ -4119,80 +3867,79 @@
           "finalUrl": "https://ants2026.ieee-ants.org/workshop",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-01-pinching-antenna-systems-pass-6g-and-beyond-wireless-communications",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-01-international-workshop-flexible-and-pinching-antenna-systems-6g-and-beyond-wireless",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-02-rf-sensing-radar-localization-and-integrated-sensing-and-communication-isac-intelligent-6g",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-02-rf-sensing-radar-localization-and-integrated-sensing-and-communication-isac-intelligent-6g",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-03-quantum-safe-security-trust-and-intelligence-6g-and-beyond-communication-networks",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-03-quantum-safe-security-trust-and-intelligence-6g-and-beyond-communication-networks",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-04-international-workshop-quantum-computing-communications-and-networking-qcomnet26",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-04-international-workshop-quantum-computing-communications-and-networking-qcomnet26",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-05-international-workshop-trustworthy-ai-next-generation-networks-and-cybersecurity-tai-netsec",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-05-international-workshop-trustworthy-ai-next-generation-networks-and-cybersecurity-tai-netsec",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-06-zero-trust-and-zero-knowledge-frameworks-next-generation-cyber-physical-systems-and-6g",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-06-zero-trust-and-zero-knowledge-frameworks-next-generation-cyber-physical-systems-and-6g",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-07-second-workshop-cloud-edge-and-fog-computing-smart-industries-clef",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-07-second-workshop-cloud-edge-and-fog-computing-smart-industries-clef",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-08-4th-workshop-6g-driven-distributed-computing-iot-terrestrial-non-terrestrial-and-vehicular",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-08-4th-workshop-6g-driven-distributed-computing-iot-terrestrial-non-terrestrial-and-vehicular",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://ants2026.ieee-ants.org/ws-09-standardization-roadmap-next-generation-wireless-networks",
           "finalUrl": "https://ants2026.ieee-ants.org/ws-09-standardization-roadmap-next-generation-wireless-networks",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
+          "recordsFound": 0,
+          "message": "Common workshop submission deadline is published at https://ants2026.ieee-ants.org/call-papers/call-workshop-papers"
         },
         {
           "url": "https://www.comsoc.org/conferences-events/international-conference-advanced-communication-technologies-and-networking-2026",
@@ -4253,9 +4000,9 @@
         {
           "url": "http://www.commnet-conf.org/SADS.php",
           "finalUrl": "http://www.commnet-conf.org/SADS.php",
-          "status": "ok",
+          "status": "error",
           "optional": false,
-          "recordsFound": 1
+          "message": "[WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다"
         },
         {
           "url": "http://www.commnet-conf.org/Wmath.php",
@@ -4346,16 +4093,14 @@
           "finalUrl": "https://globecom2026.ieee-globecom.org/workshop-key-ai-principles-and-mainstream-applications",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://globecom2026.ieee-globecom.org/workshops",
           "finalUrl": "https://globecom2026.ieee-globecom.org/workshops",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://globecom2026.ieee-globecom.org/node/4411",
@@ -4503,7 +4248,7 @@
           "status": "ok",
           "optional": false,
           "recordsFound": 0,
-          "message": "Event/program page verified; no public CFP or submission deadline is published"
+          "message": "Event/program page verified; no public CFP or submission deadline was found in the inspected pages"
         },
         {
           "url": "https://www.comsoc.org/conferences-events/ieee-conference-integrated-sensing-and-communications-2026",
@@ -4693,15 +4438,43 @@
           "status": "ok",
           "optional": false,
           "recordsFound": 1
+        },
+        {
+          "url": "https://hpsr2027.ieee-hpsr.org/",
+          "finalUrl": "https://hpsr2027.ieee-hpsr.org/",
+          "status": "ok",
+          "optional": false,
+          "recordsFound": 1
+        },
+        {
+          "url": "https://hpsr2027.ieee-hpsr.org/authors",
+          "finalUrl": "https://hpsr2027.ieee-hpsr.org/authors",
+          "status": "ok",
+          "optional": false,
+          "recordsFound": 2
+        },
+        {
+          "url": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
+          "finalUrl": "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals",
+          "status": "ok",
+          "optional": true,
+          "recordsFound": 2
+        },
+        {
+          "url": "https://hpsr2027.ieee-hpsr.org/call-papers",
+          "finalUrl": "https://hpsr2027.ieee-hpsr.org/call-papers",
+          "status": "ok",
+          "optional": false,
+          "recordsFound": 1
         }
       ],
-      "message": "Additional linked CFPs remain beyond the 30-page event scan limit; HTTP 403; Additional linked CFPs remain beyond the 30-page event scan limit"
+      "message": "Additional linked CFPs remain beyond the 30-page event scan limit; [WinError 10054] 현재 연결은 원격 호스트에 의해 강제로 끊겼습니다; HTTP 403; Additional linked CFPs remain beyond the 30-page event scan limit"
     },
     {
       "name": "IEEE Communications Standards Magazine",
       "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4731,7 +4504,7 @@
       "name": "IEEE GLOBECOM",
       "url": "https://globecom2026.ieee-globecom.org/",
       "status": "partial",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4816,16 +4589,14 @@
           "finalUrl": "https://globecom2026.ieee-globecom.org/workshop-key-ai-principles-and-mainstream-applications",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://globecom2026.ieee-globecom.org/workshops",
           "finalUrl": "https://globecom2026.ieee-globecom.org/workshops",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
+          "recordsFound": 0
         },
         {
           "url": "https://globecom2026.ieee-globecom.org/node/4411",
@@ -4970,9 +4741,9 @@
         {
           "url": "https://globecom2028.ieee-globecom.org/",
           "finalUrl": "https://globecom2028.ieee-globecom.org/",
-          "status": "unannounced",
+          "status": "error",
           "optional": true,
-          "message": "<urlopen error [Errno -2] Name or service not known>"
+          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
         }
       ],
       "message": "HTTP 403; Additional linked CFPs remain beyond the 30-page event scan limit"
@@ -4981,7 +4752,7 @@
       "name": "IEEE ICC",
       "url": "https://icc2027.ieee-icc.org/",
       "status": "partial",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5038,8 +4809,7 @@
           "finalUrl": "https://icc2027.ieee-icc.org/authors/call-workshop-papers",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://icc2027.ieee-icc.org/authors"
+          "recordsFound": 0
         },
         {
           "url": "https://icc2027.ieee-icc.org/call-workshop-proposals",
@@ -5230,7 +5000,7 @@
       "name": "IEEE INFOCOM",
       "url": "https://infocom2027.ieee-infocom.org/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5369,9 +5139,9 @@
         {
           "url": "https://infocom2028.ieee-infocom.org/",
           "finalUrl": "https://infocom2028.ieee-infocom.org/",
-          "status": "unannounced",
+          "status": "error",
           "optional": true,
-          "message": "<urlopen error [Errno -2] Name or service not known>"
+          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
         }
       ]
     },
@@ -5379,7 +5149,7 @@
       "name": "IEEE ISIT 2027",
       "url": "https://2027.ieee-isit.org/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5479,7 +5249,7 @@
       "name": "IEEE JSAC",
       "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -5502,7 +5272,7 @@
       "name": "IEEE Network",
       "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -5546,7 +5316,7 @@
       "name": "IEEE OJ-COMS",
       "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5569,7 +5339,7 @@
       "name": "IEEE PIMRC",
       "url": "https://pimrc2027.ieee-pimrc.org/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5638,9 +5408,9 @@
         {
           "url": "https://pimrc2028.ieee-pimrc.org/",
           "finalUrl": "https://pimrc2028.ieee-pimrc.org/",
-          "status": "unannounced",
+          "status": "error",
           "optional": true,
-          "message": "<urlopen error [Errno -2] Name or service not known>"
+          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
         }
       ]
     },
@@ -5648,7 +5418,7 @@
       "name": "IEEE TGCN",
       "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -5664,7 +5434,7 @@
       "name": "IEEE VTC Fall",
       "url": "https://events.vtsociety.org/vtc2027-fall/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5686,14 +5456,7 @@
           "finalUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://events.vtsociety.org/vtc2027-fall/call-for-workshops-2/",
-          "finalUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-workshops-2/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 0
+          "recordsFound": 3
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-fall/workshops/",
@@ -5722,7 +5485,7 @@
       "name": "IEEE VTC Spring",
       "url": "https://events.vtsociety.org/vtc2027-spring/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5744,15 +5507,7 @@
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-papers-2/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 0
-        },
-        {
-          "url": "https://events.vtsociety.org/vtc2027-spring/call-for-workshops-2/",
-          "finalUrl": "https://events.vtsociety.org/vtc2027-spring/call-for-workshops-2/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/"
+          "recordsFound": 1
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/",
@@ -5766,112 +5521,98 @@
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w1/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w10/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w10/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w11/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w11/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w12/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w12/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w13/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w13/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w14/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w14/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w2/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w2/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w3/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w3/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w4/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w4/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w5/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w5/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w6/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w6/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w7/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w7/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w8/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w8/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w9/",
           "finalUrl": "https://events.vtsociety.org/vtc2027-spring/current-workshops/w9/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1,
-          "message": "Uses the common workshop submission deadline published at https://events.vtsociety.org/vtc2027-spring/current-workshops/"
+          "recordsFound": 0
         },
         {
           "url": "https://events.vtsociety.org/vtc2027-spring/recent-results/",
@@ -5885,7 +5626,7 @@
           "finalUrl": "https://vtsociety.org/workshop-channel-modeling-and-propagation-from-measurements-to-digital-twins",
           "status": "ok",
           "optional": false,
-          "recordsFound": 1
+          "recordsFound": 2
         },
         {
           "url": "http://events.vtsociety.org/vtc2027-spring/wp-content/uploads/sites/52/2026/11/VTC-27-CFP.pdf",
@@ -5921,7 +5662,7 @@
       "name": "IEEE WCNC",
       "url": "https://wcnc2027.ieee-wcnc.org/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -6014,7 +5755,7 @@
       "name": "IEEE Wireless Communications",
       "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6051,7 +5792,7 @@
       "name": "MDPI Applied System Innovation",
       "url": "https://www.mdpi.com/journal/asi/special_issues",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6068,7 +5809,7 @@
       "name": "MDPI Electronics",
       "url": "https://www.mdpi.com/journal/electronics/special_issues",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6085,7 +5826,7 @@
       "name": "MDPI Sensors",
       "url": "https://www.mdpi.com/journal/sensors/special_issues",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6102,7 +5843,7 @@
       "name": "Sensors · Indoor Localization Techniques Based on Wireless Communication",
       "url": "https://www.mdpi.com/journal/sensors/special_issues/431GQEQJPK",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6119,7 +5860,7 @@
       "name": "Sensors — Communications · Channel Characterization and Modeling for Future Wireless Communication Systems",
       "url": "https://www.mdpi.com/journal/sensors/special_issues/QU1P8R0IO6",
       "status": "blocked",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6136,7 +5877,7 @@
       "name": "WiOpt 2027",
       "url": "https://wiopt2027.github.io/",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -6166,7 +5907,7 @@
       "name": "npj Wireless Technology",
       "url": "https://www.nature.com/npjwireltech/collections?type=collection",
       "status": "ok",
-      "checkedAt": "2026-12-01T14:04:37.004522Z",
+      "checkedAt": "2026-12-01T14:15:33.605922Z",
       "recordsFound": 2,
       "pages": [
         {
@@ -6348,7 +6089,7 @@
     "sourcesPartial": 3,
     "sourcesBlocked": 11,
     "sourcesUnannounced": 0,
-    "requests": 421
+    "requests": 429
   },
   "coverage": {
     "mode": "official-source-registry",

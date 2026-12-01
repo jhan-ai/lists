@@ -68,6 +68,36 @@ class Extraction(unittest.TestCase):
         result = c.extract_deadlines(c.soup_for(html), "https://example.org")
         self.assertEqual([(d["label"], d["date"]) for d in result], [("Workshop proposal", "2027-01-25"), ("Paper submission", "2027-02-01"), ("Tutorial proposal", "2027-03-03")])
 
+    def test_vtc_fall_wrapped_tutorial_preserves_track_context(self):
+        html = '''<p>Regular Paper Submission<br><strong>1 February 2027</strong></p>
+        <p style="text-align:center;">Tutorial Proposal<br/>Submission<strong><br/></strong><strong>3 March 2027</strong></p>'''
+        found = c.extract_deadlines(c.soup_for(html), "https://events.vtsociety.org/vtc2027-fall/call-for-papers/")
+        self.assertEqual([(d["label"], d["date"]) for d in found], [("Paper submission", "2027-02-01"), ("Tutorial proposal", "2027-03-03")])
+
+    def test_tentative_program_requested_in_proposal_is_not_tentative_deadline(self):
+        html = '''<h1>Call for Workshop Proposals</h1><h2>Important Dates</h2>
+        <p>Workshop Paper Submission: 17 January 2027</p><h2>Proposal Format</h2>
+        <ul><li>Planned format: Half-day, Full-day and tentative schedule, including preferred day.</li></ul>'''
+        found = c.extract_deadlines(c.soup_for(html), "https://icc2027.ieee-icc.org/authors/call-workshop-proposals")
+        self.assertEqual(found[0]["date"], "2027-01-17")
+        self.assertNotIn("status", found[0])
+
+    def test_actual_tentative_dates_heading_and_reference_timeline(self):
+        for heading in ("Important Dates (tentative)", "Proposed timeline",
+                        "The following reference timeline will be confirmed after the workshop proposal decision."):
+            with self.subTest(heading=heading):
+                html = '<h2>' + heading + '</h2><p>Paper Submission: 1 March 2027</p>'
+                self.assertEqual(c.extract_deadlines(c.soup_for(html), "https://example.org/cfp")[0]["status"], "tentative")
+
+    def test_hpsr_reference_paper_timeline_confirmation_in_next_paragraph(self):
+        html = '''<h1>Call for Workshop Proposals</h1><p>Workshop Proposal Deadline: 23 November 2026 AoE</p>
+        <p>The reference timeline for the workshop paper submission deadlines is as follows:</p>
+        <div><p>Workshop Paper Submission: 15 March 2027</p><p>Notification: 12 April 2027</p></div>
+        <p>It will be confirmed by the chairs after workshop proposal decision.</p>'''
+        found = c.extract_deadlines(c.soup_for(html), "https://hpsr2027.ieee-hpsr.org/authors/call-workshop-proposals")
+        self.assertEqual(next(d for d in found if d['label'] == 'Workshop paper')['status'], 'tentative')
+        self.assertNotIn('status', next(d for d in found if d['label'] == 'Workshop proposal'))
+
     def test_recent_results_does_not_replace_regular_paper(self):
         html = """<p>Paper Submission: 1 February 2027</p><p>Recent Results Paper Submission: 1 February 2027</p>
         <p>Regular Paper Submission: 14 October 2026</p>"""
@@ -229,6 +259,30 @@ class Merge(unittest.TestCase):
         self.assertEqual(len(result[0]["deadlines"]), 1)
         self.assertEqual(result[0]["deadlines"][0]["label"], "Recent results paper")
         self.assertEqual(result[0]["deadlines"][0]["timezone"], "AoE")
+
+    def test_published_shared_workshop_clones_are_removed_even_on_failed_refresh(self):
+        common = {"label": "Workshop paper", "date": "2026-12-20", "sourceUrl": "https://example.org/current-workshops/"}
+        original = self.conference(deadlines=[common,
+            {**common, "label": "Workshop paper (Conference Policies)", "track": "Conference Policies", "sharedDeadline": True},
+            {**common, "label": "Workshop paper (AI Networks)", "track": "AI Networks", "sharedDeadline": True},
+            {"label": "Workshop paper (Actual CFP)", "track": "Actual CFP", "date": "2026-12-20", "sourceUrl": "https://example.org/cfp.pdf"},
+        ])
+        for fresh in ([], [original]):
+            with self.subTest(refresh=bool(fresh)):
+                found = c.merge_records({"conferences": [original]}, {"conferences": [original]}, fresh, "conferences", NOW)
+                self.assertEqual([d["label"] for d in found[0]["deadlines"]], ["Workshop paper", "Workshop paper (Actual CFP)"])
+                self.assertEqual(len(original["deadlines"]), 4)
+
+    def test_reparsed_published_wrong_date_and_tentative_flag_do_not_survive(self):
+        url = "https://example.org/call-for-papers/"
+        old = self.conference(deadlines=[{"label": "Paper submission", "date": "2027-03-03", "sourceUrl": url},
+                                        {"label": "Workshop paper", "date": "2027-01-17", "status": "tentative", "sourceUrl": url}])
+        fresh = self.conference(deadlines=[{"label": "Paper submission", "date": "2027-02-01", "sourceUrl": url},
+                                          {"label": "Workshop paper", "date": "2027-01-17", "sourceUrl": url},
+                                          {"label": "Tutorial proposal", "date": "2027-03-03", "sourceUrl": url}], refreshedDeadlineSources=[url])
+        found = c.merge_records({}, {"conferences": [old]}, [fresh], "conferences", NOW)[0]["deadlines"]
+        self.assertEqual(next(d["date"] for d in found if d["label"] == "Paper submission"), "2027-02-01")
+        self.assertTrue(all("status" not in d for d in found))
 
 
 class FakeFetcher:
@@ -424,10 +478,22 @@ class OfficialNavigation(unittest.TestCase):
         pages = {home: self.page('<p>Workshop Paper Submission: 12 September 2026</p><a href="/workshop-ai">Workshop on AI</a>'),
                  home + 'workshop-ai': self.page('<h1>Workshop on AI</h1><p>This workshop studies wireless networks and communications systems.</p>')}
         event, checks = c.enrich_event({'url': home, 'startDate': '2026-12-17'}, FakeFetcher(pages))
-        shared = next(item for item in event['deadlines'] if item.get('sharedDeadline'))
-        self.assertEqual(shared['date'], '2026-09-12')
-        self.assertEqual(shared['sourceUrl'], home)
+        self.assertEqual([(item['label'], item['date']) for item in event['deadlines']], [('Workshop paper', '2026-09-12')])
+        self.assertFalse(any(item.get('sharedDeadline') for item in event['deadlines']))
+        scope_check = next(check for check in checks if check['url'].endswith('workshop-ai'))
+        self.assertEqual(scope_check['recordsFound'], 0)
+        self.assertIn(home, scope_check['message'])
         self.assertTrue(all(check['status'] == 'ok' for check in checks))
+
+    def test_workshop_policy_navigation_is_not_a_cfp_track(self):
+        home = "https://example.org/"
+        html = self.page('<p>Workshop Paper Submission: 20 December 2026</p><nav><a href="/workshops/conference-policies/">Conference Policies</a></nav><a href="/workshop-ai">Workshop on AI</a>')
+        self.assertEqual([link['url'] for link in c.cfp_links(html, home)], [home + 'workshop-ai'])
+        pages = {home: html, home + 'workshop-ai': self.page('<h1>Workshop on AI</h1><p>Paper Submission: 22 December 2026</p>')}
+        event, checks = c.enrich_event({'url': home, 'startDate': '2027-06-20'}, FakeFetcher(pages))
+        self.assertEqual(len(event['deadlines']), 2)
+        self.assertTrue(any(item.get('track') == 'Workshop on AI' for item in event['deadlines']))
+        self.assertFalse(any('Policies' in item['label'] for item in event['deadlines']))
 
     def test_verified_event_without_a_public_cfp_is_not_a_parser_failure(self):
         home = "https://example.org/"

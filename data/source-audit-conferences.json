@@ -1047,6 +1047,111 @@
       "status": "no_public_submission_deadline_in_checked_official_pages"
     }
   ],
+  "postDeploymentChecks": [
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "VTC Fall regular/tutorial line-break regression",
+      "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/call-for-papers/",
+      "status": "collector_regression_confirmed",
+      "dates": [
+        {
+          "label": "Regular paper",
+          "date": "2027-02-01"
+        },
+        {
+          "label": "Tutorial proposal",
+          "date": "2027-03-03",
+          "isInitialPaper": false
+        }
+      ],
+      "finding": "The current official CFP still gives February 1 for regular papers. The tutorial label and March 3 date share one paragraph separated by BR tags; splitting that paragraph loses the tutorial context."
+    },
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "VTC Fall workshop schedule",
+      "sourceUrl": "https://events.vtsociety.org/vtc2027-fall/workshops/",
+      "status": "new_date_verified",
+      "dates": [
+        {
+          "label": "Workshop paper",
+          "date": "2027-03-16"
+        }
+      ],
+      "finding": "The official workshop page explicitly publishes March 16 for workshop papers, distinct from January 25 organizer proposals and June 4 final papers."
+    },
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "WF-IoT tentative main-paper deadline",
+      "sourceUrl": "https://wfiot2027.iot.ieee.org/sites/default/files/downloads/2026-10/cfp-wf-iot-2027-calgary_v3-1.pdf",
+      "status": "tentative_qualification_verified",
+      "dates": [
+        {
+          "label": "Main paper",
+          "date": "2027-03-01",
+          "status": "tentative"
+        }
+      ],
+      "finding": "The official PDF labels its Important Dates as tentative, so the tentative qualification on March 1 is justified."
+    },
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "ICC workshop false tentative flag",
+      "sourceUrl": "https://icc2027.ieee-icc.org/call-workshop-proposals",
+      "status": "collector_regression_confirmed",
+      "dates": [
+        {
+          "label": "Workshop paper",
+          "date": "2027-01-17"
+        }
+      ],
+      "finding": "The deadline block does not qualify January 17 as tentative. The phrase tentative schedule appears only in instructions for organizers to describe their proposed workshop format; it must not mark all CFP deadlines as tentative."
+    },
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "ICMLCN demo track",
+      "sourceUrl": "https://icmlcn2027.ieee-icmlcn.org/authors",
+      "status": "track_classification_verified",
+      "dates": [
+        {
+          "label": "Demo submission",
+          "date": "2026-12-30"
+        }
+      ],
+      "finding": "The Authors page separately lists a Call for Demo Proposals with December 30 submission, alongside main papers and other proposal tracks."
+    },
+    {
+      "checkedAt": "2026-12-01T14:10:36Z",
+      "name": "CTW poster abstracts",
+      "sourceUrl": "https://ctw2027.ieee-ctw.org/authors",
+      "status": "track_classification_verified",
+      "dates": [
+        {
+          "label": "Poster extended abstract",
+          "date": "2027-03-13"
+        }
+      ],
+      "finding": "The deadline belongs to Call for Posters and is explicitly an extended-abstract submission deadline."
+    }
+  ],
+  "finalPeerValidation": {
+    "checkedAt": "2026-12-01T14:20:31Z",
+    "catalog": ".cache/catalog-audit-v3.json",
+    "scope": "Conference records only. Compare the full v3 crawl to official-page evidence, then verify the narrow HPSR refresh.",
+    "expectedDeadlineRows": 36,
+    "passedDeadlineRows": 36,
+    "additionalChecks": {
+      "infoComNamedWorkshops": 12,
+      "allInfoComWorkshopsDue": "2026-12-29",
+      "conextBothRoundsPreserveAoE": true,
+      "conextEventDatesRemainTentative": true,
+      "hpsrMainDoesNotInheritProposalAoE": true,
+      "hpsrWorkshopRemainsTentative": true,
+      "iccWorkshopNotMarkedTentative": true,
+      "wfiotPaperRemainsTentative": true,
+      "syntheticSharedDeadlineCount": 0
+    },
+    "result": "The audited conference dates, track classifications and qualifications match the checked official sources. Remaining source-access or scan-limit diagnostics must remain visible; this is not a claim that every possible conference or CFP was discovered."
+  },
   "notes": [
     "An optional next-year URL failure is not evidence that an established current edition failed.",
     "HTTP 401 on a future candidate is recorded as unavailable/unverified, not proof that the event is cancelled or unpublished.",

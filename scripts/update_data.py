@@ -228,7 +228,14 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
                 break
         section = element.find(["h2", "h3"]) or element.find_previous(["h2", "h3"])
         section_context = clean(section.get_text(" ", strip=True)) if section else ""
-        fragments = [clean(BeautifulSoup(piece, "html.parser").get_text(" ", strip=True)) for piece in pieces]
+        # A single milestone can wrap its track name over several BR lines
+        # (e.g. "Tutorial Proposal / Submission / 3 March 2027"). Keep that
+        # bounded block intact; split only genuinely separate milestones.
+        if (len(parse_dates(text)) == 1 and len(re.findall(milestone, text, re.I)) == 1
+                and not re.search(r"notification|acceptance|publication|camera.ready|final\s+(?:paper|manuscript|submission|information)", text, re.I)):
+            fragments = [text]
+        else:
+            fragments = [clean(BeautifulSoup(piece, "html.parser").get_text(" ", strip=True)) for piece in pieces]
         index = 0
         while index < len(fragments):
             fragment = fragments[index]
@@ -307,7 +314,7 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
         if round_match or round_context:
             candidate["track"] = round_match[0].title() if round_match else round_context
             candidate["label"] += " (" + candidate["track"] + " round)"
-        if re.search(r"(?:proposed|provisional|tentative)\s+(?:(?:important\s+)?dates|timeline|schedule)|reference timeline|(?:dates|deadlines).{0,80}(?:will be confirmed|provisional|tentative)", body.get_text(" ", strip=True), re.I):
+        if tentative_deadline(body, snippet, section_context):
             candidate["status"] = "tentative"
         candidates.append((candidate, bool(re.search(r"regular|full(?:/short)?\s+paper|technical\s+paper|symposium", snippet, re.I))))
     specialized = {item["date"] for item, _ in candidates if item["label"] == "Recent results paper"}
@@ -323,6 +330,34 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
         if previous is None or candidate["date"] > previous["date"]:
             result[key] = candidate
     return sorted(result.values(), key=lambda d: (d["date"], d["label"]))
+
+
+def tentative_deadline(body, snippet, section_context):
+    """Qualify published dates, not a requested tentative workshop program."""
+    modifier = r"(?:proposed|provisional|tentative)"
+    explicit_dates = rf"\b{modifier}\s+(?:important\s+)?(?:dates|timeline)\b|\b(?:dates|deadlines)\b[^.!?]{{0,80}}(?:will be confirmed|provisional|tentative)"
+    if re.search(explicit_dates, snippet + " " + section_context, re.I):
+        return True
+    for node in body.find_all(["p", "li", "h2", "h3", "h4", "strong"]):
+        text = clean(node.get_text(" ", strip=True))
+        if len(text) > 500:
+            continue
+        if re.search(explicit_dates, text, re.I):
+            return True
+        # Standalone schedule/timeline headings and an explicit reference
+        # timeline qualify dates; "include a tentative schedule" in proposal
+        # instructions does not.
+        if len(text) < 140 and re.search(
+                rf"^(?:important\s+)?(?:dates|timeline|schedule)\s*[:(\-]?\s*{modifier}\b|^{modifier}\s+(?:timeline|schedule)\b", text, re.I):
+            return True
+        if re.search(r"reference timeline.{0,200}(?:will be confirmed|proposal decision)|(?:following|below).{0,40}reference timeline", text, re.I):
+            return True
+        if (re.search(r"reference timeline.{0,100}(?:paper|manuscript).{0,50}(?:submission|deadlines)", text, re.I)
+                and re.search(r"paper|manuscript", snippet, re.I)):
+            following = " ".join(sibling.get_text(" ", strip=True) for sibling in node.find_next_siblings(limit=4))[:1200]
+            if re.search(r"will be confirmed", following, re.I):
+                return True
+    return False
 
 
 def event_identity(record):
@@ -651,6 +686,9 @@ def cfp_links(html, origin):
         external_workshop = target.startswith(("https://silverbullet9.github.io/infocom-2027-cnc/", "https://indsocws-pixel.github.io/doict-indsoc/"))
         if re.search(r"registration|camera.ready|accepted.papers|presenter|sponsorship|mailto:|submit.*paper.*edas|artifact|proposal.form|template|slides", text, re.I):
             continue
+        if (re.fullmatch(r"(?:conference|workshop|author)\s+polic(?:y|ies)", label, re.I)
+                or re.search(r"/(?:conference|workshop)[-_]polic(?:y|ies)(?:/|$)", urlparse(target).path, re.I)):
+            continue
         if "/events/" in target and not re.search(r"call|\bcfp\b", label, re.I):
             continue
         if not external_workshop and not re.search(r"important.?dates|call.?for|/call-[a-z0-9-]+|call.?papers|call.?symposium|call.?workshop|technical.?papers|work.in.progress|recent.results|late.breaking|/authors/?$|\bworkshops?\b|\bcfp\b", text, re.I):
@@ -733,18 +771,9 @@ def enrich_event(event, fetcher):
             common = common_workshop_dates.get(canonical(target))
             shared_message = None
             if not parsed and common:
-                label = item.get("label", "").strip()
-                scope_heading = soup.find("h1")
-                scope_title = clean(scope_heading.get_text(" ", strip=True)) if scope_heading else ""
-                if re.search(r"workshop|^WS[\s-]?\d", scope_title, re.I):
-                    label = scope_title
-                shared = dict(common)
-                if label and not re.fullmatch(r"workshops?|call for workshop papers|submit to workshop", label, re.I):
-                    shared["track"] = label[:140]
-                    shared["label"] = "Workshop paper (" + shared["track"] + ")"
-                shared["sharedDeadline"] = True
-                parsed = [shared]
-                shared_message = "Uses the common workshop submission deadline published at " + shared["sourceUrl"]
+                # The parent already contributes the generic workshop deadline.
+                # A scope page corroborates coverage, not a new named CFP/date.
+                shared_message = "Common workshop submission deadline is published at " + common["sourceUrl"]
             if item["family"] == "workshop":
                 for deadline in parsed:
                     if deadline["label"] == "Paper submission":
@@ -760,7 +789,7 @@ def enrich_event(event, fetcher):
                 refreshed_sources.append(final_url)
                 successful_families.add(item["family"])
             next_links = cfp_links(html, final_url) if item["depth"] < 2 else []
-            if parsed or item["depth"] == 0 or next_links:
+            if parsed or shared_message or item["depth"] == 0 or next_links:
                 status = "ok"
             elif waiting:
                 status = "unannounced"
@@ -774,7 +803,7 @@ def enrich_event(event, fetcher):
                 if item["family"] == "workshop" and link["family"] == "paper" and not link["navigation"]:
                     link["family"] = "workshop"
                     link["label"] = item.get("label", link["label"])
-                if common_date and link["family"] == "workshop":
+                if common_date and link["family"] == "workshop" and not link["navigation"]:
                     common_workshop_dates[canonical(link["url"])] = common_date
                 # Authors/workshops hubs can link individual official CFP pages.
                 queue.append(link)
@@ -813,7 +842,7 @@ def enrich_event(event, fetcher):
         if home_has_cfp:
             pages.append(page_check(url, fetcher, "unparsed", message="Conference metadata is available, but the expected submission deadline was not found"))
         else:
-            pages[0]["message"] = "Event/program page verified; no public CFP or submission deadline is published"
+            pages[0]["message"] = "Event/program page verified; no public CFP or submission deadline was found in the inspected pages"
             event["submissionStatus"] = "not-published"
     return event, pages
 
@@ -1051,9 +1080,11 @@ def merge_records(seed, previous, fresh, field, now, closed=()):
             if record.get("location") == "To be announced" and old.get("location"):
                 new["location"] = old["location"]
             refreshed = {canonical(url) for url in record.get("refreshedDeadlineSources", [])}
-            old_deadlines = old.get("deadlines", [])
+            old_deadlines = [d for d in old.get("deadlines", []) if not d.get("sharedDeadline")]
             deadline_map = {deadline_key(d): d for d in old_deadlines if canonical(d.get("sourceUrl", "")) not in refreshed}
             for item in record.get("deadlines", []):
+                if item.get("sharedDeadline"):
+                    continue
                 item = dict(item)
                 prior = next((d for d in old_deadlines if deadline_key(d) == deadline_key(item)), None)
                 if "timezone" not in item and prior and prior.get("timezone") and clean(prior["timezone"]).casefold() != "unspecified":
@@ -1081,6 +1112,10 @@ def merge_records(seed, previous, fresh, field, now, closed=()):
             continue
         if k not in fresh_keys:
             record["stale"] = True
+        if field == "conferences":
+            # Retire legacy scope-page clones even if their source is unavailable
+            # this run; the directly published common deadline remains intact.
+            record["deadlines"] = [d for d in record.get("deadlines", []) if not d.get("sharedDeadline")]
         output.append(normalize_timezone_fields(record))
     return sorted(output, key=lambda r: (r.get("startDate", r.get("deadline", "")), r.get("name", r.get("title", ""))))
 
