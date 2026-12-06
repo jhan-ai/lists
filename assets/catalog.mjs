@@ -67,7 +67,7 @@ export function isOpen(value, now = Date.now(), timezone) {
 
 export function activeItems(catalog, view, now = Date.now()) {
   const items = Array.isArray(catalog?.[view]) ? catalog[view] : [];
-  return items.filter(item => item && (view === 'conferences'
+  return items.filter(item => item && !isExcludedItem(item,catalog?.exclusions) && (view === 'conferences'
     ? isOpen(item.endDate,now) && upcomingDeadlines(item,view,now).length > 0
     : isOpen(item.deadline,now,item.timezone)));
 }
@@ -79,8 +79,29 @@ export function upcomingDeadlines(item, view, now = Date.now()) {
 
 export function isSubmissionDeadline(deadline) {
   const label = deadline.label || 'Paper submission';
-  return !/camera[\s-]*ready|final (?:paper|manuscript|submission|version)|notification|acceptance|revis(?:ion|ed)|registration fee|proposal|최종\s*(?:원고|논문|제출)|카메라|채택|심사\s*결과|수정\s*원고|제안|참가\s*등록/i.test(label)
+  const track = `${label} ${deadline.track || ''}`;
+  return !/\bwork[\s_-]*shops?\b|\bspecial[\s_-]*sessions?\b|워크[숍샵]|특별\s*세션|스페셜\s*세션/i.test(track)
+    && !/camera[\s-]*ready|final (?:paper|manuscript|submission|version)|notification|acceptance|revis(?:ion|ed)|registration fee|proposal|최종\s*(?:원고|논문|제출)|카메라|채택|심사\s*결과|수정\s*원고|제안|참가\s*등록/i.test(label)
     && /paper|manuscript|abstract|poster|demo|recent results|논문|원고|초록|포스터|데모/i.test(label);
+}
+
+export function isExcludedItem(item, policy = {}) {
+  const publisher = String(item.publisher || '').trim().toLowerCase();
+  if ((policy.publishers || []).some(name=>String(name).toLowerCase() === publisher)) return true;
+  const urls = [item.url,item.sourceUrl].filter(Boolean);
+  if (urls.some(value=>{
+    try {
+      const host = new URL(value).hostname.toLowerCase();
+      return (policy.domains || []).some(value=>{const domain=String(value).toLowerCase();return host===domain || host.endsWith(`.${domain}`);});
+    } catch {return false;}
+  })) return true;
+  const identity = [item.id,item.acronym,item.name,...urls].filter(Boolean).join(' ');
+  const words = value=>String(value).toLowerCase().replace(/\b(?:the|on|of|and)\b/g,'').replace(/[^a-z0-9]/g,'');
+  return (policy.conferences || []).some(rule=>{
+    const acronym=String(rule.acronym || '').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return (acronym && new RegExp(`\\b${acronym}(?:20\\d{2})?\\b`,'i').test(identity))
+      || (rule.aliases || []).some(alias=>words(alias) && words(identity).includes(words(alias)));
+  });
 }
 
 export function selectItems(catalog, {view = 'conferences', query = ''} = {}, now = Date.now()) {

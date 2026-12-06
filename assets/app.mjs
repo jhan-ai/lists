@@ -62,7 +62,7 @@ function emptyHTML(items, active) {
   if (state.error && !state.catalog) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>일정을 불러오지 못했습니다</h2><p>네트워크 연결을 확인한 뒤 다시 시도해 주세요.</p><button class="primary-button" type="button" data-action="retry">다시 불러오기</button></div>`;
   if (active.length && !items.length) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>검색 조건에 맞는 일정이 없습니다</h2><p>다른 학회명, 장소 또는 키워드로 검색해 보세요.</p><button class="primary-button" type="button" data-action="reset">검색 조건 초기화</button></div>`;
   if (state.view === 'specialIssues') return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 모집 중 Special Issue가 없습니다</h2><p>IEEE 802.11, Wireless LAN, WLAN, Wi-Fi를 명시한 저널 공고를 수집합니다.<br>새 공고와 제출 마감이 확인되면 이곳에 자동으로 표시됩니다.</p></div>`;
-  return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 논문 접수 중 학회가 없습니다</h2><p>논문·초록·워크숍·포스터 등의 제출 마감이 남은 학회만 표시합니다.<br>새 제출 마감이 확인되면 자동으로 추가됩니다.</p></div>`;
+  return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 논문 접수 중 학회가 없습니다</h2><p>본 학회의 제출 마감이 남은 공고만 표시합니다.<br>수집 대상과 확인 기록에서 다음 공지를 기다리는 학회도 확인할 수 있습니다.</p></div>`;
 }
 
 function scheduleExpiry(now) {
@@ -93,7 +93,7 @@ function render() {
 
 function localTimestamp(value) {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '확인 전' : new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(date).replace(/\. /g,'.');
+  return Number.isNaN(date.getTime()) ? '확인 전' : new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(date).replace(/\. /g,'.').replace(/\.(\d{2}:)/,' $1');
 }
 
 function renderStatus(now) {
@@ -126,7 +126,7 @@ function renderStatus(now) {
       const message = String(page.message || '').replace(/\s+/g,' ').trim().slice(0,180);
       return `<li><a href="${e(address)}" target="_blank" rel="noopener noreferrer">${e(label)}</a><span class="page-check ${e(page.status || '')}">${pageStatus(page)}${page.optional ? ' · 추가 탐색' : ''}</span>${finalAddress !== original && finalAddress !== '#' ? `<span class="redirect-note">최종 주소: ${e(finalAddress)}</span>` : ''}${message ? `<span class="page-check-message">${e(message)}</span>` : ''}</li>`;
     }).join('')}</ol></details>` : '';
-    return `<li class="source-entry"><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}${pageDetails}</div><span class="source-status ${status.tone}">${e(status.label)}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
+    return `<li class="source-entry"><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${source.mandatory === true ? '<span class="source-required">지정 학회</span>' : ''}${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}${pageDetails}</div><span class="source-status ${status.tone}">${e(status.label)}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
   }).join('');
 }
 
@@ -176,6 +176,7 @@ document.querySelectorAll('[role="tab"]').forEach(tab => {
   });
 });
 $('refresh-button').addEventListener('click',loadData);
+$('source-nav').addEventListener('click',() => {$('source-details').open = true;});
 $('results').addEventListener('click',event => {
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'retry') loadData();

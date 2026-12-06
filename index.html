@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111c35">
+  <meta name="theme-color" content="#f6f5f1">
   <meta name="description" content="국제 통신 학회 일정과 IEEE 802.11·무선랜 관련 저널 Special Issue의 논문 제출 마감을 한곳에서 확인하세요.">
   <title>SIGNAL — 통신 연구 일정</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -14,29 +14,29 @@
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
     <div class="shell topbar">
-      <a class="brand" href="./" aria-label="SIGNAL 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h4l4-10 6 19 5-16 3 7h4"/></svg><span>SIGNAL<span class="brand-caption">통신 연구 일정</span></span></a>
-      <a class="repo-link" href="https://github.com/jhan-ai/lists" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="brand" href="./" aria-label="SIGNAL 홈">SIGNAL<span class="brand-caption">Communications Research Calendar</span></a>
+      <nav class="header-links" aria-label="주요 메뉴"><a class="current" href="#main">연구 일정</a><a id="source-nav" href="#source-details">수집 대상</a><a href="https://github.com/jhan-ai/lists" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
     </div>
     <div class="shell hero">
       <div class="hero-copy">
-        <p class="eyebrow">COMMUNICATIONS RESEARCH CALENDAR</p>
-        <h1>연구의 다음 기회,<br><span>한눈에.</span></h1>
-        <p class="hero-description">국제 통신 학회부터 무선랜 Special Issue까지.<br class="desktop-break"> 연구에 필요한 일정과 제출 마감을 모았습니다.</p>
+        <p class="eyebrow">FOR COMMUNICATIONS RESEARCHERS</p>
+        <h1>Research,<br>on schedule.</h1>
+        <p class="hero-description">국제 통신 학회와 무선랜 저널 특집호.<br>다음 제출 마감을 한눈에 확인하세요.</p>
       </div>
       <div class="overview" aria-label="일정 현황">
-        <div class="stat"><span class="stat-number" id="conference-count">—</span><span class="stat-label">논문 접수 중 학회</span></div>
-        <div class="stat"><span class="stat-number" id="issue-count">—</span><span class="stat-label">모집 중 Special Issue</span></div>
-        <div class="stat stat-deadline"><span class="stat-number" id="soon-count">—</span><span class="stat-label">30일 이내 논문 마감</span></div>
+        <div class="stat"><span class="stat-label">논문 접수 중 학회<span>Conferences</span></span><span class="stat-number" id="conference-count">—</span></div>
+        <div class="stat"><span class="stat-label">모집 중 저널 특집호<span>WLAN Special Issues</span></span><span class="stat-number" id="issue-count">—</span></div>
+        <div class="stat stat-deadline"><span class="stat-label">30일 이내 제출 마감<span>Closing soon</span></span><span class="stat-number" id="soon-count">—</span></div>
       </div>
     </div>
-    <div class="shell hero-footer"><span class="live-mark"><span aria-hidden="true"></span>매일 자동 수집</span><span>접수 중인 공고만 · 제출 마감 즉시 숨김</span></div>
+    <div class="shell hero-footer"><span>IEEE · ACM · USENIX</span><span>공식 공고 확인 · 가까운 제출 마감부터</span></div>
   </header>
 
   <main id="main" class="shell main-content">
     <div class="section-top">
       <div class="tabs" role="tablist" aria-label="일정 종류">
         <button class="tab active" id="conference-tab" role="tab" aria-selected="true" aria-controls="results-panel" data-view="conferences">국제 학회 <span id="conference-tab-count">0</span></button>
-        <button class="tab" id="issue-tab" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1" data-view="specialIssues">WLAN Special Issues <span id="issue-tab-count">0</span></button>
+        <button class="tab" id="issue-tab" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1" data-view="specialIssues">WLAN 특집호 <span id="issue-tab-count">0</span></button>
       </div>
       <div class="updated" id="updated-at">일정을 불러오는 중</div>
     </div>
@@ -59,8 +59,8 @@
     </div>
 
     <details class="source-details" id="source-details">
-      <summary><span>자동 수집 상태 (상세)</span><span id="source-summary">수집 기록 불러오는 중</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="source-content"><p id="collection-note">정기 수집 결과와 출처를 확인할 수 있습니다.</p><ul id="source-list"></ul></div>
+      <summary><span>수집 대상과 확인 기록</span><span id="source-summary">수집 기록 불러오는 중</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="source-content"><p class="source-intro">논문 접수가 끝났거나 차기 일정이 아직 확인되지 않은 학회도 수집 대상에 포함됩니다. 아래에서 공식 출처와 확인 결과를 볼 수 있습니다.</p><p id="collection-note">정기 수집 결과와 출처를 확인할 수 있습니다.</p><ul id="source-list"></ul></div>
     </details>
   </main>
   <footer class="shell footer"><span class="footer-brand">SIGNAL <span>통신 연구자를 위한 일정 모음</span></span><span>IEEE 802.11 · Wireless LAN · Wi-Fi</span></footer>

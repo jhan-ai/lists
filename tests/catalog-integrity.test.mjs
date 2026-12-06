@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {dateValue} from '../assets/catalog.mjs';
+import {dateValue,expiryTime} from '../assets/catalog.mjs';
 
 const seed = JSON.parse(await readFile(new URL('../data/seed.json',import.meta.url),'utf8'));
 
@@ -20,7 +20,7 @@ test('verified seed records have traceable sources, valid dates and distinct ide
         assert(item.name && item.acronym && item.location);
         assert(dateValue(item.startDate) !== null && dateValue(item.endDate) !== null);
         assert(item.startDate <= item.endDate);
-        for (const deadline of item.deadlines) assert(dateValue(deadline.date) !== null);
+        for (const deadline of item.deadlines) assert(expiryTime(deadline.date,deadline.timezone) !== null);
       } else {
         assert(item.title && item.journal && item.publisher);
         assert(dateValue(item.deadline) !== null);

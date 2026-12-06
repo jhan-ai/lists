@@ -90,6 +90,52 @@ def safe_url(url):
     return p.scheme in {"https", "http"} and bool(p.netloc) and not p.username
 
 
+def exclusion_reason(record, exclusions=None):
+    """One configured policy covers discovery, stored evidence and diagnostics."""
+    exclusions = exclusions or {}
+    publisher = clean(record.get("publisher")).casefold()
+    if publisher and publisher in {p.casefold() for p in exclusions.get("publishers", [])}:
+        return "publisher"
+    urls = [record.get(key, "") for key in ("url", "sourceUrl", "finalUrl")]
+    for url in urls:
+        domain = host(url if "://" in url else "https://" + url)
+        if any(domain == blocked or domain.endswith("." + blocked) for blocked in exclusions.get("domains", [])):
+            return "domain"
+    text = " ".join(clean(record.get(key)) for key in ("id", "acronym", "name", "title", "url", "sourceUrl", "finalUrl"))
+    normalized = " ".join(word for word in re.findall(r"[a-z0-9]+", text.casefold()) if word not in {"on", "of", "and", "the"})
+    for conference in exclusions.get("conferences", []):
+        acronym = conference["acronym"]
+        if re.search(r"(?<![a-z])" + re.escape(acronym) + r"(?:20\d{2})?(?![a-z])", text, re.I):
+            return acronym
+        for alias in conference.get("aliases", []):
+            words = " ".join(word for word in re.findall(r"[a-z0-9]+", alias.casefold()) if word not in {"on", "of", "and", "the"})
+            if words and words in normalized:
+                return acronym
+    return None
+
+
+def filtered_catalog(catalog, exclusions, now):
+    """Remove exclusions from old snapshots too, including failed-run fallback."""
+    result = dict(catalog)
+    for field in ("conferences", "specialIssues"):
+        result[field] = [record for record in catalog.get(field, []) if not exclusion_reason(record, exclusions)]
+    sources = []
+    for source in catalog.get("sources", []):
+        if exclusion_reason(source, exclusions):
+            continue
+        pages = [page for page in source.get("pages", []) if not exclusion_reason(page, exclusions)]
+        if len(pages) != len(source.get("pages", [])):
+            urls = {canonical(p["url"]) for p in pages}
+            count = sum(canonical(record.get("sourceUrl", "")) in urls or canonical(record.get("url", "")) in urls
+                        for field in ("conferences", "specialIssues") for record in result[field])
+            source = source_report(source, now, count, pages=pages)
+        sources.append(source)
+    result["sources"] = sources
+    result["closedIssueUrls"] = [url for url in catalog.get("closedIssueUrls", []) if not exclusion_reason({"url": url}, exclusions)]
+    result["retiredConferenceKeys"] = [key for key in catalog.get("retiredConferenceKeys", []) if not exclusion_reason({"id": key}, exclusions)]
+    return result
+
+
 def stamp(now):
     return now.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
@@ -114,7 +160,8 @@ def parse_dates(text):
 
 def parse_date_range(text):
     """Only complete dates / explicitly written ranges, never infer a year."""
-    text = clean(text).replace("–", "-").replace("—", "-")
+    text = re.sub(r"\(\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z.]*\s*\)", "", clean(text), flags=re.I)
+    text = clean(text).replace("–", "-").replace("—", "-").replace("~", "-")
     patterns = [
         rf"\b({MONTH})\s+(\d{{1,2}})\s*-\s*(\d{{1,2}})[,\s]+(20\d{{2}})\b",
         rf"\b(\d{{1,2}})\s*-\s*(\d{{1,2}})\s+({MONTH})[,\s]+(20\d{{2}})\b",
@@ -147,6 +194,9 @@ def parse_date_range(text):
 
 def active_until(value, now):
     try:
+        if "T" in value:
+            expires = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return expires.tzinfo is not None and now < expires
         expires = datetime.combine(date.fromisoformat(value) + timedelta(days=1), time(), AOE)
         return now < expires
     except (ValueError, TypeError):
@@ -208,7 +258,7 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
                 break
     # Use the smallest DOM block containing both a milestone and complete date.
     # A flat text stream loses whether the date belongs before or after a label.
-    milestone = r"submission|papers?\s+(?:registration|due|deadline)|abstract\s+(?:due|deadline|submission|registration)|proposal.*(?:due|deadline)"
+    milestone = r"submission|papers?\s+(?:registration|due|deadline)|abstracts?\s+(?:due|deadline|submission|registration)|mandatory\s+registration|proposal.*(?:due|deadline)"
     snippets = []
     for element in body.find_all(["p", "li", "tr", "div", "header", "section"]):
         text = clean(element.get_text(" ", strip=True))
@@ -222,12 +272,15 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
         round_context = None
         for preceding in element.find_all_previous(["p", "h2", "h3", "h4"], limit=10):
             heading_text = clean(preceding.get_text(" ", strip=True))
-            match = re.search(r"\b(December|June|Summer|Winter|Spring|Fall)\s+(?:submission|round)\b", heading_text, re.I)
+            match = re.search(r"\b(December|June|Summer|Winter|Spring|Fall)\s+(?:submission|round|deadline)\b|\b(Cycle\s+\d+)\b", heading_text, re.I)
             if match and len(heading_text) < 140:
-                round_context = match[1].title()
+                round_context = (match[1] or match[2]).title()
                 break
         section = element.find(["h2", "h3"]) or element.find_previous(["h2", "h3"])
         section_context = clean(section.get_text(" ", strip=True)) if section else ""
+        outer_section = element.find_previous("h2")
+        if section is not None and section.name == "h3" and outer_section is not None and outer_section is not section:
+            section_context += " " + clean(outer_section.get_text(" ", strip=True))
         # A single milestone can wrap its track name over several BR lines
         # (e.g. "Tutorial Proposal / Submission / 3 March 2027"). Keep that
         # bounded block intact; split only genuinely separate milestones.
@@ -288,7 +341,7 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
             label = "Workshop proposal" if "proposal" in snippet.lower() else "Workshop paper"
         elif re.search(r"tutorial", snippet, re.I):
             label = "Tutorial proposal"
-        elif re.search(r"paper\s+registration", snippet, re.I) and not re.search(r"submission", snippet, re.I):
+        elif re.search(r"(?:paper|mandatory)\s+registration", snippet, re.I) and not re.search(r"submission", snippet, re.I):
             label = "Abstract registration"
         elif re.search(r"abstract", snippet, re.I):
             label = "Abstract"
@@ -303,17 +356,24 @@ def extract_deadlines(soup, source_url, allow_generic_submission=False):
             continue
         # Extended dates usually follow the original date in the same block.
         candidate = {"label": label, "date": max(values), "sourceUrl": source_url}
-        if re.search(r"\bAoE\b|anywhere on earth", snippet, re.I):
+        if re.search(r"\bAoE\b|anywhere on earth", snippet + " " + section_context, re.I):
             candidate["timezone"] = "AoE"
         elif re.search(r"\b(?:all|both)\b.{0,80}(?:deadlines?|dates?).{0,80}(?:\bAoE\b|anywhere on earth)", body.get_text(" ", strip=True), re.I):
             candidate["timezone"] = "AoE"
         if label == "Workshop paper" and named_workshop and not proposal_page:
             candidate["track"] = named_workshop
             candidate["label"] += " (" + named_workshop + ")"
-        round_match = re.search(r"\b(summer|winter|spring|fall|round\s*\d+)\b", snippet, re.I)
+        explicit_time = re.search(r"\b(\d{1,2}):(\d{2})\s*([ap])\.?m\.?\s*(?:US\s+)?(EDT|EST|UTC|GMT)\b", snippet, re.I)
+        if explicit_time:
+            hour = int(explicit_time[1]) % 12 + (12 if explicit_time[3].lower() == "p" else 0)
+            zone = explicit_time[4].upper()
+            offset = {"EDT": "-04:00", "EST": "-05:00", "UTC": "+00:00", "GMT": "+00:00"}[zone]
+            candidate["date"] += f"T{hour:02d}:{explicit_time[2]}:00{offset}"
+            candidate["timezone"] = zone
+        round_match = re.search(r"\b(summer|winter|spring|fall|round\s*\d+|cycle\s*\d+)\b", snippet, re.I)
         if round_match or round_context:
             candidate["track"] = round_match[0].title() if round_match else round_context
-            candidate["label"] += " (" + candidate["track"] + " round)"
+            candidate["label"] += " (" + candidate["track"] + ("" if candidate["track"].lower().startswith("cycle") else " round") + ")"
         if tentative_deadline(body, snippet, section_context):
             candidate["status"] = "tentative"
         candidates.append((candidate, bool(re.search(r"regular|full(?:/short)?\s+paper|technical\s+paper|symposium", snippet, re.I))))
@@ -413,12 +473,12 @@ def parse_generic_event(html, url, series_name, year, now):
     soup = soup_for(html)
     # Current IEEE conference headers publish an ISO interval in one TIME node.
     # Its offset is CMS metadata, so use only the written event calendar dates.
-    for element in soup.select('h4 time[datetime*="/"]'):
+    for element in soup.select('h3 time[datetime*="/"], h4 time[datetime*="/"], .intro time[datetime*="/"]'):
         interval = element["datetime"].split("/")
         if len(interval) == 2:
             start, end = interval[0][:10], interval[1][:10]
             if parse_dates(start) and parse_dates(end) and start[:4] == str(year) and start <= end:
-                loc = soup.select_one(".conference-location, .event-location, .header-location, .location")
+                loc = soup.select_one(".intro h2") or soup.select_one(".conference-location, .event-location, .header-location, .location")
                 return new_generic_event(series_name, year, start, end,
                                          clean(loc.get_text(" ", strip=True)) if loc else "To be announced", url, now)
     # JSON-LD is unambiguous and preferred to free prose.
@@ -442,7 +502,7 @@ def parse_generic_event(html, url, series_name, year, now):
                 loc = ", ".join(str(address[k]) for k in ["addressLocality", "addressCountry"] if address.get(k)) if isinstance(address, dict) else str(address)
                 return new_generic_event(series_name, year, start, end, loc or "To be announced", url, now)
     # Conference templates put date and location in a dedicated header/banner.
-    for selector in [".conference-date", ".conference-dates", ".event-date", ".header-date", ".dates", "header", "#header", "#banner", ".hero", ".jumbotron", "main"]:
+    for selector in [".conference-date", ".conference-dates", ".event-date", ".header-date", ".m1-date", ".field-name-field-date-text", ".dates", "header", "#header", "#banner", ".hero", ".jumbotron", "main"]:
         region = soup.select_one(selector)
         if not region:
             continue
@@ -454,7 +514,7 @@ def parse_generic_event(html, url, series_name, year, now):
             # Require the page itself to identify the requested edition.
             if str(year) not in clean(soup.get_text(" ", strip=True))[:6000]:
                 return None
-            loc = soup.select_one(".conference-location, .event-location, .header-location, .location")
+            loc = soup.select_one(".m1-locate, .field-name-field-address-text") or soup.select_one(".conference-location, .event-location, .header-location, .location")
             return new_generic_event(series_name, year, *span, clean(loc.get_text(" ", strip=True)) if loc else "To be announced", url, now)
     # WordPress-based VTC pages describe the event in an explicit sentence.
     for p in soup.find_all(["p", "h1", "h2", "h3"]):
@@ -478,11 +538,13 @@ def new_generic_event(name, year, start, end, location, url, now):
             "verifiedAt": stamp(now), "dateStatus": "confirmed"}
 
 
-def conference_links(html, url):
+def conference_links(html, url, exclusions=None):
     soup = soup_for(html)
     found = []
     for a in soup.select("article.node--type-event h6 a[href], article.node--type-event h3 a[href]"):
-        found.append(urljoin(url, a["href"]))
+        target = urljoin(url, a["href"])
+        if not exclusion_reason({"url": target, "name": a.get_text(" ", strip=True)}, exclusions):
+            found.append(target)
     return list(dict.fromkeys(found))
 
 
@@ -616,6 +678,8 @@ class Fetcher:
 def pdf_html(text):
     """Keep PDF lines local; join a label only with its adjacent date-only line."""
     lines = [clean(line) for line in text.splitlines() if clean(line)]
+    # Some official PDFs overlay identical text layers without a separator.
+    lines = [line[:len(line) // 2] if len(line) % 2 == 0 and line[:len(line) // 2] == line[len(line) // 2:] else line for line in lines]
     blocks, index = [], 0
     while index < len(lines):
         line = lines[index]
@@ -644,7 +708,7 @@ def failed_page(url, fetcher, exc, optional=False):
             status = "unannounced"
     elif isinstance(exc, ValueError):
         status = "blocked" if "restriction" in str(exc).lower() else "unparsed"
-    elif optional and isinstance(exc, URLError) and re.search(r"name|host|nodename|service", str(exc), re.I):
+    elif optional and isinstance(exc, URLError) and re.search(r"name|host|nodename|service|getaddrinfo", str(exc), re.I):
         status = "unannounced"
     return page_check(url, fetcher, status, optional, message=short_error(exc))
 
@@ -669,6 +733,7 @@ def source_report(source, now, count=0, errors=None, pages=None):
     selected = next((page for page in good if canonical(page["url"]) == canonical(source["url"])), good[0] if good else None)
     messages = [page.get("message", page["status"]) for page in bad]
     return {"name": source["name"], "url": selected["finalUrl"] if selected else source["url"], "status": status,
+            **({"mandatory": True} if source.get("mandatory") else {}),
             "checkedAt": stamp(now), "recordsFound": count, "pages": pages,
             **({"message": "; ".join(messages)[:1000]} if messages else {})}
 
@@ -685,6 +750,8 @@ def cfp_links(html, origin):
         text = label + " " + target
         external_workshop = target.startswith(("https://silverbullet9.github.io/infocom-2027-cnc/", "https://indsocws-pixel.github.io/doict-indsoc/"))
         if re.search(r"registration|camera.ready|accepted.papers|presenter|sponsorship|mailto:|submit.*paper.*edas|artifact|proposal.form|template|slides", text, re.I):
+            continue
+        if re.search(r"/user/(?:login|register)(?:[/?]|$)|[?&]destination=", target, re.I):
             continue
         if (re.fullmatch(r"(?:conference|workshop|author)\s+polic(?:y|ies)", label, re.I)
                 or re.search(r"/(?:conference|workshop)[-_]polic(?:y|ies)(?:/|$)", urlparse(target).path, re.I)):
@@ -724,6 +791,8 @@ def cfp_alias(url):
 
 
 def enrich_event(event, fetcher):
+    if exclusion_reason(event, getattr(fetcher, "exclusions", {})):
+        return event, []
     pages, deadlines, refreshed_sources = [], [], []
     url = event["url"]
     queue = [{"url": url, "depth": 0, "family": "home", "navigation": True, "rank": -1}]
@@ -736,12 +805,15 @@ def enrich_event(event, fetcher):
         match = re.search(r"/(?:mobicom|mobihoc|co-next)/(20\d{2})/", target, re.I)
         if match and match[1] != event["startDate"][:4]:
             return True
+        usenix = re.search(r"/conference/(?:nsdi|usenixsecurity|osdi)(\d{2})(?:/|$)", target, re.I)
+        if usenix and usenix[1] != event["startDate"][2:4]:
+            return True
         edition = re.search(r"(20\d{2})(?:[.-]|$)", urlparse(target).hostname or "")
         return bool(edition and edition[1] != event["startDate"][:4])
     while queue and len(seen) < 30:
         item = queue.pop(0)
         target = item["url"]
-        if canonical(target) in seen or wrong_edition(target):
+        if canonical(target) in seen or wrong_edition(target) or exclusion_reason({"url": target}, getattr(fetcher, "exclusions", {})):
             continue
         # Prefer real navigation over duplicate stale announcement aliases.
         if (item["depth"] == 1 and not item["navigation"]
@@ -838,6 +910,13 @@ def enrich_event(event, fetcher):
         event["deadlines"] = list(by_label.values())
         event["deadlinesVerifiedAt"] = stamp(fetcher.now)
         event["refreshedDeadlineSources"] = list(dict.fromkeys(refreshed_sources))
+        if event.get("requiresAbstractRegistration"):
+            registrations = [deadline for deadline in event["deadlines"] if re.search(r"abstract|registration", deadline["label"], re.I)]
+            if registrations:
+                registration = max(registrations, key=lambda deadline: deadline["date"])
+                event["note"] = "논문 제출 전 초록 등록이 필수입니다. " + (
+                    "초록 등록이 이미 종료되어 기존 등록자만 논문을 제출할 수 있습니다." if not active_until(registration["date"], fetcher.now)
+                    else "초록 등록 마감을 먼저 확인하세요.")
     elif pages and all(page["status"] == "ok" for page in pages):
         if home_has_cfp:
             pages.append(page_check(url, fetcher, "unparsed", message="Conference metadata is available, but the expected submission deadline was not found"))
@@ -897,15 +976,18 @@ def collect_directory(source, fetcher):
         next_url = source["url"]
         for _ in range(source.get("maxPages", 1)):
             html = fetcher.get(next_url)
-            urls = conference_links(html, next_url)
-            if not urls:
+            raw_urls = conference_links(html, next_url)
+            if not raw_urls:
                 raise ValueError("Expected conference cards were not found; source layout may have changed")
+            urls = conference_links(html, next_url, getattr(fetcher, "exclusions", {}))
             pages.append(page_check(next_url, fetcher, count=len(urls)))
             page_events = []
             def read_event(url):
                 try:
                     event = parse_comsoc_event(fetcher.get(url), url, fetcher.now)
                     if event:
+                        if exclusion_reason(event, getattr(fetcher, "exclusions", {})):
+                            return None, []
                         detail_pages = [page_check(url, fetcher, count=1)]
                         if active_until(event["endDate"], fetcher.now):
                             event, more_pages = enrich_event(event, fetcher)
@@ -924,7 +1006,7 @@ def collect_directory(source, fetcher):
                         if active_until(event["endDate"], fetcher.now):
                             page_events.append(event)
             # The directory sorts newest first. Stop once all events are past.
-            if not page_events:
+            if urls and not page_events:
                 break
             soup = soup_for(html)
             more = soup.select_one(".pager__item--next a[href], .pager__item a[rel='next']")
@@ -938,14 +1020,37 @@ def collect_directory(source, fetcher):
     return results, source_report(source, fetcher.now, sum(active_until(item["endDate"], fetcher.now) for item in results), pages=pages)
 
 
+def series_url(source, year):
+    return source["url"].format(year=year, year2=str(year)[-2:])
+
+
+def parse_pdf_event(html, url, source, year, now):
+    """Read a dated event heading in a configured official CFP text PDF."""
+    paragraphs = [clean(node.get_text(" ", strip=True)) for node in soup_for(html).find_all("p")]
+    for index, text in enumerate(paragraphs):
+        span = parse_date_range(text)
+        context = " ".join(paragraphs[max(0, index - 2):index])
+        if not span or span[0][:4] != str(year) or not re.search(r"conference|symposium|workshop", context, re.I):
+            continue
+        location = paragraphs[index + 1] if index + 1 < len(paragraphs) else "To be announced"
+        if len(location) > 160 or parse_dates(location) or re.search(r"call for|deadline", location, re.I):
+            location = "To be announced"
+        event = new_generic_event(source["name"], year, *span, location, series_url(source, year), now)
+        event["sourceUrl"] = url
+        event["deadlines"] = extract_deadlines(soup_for(html), url)
+        return event
+    return None
+
+
 def collect_series(source, fetcher):
     results, pages = [], []
     known = getattr(fetcher, "known_events", {})
     # Existing verified editions are required sources. The following-year URLs
     # are optional discovery probes and cannot make a working source fail.
     years = range(fetcher.now.year, fetcher.now.year + 3)
-    for year in sorted(years, key=lambda y: (canonical(source["url"].format(year=y)) not in known, abs(y - (fetcher.now.year + 1)))):
-        url = source["url"].format(year=year)
+    rolling = "{year" not in source["url"]
+    for year in ([fetcher.now.year] if rolling else sorted(years, key=lambda y: (canonical(series_url(source, y)) not in known, abs(y - (fetcher.now.year + 1))))):
+        url = series_url(source, year)
         old = known.get(canonical(url))
         optional = old is None
         try:
@@ -954,11 +1059,23 @@ def collect_series(source, fetcher):
                 event, script_pages = conext_event(html, url, year, fetcher)
                 pages.extend(script_pages)
             else:
-                event = parse_generic_event(html, url, source["name"], year, fetcher.now)
+                event = next((item for y in (years if rolling else [year])
+                              if (item := parse_generic_event(html, url, source["name"], y, fetcher.now))), None)
+            if event is None and source.get("metadataUrl"):
+                metadata_url = source["metadataUrl"].format(year=year, year2=str(year)[-2:])
+                try:
+                    event = parse_pdf_event(fetcher.get(metadata_url), metadata_url, source, year, fetcher.now)
+                    pages.append(page_check(metadata_url, fetcher, "ok" if event else "unparsed", optional=optional, count=int(bool(event)),
+                                            message=None if event else "No verified event heading found in the official CFP PDF"))
+                except Exception as exc:
+                    pages.append(failed_page(metadata_url, fetcher, exc, optional=optional))
             if event is None and old:
                 event = dict(old)
                 pages.append(page_check(url, fetcher, "unparsed", message="Edition dates could not be independently re-extracted; retained prior verified dates"))
             if event:
+                for field in ("requiresAbstractRegistration",):
+                    if source.get(field):
+                        event[field] = source[field]
                 pages.append(page_check(url, fetcher, count=1))
                 if active_until(event["endDate"], fetcher.now):
                     event, detail_pages = enrich_event(event, fetcher)
@@ -966,13 +1083,13 @@ def collect_series(source, fetcher):
                 results.append(event)
             else:
                 text = clean(body_for(soup_for(html)).get_text(" ", strip=True))
-                status = "unannounced" if optional and (len(text) < 60 or re.search(r"coming soon|under construction|to be announced", text, re.I)) else "unparsed"
+                status = "unannounced" if optional and (len(text) < 180 or re.search(r"coming soon|under construction|to be announced", text, re.I)) else "unparsed"
                 pages.append(page_check(url, fetcher, status, optional=optional,
                                         message="No announced edition dates available" if status == "unannounced" else "No consistent conference date range could be extracted"))
         except Exception as exc:
             pages.append(failed_page(url, fetcher, exc, optional=optional))
     actual = next((item["url"] for item in results if active_until(item["endDate"], fetcher.now)),
-                  next((page["finalUrl"] for page in pages if page["status"] == "ok"), source["url"].format(year=fetcher.now.year)))
+                  next((page["finalUrl"] for page in pages if page["status"] == "ok"), series_url(source, fetcher.now.year)))
     return results, source_report({**source, "url": actual}, fetcher.now,
                                  sum(active_until(item["endDate"], fetcher.now) for item in results), pages=pages)
 
@@ -999,6 +1116,8 @@ def collect_journal(source, fetcher):
             closed.extend(ended)
             pages.append(page_check(next_url, fetcher, count=len(candidates)))
             for item in candidates:
+                if exclusion_reason({**source, **item}, getattr(fetcher, "exclusions", {})):
+                    continue
                 if canonical(item["url"]) in seen:
                     continue
                 if checked >= 80:
@@ -1042,7 +1161,7 @@ def normalize_timezone_fields(record):
     return normalized
 
 
-def merge_records(seed, previous, fresh, field, now, closed=()):
+def merge_records(seed, previous, fresh, field, now, closed=(), exclusions=None):
     """Saved evidence beats seeds; new evidence updates it; failures retain it."""
     merged = {}
     def key(record):
@@ -1070,8 +1189,11 @@ def merge_records(seed, previous, fresh, field, now, closed=()):
                 return category + ("-proposal" if re.search(r"proposal|제안", label, re.I) else "") + track
         return label.lower()
     for record in [*seed.get(field, []), *previous.get(field, [])]:
-        merged[key(record)] = {**record}
+        if not exclusion_reason(record, exclusions):
+            merged[key(record)] = {**record}
     for record in fresh:
+        if exclusion_reason(record, exclusions):
+            continue
         k = key(record)
         old = merged.get(k, {})
         new = {**old, **record}
@@ -1103,7 +1225,7 @@ def merge_records(seed, previous, fresh, field, now, closed=()):
         if field == "conferences" and not re.search(r"\b20\d{2}\b", new.get("acronym", "")):
             new["acronym"] = new["acronym"] + " " + new["startDate"][:4]
         merged[k] = new
-    fresh_keys = {key(record) for record in fresh}
+    fresh_keys = {key(record) for record in fresh if not exclusion_reason(record, exclusions)}
     output = []
     for k, record in merged.items():
         expires = record.get("endDate") if field == "conferences" else record.get("deadline")
@@ -1128,23 +1250,31 @@ def read_json(path):
 
 
 def run(now, offline=False, max_requests=600, output=None):
-    seed = read_json(ROOT / "data" / "seed.json")
-    previous = read_json(ROOT / "data" / "catalog.json")
     config = read_json(ROOT / "config" / "sources.json")
+    exclusions = config.get("exclusions", {})
+    seed = filtered_catalog(read_json(ROOT / "data" / "seed.json"), exclusions, now)
+    previous = filtered_catalog(read_json(ROOT / "data" / "catalog.json"), exclusions, now)
     conferences, issues, reports = [], [], []
     closed = list(previous.get("closedIssueUrls", []))
     retired_conferences = set(previous.get("retiredConferenceKeys", []))
     closed_this_run = set()
     fetcher = Fetcher(now, max_requests)
+    fetcher.exclusions = exclusions
     fetcher.known_events = {canonical(item["url"]): item for item in [*seed.get("conferences", []), *previous.get("conferences", [])]}
     if not offline:
         with ThreadPoolExecutor(max_workers=5) as pool:
             futures = {}
             for src in config["conferenceDirectories"]:
+                if exclusion_reason(src, exclusions):
+                    continue
                 futures[pool.submit(collect_directory, src, fetcher)] = "conferences"
             for src in config["conferenceSeries"]:
+                if exclusion_reason(src, exclusions):
+                    continue
                 futures[pool.submit(collect_series, src, fetcher)] = "conferences"
             for src in config["journalDirectories"]:
+                if exclusion_reason(src, exclusions):
+                    continue
                 futures[pool.submit(collect_journal, src, fetcher)] = "specialIssues"
             for future in as_completed(futures):
                 result = future.result()
@@ -1203,13 +1333,13 @@ def run(now, offline=False, max_requests=600, output=None):
             retired_conferences.discard(identity)
         else:
             retired_conferences.add(identity)
-    active_conf = merge_records(seed, previous, conferences, "conferences", now, retired_conferences)
-    active_issues = merge_records(seed, previous, issues, "specialIssues", now, closed)
+    active_conf = merge_records(seed, previous, conferences, "conferences", now, retired_conferences, exclusions)
+    active_issues = merge_records(seed, previous, issues, "specialIssues", now, closed, exclusions)
     successful = any(report["status"] in {"ok", "partial"} for report in reports) and not offline
     # 'lastSuccessfulUpdate' means all configured sources succeeded. A partial
     # refresh has its own timestamp so a failed publisher cannot look healthy.
     complete = bool(reports) and all(report["status"] in {"ok", "unannounced"} for report in reports) and not offline
-    catalog = {"schemaVersion": 1, "generatedAt": stamp(now),
+    catalog = {"schemaVersion": 1, "generatedAt": stamp(now), "exclusions": exclusions,
                "lastSuccessfulUpdate": stamp(now) if complete else previous.get("lastSuccessfulUpdate"),
                "lastPartialUpdate": stamp(now) if successful else previous.get("lastPartialUpdate"),
                "conferences": active_conf, "specialIssues": active_issues,

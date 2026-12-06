@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {activeItems,selectItems,upcomingDeadlines,soonCount,nextExpiry,isOpen,isSubmissionDeadline,expiryTime,timezoneLabel,escapeHtml,safeUrl,dateValue} from '../assets/catalog.mjs';
+import {activeItems,selectItems,upcomingDeadlines,soonCount,nextExpiry,isOpen,isSubmissionDeadline,isExcludedItem,expiryTime,timezoneLabel,escapeHtml,safeUrl,dateValue} from '../assets/catalog.mjs';
 
 const now = Date.parse('2026-11-30T00:00:00Z');
 const data = {conferences:[
@@ -50,25 +50,42 @@ test('current KST day does not retain yesterday deadlines until AoE',() => {
   assert.deepEqual(activeItems(catalog,'conferences',instant).map(x=>x.id),['aoe']);
   assert.deepEqual(activeItems(catalog,'specialIssues',instant).map(x=>x.id),['aoe']);
 });
-test('expired regular tracks hide while future workshop/recent-result/abstract tracks remain',() => {
+test('workshops and special sessions stay hidden while recent-result and abstract tracks remain',() => {
   const item = {id:'tracks',endDate:'2027-06-01',deadlines:[
     {label:'Recent results paper',date:'2026-12-10'},
     {label:'Paper submission',date:'2026-11-01'},
     {label:'Workshop paper',date:'2026-12-05'},
+    {label:'Special session paper',date:'2026-12-04'},
     {label:'Abstract registration',date:'2026-12-01'},
     {label:'Final manuscript',date:'2026-12-03'},
     {label:'Tutorial proposal',date:'2026-12-02'}
   ]};
-  assert.deepEqual(upcomingDeadlines(item,'conferences',now).map(x=>x.label),['Abstract registration','Workshop paper','Recent results paper']);
+  assert.deepEqual(upcomingDeadlines(item,'conferences',now).map(x=>x.label),['Abstract registration','Recent results paper']);
   assert.equal(activeItems({conferences:[item]},'conferences',now).length,1);
   assert.equal(activeItems({conferences:[item]},'conferences',Date.parse('2026-12-10T15:00:00Z')).length,0);
 });
 test('camera-ready, proposals, notifications, registration and revisions are not new submissions',() => {
-  for (const label of ['최종 원고','워크숍 제안','Acceptance notification','Camera-ready paper','Revised paper submission','Final submission','Author registration','Early registration','Submission deadline']) assert.equal(isSubmissionDeadline({label}),false,label);
-  for (const label of ['워크숍 논문 제출','Paper registration','Abstract registration','Poster / Demo','Recent results paper','논문 제출']) assert.equal(isSubmissionDeadline({label}),true,label);
+  for (const label of ['최종 원고','워크숍 제안','워크숍 논문 제출','Workshop paper (AI)','Special-session paper','특별 세션 논문','Acceptance notification','Camera-ready paper','Revised paper submission','Final submission','Author registration','Early registration','Submission deadline']) assert.equal(isSubmissionDeadline({label}),false,label);
+  for (const label of ['Paper registration','Abstract registration','Poster / Demo','Recent results paper','논문 제출']) assert.equal(isSubmissionDeadline({label}),true,label);
   const catalog = {conferences:[{id:'final',endDate:'2027-01-01',deadlines:[{label:'최종 원고',date:'2026-12-20'}]}],specialIssues:[]};
   assert.equal(activeItems(catalog,'conferences',now).length,0);
   assert.equal(soonCount(catalog,now),0);
+});
+test('hidden workshop-only conferences cannot affect counts, ordering or expiry timers',()=>{
+  const hidden={id:'only-subtracks',endDate:'2027-06-01',deadlines:[{label:'Paper submission',date:'2026-12-01',track:'Special Session on WLAN'},{label:'Workshop paper',date:'2026-12-02'}]};
+  const kept={id:'main',endDate:'2027-06-01',deadlines:[{label:'Paper submission',date:'2026-12-10'}]};
+  const catalog={conferences:[hidden,kept],specialIssues:[]};
+  assert.deepEqual(selectItems(catalog,{},now).map(item=>item.id),['main']);
+  assert.equal(soonCount(catalog,now),1);
+  assert.equal(nextExpiry(catalog,now),expiryTime('2026-12-10'));
+});
+test('catalog exclusion policy filters legacy records without excluding similarly named venues',()=>{
+  const exclusions={publishers:['MDPI'],domains:['mdpi.com'],conferences:[{acronym:'ICBC',aliases:['Blockchain and Cryptocurrency']},{acronym:'CTW',aliases:[]}]};
+  const conference=(id,extra={})=>({id,endDate:'2027-06-01',deadlines:[{date:'2026-12-20'}],...extra});
+  const catalog={exclusions,conferences:[conference('icbc-2027'),conference('ctw',{acronym:'IEEE CTW 2027'}),conference('unlabelled',{url:'https://icbc2027.ieee-icbc.org/'}),conference('apwcs',{name:'Asia-Pacific Wireless Communications Symposium'}),conference('other',{name:'Effective CTWAVE Networks'})],specialIssues:[{id:'mdpi',publisher:'MDPI',deadline:'2026-12-20'},{id:'host',url:'https://www.mdpi.com/journal/sensors/special_issues/example',deadline:'2026-12-20'},{id:'ieee',publisher:'IEEE',deadline:'2026-12-20'}]};
+  assert.deepEqual(activeItems(catalog,'conferences',now).map(item=>item.id),['apwcs','other']);
+  assert.deepEqual(activeItems(catalog,'specialIssues',now).map(item=>item.id),['ieee']);
+  assert.equal(isExcludedItem({url:'https://notmdpi.com/'},exclusions),false);
 });
 test('nearest actual submission instant orders cards and tracks regardless of printed date',() => {
   const catalog = {conferences:[

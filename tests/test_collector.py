@@ -3,6 +3,9 @@ import importlib.util
 from pathlib import Path
 from datetime import datetime, timezone
 import unittest
+import json
+import tempfile
+from unittest.mock import patch
 from urllib.error import HTTPError
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "update_data.py"
@@ -29,8 +32,53 @@ class Dates(unittest.TestCase):
         self.assertTrue(c.active_until("2026-11-30", datetime(2026, 12, 1, 11, 59, 59, tzinfo=timezone.utc)))
         self.assertFalse(c.active_until("2026-11-30", datetime(2026, 12, 1, 12, tzinfo=timezone.utc)))
 
+    def test_explicit_timestamp_expires_at_its_published_instant(self):
+        value = "2026-12-08T17:59:00-05:00"
+        self.assertTrue(c.active_until(value, datetime(2026, 12, 8, 22, 58, 59, tzinfo=timezone.utc)))
+        self.assertFalse(c.active_until(value, datetime(2026, 12, 8, 22, 59, tzinfo=timezone.utc)))
+        self.assertFalse(c.active_until("2026-12-08T17:59:00", NOW))
+
 
 class Extraction(unittest.TestCase):
+    def test_usenix_security_cycles_and_section_aoe(self):
+        html = '''<h2>Important Information (AoE)</h2><h3>Cycle 1</h3>
+        <ul><li>Mandatory registration (fixed title and authors) due: August 18, 2026</li>
+        <li>Paper submissions due: August 25, 2026</li></ul><h3>Cycle 2</h3>
+        <ul><li>Mandatory registration due: January 19, 2027</li><li>Paper submissions due: January 26, 2027</li>
+        <li>Final papers due: April 20, 2027</li></ul>'''
+        found = c.extract_deadlines(c.soup_for(html), 'https://www.usenix.org/conference/usenixsecurity27/call-for-papers')
+        self.assertEqual([(d['label'], d['date']) for d in found], [
+            ('Abstract registration (Cycle 1)', '2026-08-18'), ('Paper submission (Cycle 1)', '2026-08-25'),
+            ('Abstract registration (Cycle 2)', '2027-01-19'), ('Paper submission (Cycle 2)', '2027-01-26')])
+        self.assertTrue(all(d['timezone'] == 'AoE' for d in found))
+
+    def test_nsdi_rounds_and_osdi_est_timestamp(self):
+        nsdi = '''<p><strong>Spring deadline:</strong></p><ul>
+        <li>Paper titles and abstracts due: Thursday, April 16, 2026, 11:59 pm US EDT</li>
+        <li>Full paper submissions due: Thursday, April 23, 2026, 11:59 pm US EDT</li></ul>
+        <p><strong>Fall deadline:</strong></p><ul><li>Full paper submissions due: September 17, 2026, 11:59 pm US EDT</li></ul>'''
+        found = c.extract_deadlines(c.soup_for(nsdi), 'https://www.usenix.org/conference/nsdi27/call-for-papers')
+        self.assertEqual([(d['label'], d['date']) for d in found], [
+            ('Abstract (Spring round)', '2026-04-16T23:59:00-04:00'), ('Paper submission (Spring round)', '2026-04-23T23:59:00-04:00'),
+            ('Paper submission (Fall round)', '2026-09-17T23:59:00-04:00')])
+        osdi = '<li>Complete paper submissions due: Tuesday, December 8, 2026, 5:59 pm EST (10:59 pm UTC)</li>'
+        self.assertEqual(c.extract_deadlines(c.soup_for(osdi), 'https://www.usenix.org/conference/osdi27/call-for-papers')[0]['date'], '2026-12-08T17:59:00-05:00')
+
+    def test_apwcs_symposium_main_paper_does_not_promote_subordinate_workshop(self):
+        html = '<h1>IEEE VTS Asia Pacific Wireless Communications Symposium (APWCS)</h1><p>Paper submission due: 15 June 2026</p><p>Workshop Paper Submission: 20 June 2026</p>'
+        found = c.extract_deadlines(c.soup_for(html), 'https://www.apwcs2026.org/cfp')
+        self.assertEqual([item['label'] for item in found], ['Paper submission', 'Workshop paper'])
+
+    def test_icufn_banner_with_weekdays(self):
+        html = '<div class="location">Obsolete header text</div><h1>ICUFN 2027</h1><div class="m1-date">July 6 (Tue.) - 9 (Fri.), 2027</div><div class="m1-locate">Madrid, Spain</div>'
+        found = c.parse_generic_event(html, 'https://icufn.org/', 'IEEE ICUFN', 2027, NOW)
+        self.assertEqual((found['startDate'], found['endDate'], found['location']), ('2027-07-06', '2027-07-09', 'Madrid, Spain'))
+
+    def test_apwcs_pdf_duplicated_layers_preserve_event_and_main_submission(self):
+        html = c.pdf_html('IEEE VTS APWCS 2026\n2026 IEEE VTS Asia Pacific Wireless Communications Symposium2026 IEEE VTS Asia Pacific Wireless Communications Symposium\nAug. 12(Wed.)-14(Fri.), 2026Aug. 12(Wed.)-14(Fri.), 2026\nSoongsil University, Seoul, KoreaSoongsil University, Seoul, Korea\nPaper submission due: 15 June, 2026')
+        event = c.parse_pdf_event(html, 'https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf', {'name': 'IEEE APWCS', 'url': 'https://www.apwcs{year}.org/'}, 2026, NOW)
+        self.assertEqual((event['startDate'], event['endDate'], event['location']), ('2026-08-12', '2026-08-14', 'Soongsil University, Seoul, Korea'))
+        self.assertEqual([(d['label'], d['date']) for d in event['deadlines']], [('Paper submission', '2026-06-15')])
     def test_unknown_timezone_is_omitted(self):
         html = "<p>Paper Submission Deadline: 1 February 2027</p>"
         result = c.extract_deadlines(c.soup_for(html), "https://example.org")
@@ -306,6 +354,43 @@ class OfficialNavigation(unittest.TestCase):
     def page(self, content):
         return "<main><p>Official conference information for authors and the communications research community.</p>" + content + "</main>"
 
+    def test_rolling_current_edition_is_checked_once(self):
+        url = 'https://example.org/'
+        html = self.page('<h1>ICUFN 2027</h1><div class="m1-date">July 6 (Tue.) - 9 (Fri.), 2027</div><p>Paper Submission: February 12, 2027</p>')
+        fetcher = FakeFetcher({url: html})
+        records, report = c.collect_series({'name': 'IEEE ICUFN', 'url': url}, fetcher)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(report['status'], 'ok')
+        self.assertEqual(fetcher.called.count(url), 2)  # discovery and enrichment; real Fetcher caches the response
+        self.assertFalse(any(page['status'] == 'unparsed' for page in report['pages']))
+
+    def test_unpublished_next_edition_pdf_is_an_optional_probe(self):
+        source = {'name': 'IEEE APWCS', 'url': 'https://apwcs{year}.example.org/', 'metadataUrl': 'https://apwcs{year}.example.org/cfp.pdf'}
+        fetcher = FakeFetcher({'https://apwcs2026.example.org/': '<h1>APWCS 2026</h1><header>August 12-14, 2026</header>',
+                               'https://apwcs2027.example.org/': '<h1>APWCS 2027 coming soon</h1>'})
+        _, report = c.collect_series(source, fetcher)
+        pdf = next(page for page in report['pages'] if page['url'] == 'https://apwcs2027.example.org/cfp.pdf')
+        self.assertTrue(pdf['optional'])
+        self.assertEqual(pdf['status'], 'unannounced')
+        self.assertEqual(report['status'], 'ok')
+
+    def test_osdi_prerequisite_and_paper_time_are_preserved(self):
+        url = 'https://www.usenix.org/conference/osdi27'
+        html = self.page('<li>Abstract registrations due: December 1, 2026, 5:59 pm EST</li><li>Complete paper submissions due: December 8, 2026, 5:59 pm EST</li>')
+        fetcher = FakeFetcher({url: html})
+        fetcher.now = datetime(2026, 12, 6, tzinfo=timezone.utc)
+        event, _ = c.enrich_event({'url': url, 'startDate': '2027-07-07', 'requiresAbstractRegistration': True}, fetcher)
+        self.assertIn('기존 등록자만', event['note'])
+        self.assertEqual(next(d['date'] for d in event['deadlines'] if d['label'] == 'Paper submission'), '2026-12-08T17:59:00-05:00')
+
+    def test_usenix_year_template_and_old_cfp_links(self):
+        self.assertEqual(c.series_url({'url': 'https://www.usenix.org/conference/nsdi{year2}'}, 2028), 'https://www.usenix.org/conference/nsdi28')
+        url = 'https://www.usenix.org/conference/nsdi27'
+        fetcher = FakeFetcher({url: self.page('<p>Paper Submission: 17 September 2026</p><a href="/conference/nsdi26/call-for-papers">Call for Papers</a>')})
+        c.enrich_event({'url': url, 'startDate': '2027-05-11'}, fetcher)
+        self.assertNotIn('https://www.usenix.org/conference/nsdi26/call-for-papers', fetcher.called)
+        self.assertEqual(c.cfp_links('<a href="/user/login?destination=conference/nsdi27/call-for-papers">Sign In</a>', url), [])
+
     def test_original_navigation_and_two_level_authors_hub_are_followed(self):
         home = "https://example.org/"
         pages = {home: self.page("<nav><a href='/authors'>Authors</a></nav>"),
@@ -409,6 +494,11 @@ class OfficialNavigation(unittest.TestCase):
         html = '<h4 class="fw-normal my-4"><time datetime="2027-05-30T08:00:00-04:00/2027-06-03T08:00:00-04:00">30 May - 3 June 2027</time></h4>'
         event = c.parse_generic_event(html, "https://icc2027.ieee-icc.org/", "IEEE ICC", 2027, NOW)
         self.assertEqual((event["startDate"], event["endDate"]), ("2027-05-30", "2027-06-03"))
+
+    def test_ieee_updated_heading_level_keeps_dates_and_official_city(self):
+        html = '<div class="intro"><h1>IEEE ICC 2027</h1><h2 class="h3 fw-normal">Washington, DC, USA</h2><h3 class="h4"><time datetime="2027-05-30T08:00:00-04:00/2027-06-03T08:00:00-04:00">30 May - 3 June 2027</time></h3></div>'
+        event = c.parse_generic_event(html, 'https://icc2027.ieee-icc.org/', 'IEEE ICC', 2027, NOW)
+        self.assertEqual((event['startDate'], event['endDate'], event['location']), ('2027-05-30', '2027-06-03', 'Washington, DC, USA'))
 
     def test_aside_dates_and_provisional_deadline_are_preserved(self):
         html = '<main>Workshop scope</main><aside class="date-box"><p>Author deadlines are provisional.</p><dl><div><dt>Paper submission</dt><dd><time datetime="2026-12-29">December 29, 2026</time></dd></div></dl></aside>'
@@ -527,6 +617,62 @@ class OfficialNavigation(unittest.TestCase):
     def test_demo_page_does_not_produce_a_main_paper_deadline(self):
         result = c.extract_deadlines(c.soup_for('<h1>Call for Demo Papers</h1><p>Paper Submission: 31 January 2027</p>'), "https://example.org/authors/call-demo-papers")
         self.assertEqual(result[0]["label"], "Poster / Demo")
+
+
+class Exclusions(unittest.TestCase):
+    def setUp(self):
+        self.policy = json.loads((SCRIPT.parents[1] / 'config' / 'sources.json').read_text(encoding='utf-8'))['exclusions']
+
+    def test_all_requested_series_and_publishers_match_varied_evidence(self):
+        for acronym in ('ICBC', 'HPSR', 'LatinIoT', 'NetSoft', 'MeditCom', 'CTW', 'HEALTHCOM'):
+            self.assertTrue(c.exclusion_reason({'url': f'https://{acronym.lower()}2028.example.org/'}, self.policy))
+        self.assertTrue(c.exclusion_reason({'url': 'https://www.comsoc.org/conferences-events/ieee-international-conference-high-performance-switching-and-routing-2028'}, self.policy))
+        self.assertTrue(c.exclusion_reason({'publisher': 'MDPI'}, self.policy))
+        self.assertTrue(c.exclusion_reason({'url': 'https://www.mdpi.com/journal/new/special_issues/x'}, self.policy))
+        self.assertFalse(c.exclusion_reason({'acronym': 'IEEE ICMLCN 2027'}, self.policy))
+        self.assertFalse(c.exclusion_reason({'acronym': 'IEEE APWCS 2027'}, self.policy))
+
+    def test_excluded_directory_cards_never_request_detail_and_pagination_continues(self):
+        url = 'https://www.comsoc.org/conferences-events/search'
+        blocked = 'https://www.comsoc.org/conferences-events/opaque-title'
+        next_url = url + '?page=1'
+        allowed = 'https://www.comsoc.org/conferences-events/ieee-icc-2027'
+        fetcher = FakeFetcher({url: f'<article class="node--type-event"><h6><a href="{blocked}">IEEE HPSR 2027</a></h6></article><li class="pager__item--next"><a href="{next_url}">Next</a></li>',
+                               next_url: f'<article class="node--type-event"><h6><a href="{allowed}">IEEE ICC 2027</a></h6></article>', allowed: '<h1>Dates pending</h1>'})
+        fetcher.exclusions = self.policy
+        c.collect_directory({'name': 'ComSoc', 'url': url, 'maxPages': 2}, fetcher)
+        self.assertNotIn(blocked, fetcher.called)
+        self.assertIn(next_url, fetcher.called)
+        self.assertIn(allowed, fetcher.called)
+
+    def test_previous_seed_and_fresh_cannot_resurrect_exclusions(self):
+        record = {'id': 'hpsr-2027', 'acronym': 'IEEE HPSR 2027', 'name': 'HPSR', 'url': 'https://hpsr2027.ieee-hpsr.org/', 'startDate': '2027-05-01', 'endDate': '2027-05-03', 'deadlines': []}
+        self.assertEqual(c.merge_records({'conferences': [record]}, {'conferences': [record]}, [record], 'conferences', NOW, exclusions=self.policy), [])
+        issue = {'id': 'mdpi', 'publisher': 'MDPI', 'url': 'https://www.mdpi.com/x', 'deadline': '2027-12-31'}
+        self.assertEqual(c.merge_records({'specialIssues': [issue]}, {'specialIssues': [issue]}, [issue], 'specialIssues', NOW, exclusions=self.policy), [])
+
+    def test_live_run_does_not_recheck_excluded_known_records_or_sources(self):
+        event = {'id': 'hpsr-2027', 'acronym': 'HPSR 2027', 'url': 'https://hpsr2027.ieee-hpsr.org/', 'endDate': '2027-05-03'}
+        issue = {'id': 'mdpi', 'publisher': 'MDPI', 'url': 'https://www.mdpi.com/x', 'deadline': '2027-12-31'}
+        snapshot = {'conferences': [event], 'specialIssues': [issue], 'sources': [{'name': 'MDPI', 'url': issue['url'], 'status': 'blocked', 'pages': []}]}
+        config = {'exclusions': self.policy, 'conferenceDirectories': [], 'conferenceSeries': [{'name': 'HPSR', 'url': event['url']}], 'journalDirectories': [{'name': 'MDPI', 'publisher': 'MDPI', 'url': issue['url']}]}
+        fetcher = FakeFetcher({}); fetcher.requests = 0
+        with tempfile.TemporaryDirectory() as directory, patch.object(c, 'ROOT', Path(directory)), patch.object(c, 'Fetcher', return_value=fetcher), patch.object(c, 'read_json', side_effect=lambda path: config if path.name == 'sources.json' else snapshot):
+            catalog = c.run(NOW, output=Path(directory) / 'audit.json')
+        self.assertEqual(fetcher.called, [])
+        self.assertEqual(catalog['conferences'], [])
+        self.assertEqual(catalog['specialIssues'], [])
+        self.assertEqual(catalog['sources'], [])
+        self.assertEqual(catalog['exclusions'], self.policy)
+
+    def test_offline_diagnostics_remove_excluded_pages_and_failure(self):
+        source = {'name': 'ComSoc', 'url': 'https://www.comsoc.org/conferences-events/search', 'status': 'partial', 'pages': [
+            {'url': 'https://icc2027.ieee-icc.org/', 'finalUrl': 'https://icc2027.ieee-icc.org/', 'status': 'ok', 'optional': False},
+            {'url': 'https://hpsr2027.ieee-hpsr.org/', 'finalUrl': 'https://hpsr2027.ieee-hpsr.org/', 'status': 'blocked', 'optional': False}]}
+        result = c.filtered_catalog({'sources': [source], 'closedIssueUrls': ['mdpi.com/x']}, self.policy, NOW)
+        self.assertEqual(result['sources'][0]['status'], 'ok')
+        self.assertEqual(len(result['sources'][0]['pages']), 1)
+        self.assertEqual(result['closedIssueUrls'], [])
 
 
 if __name__ == "__main__":

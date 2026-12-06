@@ -1,0 +1,543 @@
+{
+  "checkedAt": "2026-12-06T22:34:29+09:00",
+  "auditDate": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "scope": "Required conference monitoring: ACM MobiCom, MobiHoc, CoNEXT; IEEE WCNC, CCNC, APWCS, ICUFN; USENIX NSDI, Security, OSDI.",
+  "method": "Official homepages, links from their navigation, linked CFP PDFs, and official organizer conference directories were read. Unpublished means no announcement found in the checked official sources; it is not a claim that an edition can never exist. Workshop, artifact, revision, camera-ready and author-attendance registration dates are not regular-paper deadlines.",
+  "entries": [
+    {
+      "series": "ACM MobiCom",
+      "status": "current-edition-verified-next-round-unannounced",
+      "monitorUrls": [
+        "https://www.sigmobile.org/mobicom/2027/",
+        "https://www.sigmobile.org/mobicom/2027/cfp.html"
+      ],
+      "urlPattern": "https://www.sigmobile.org/mobicom/{year}/",
+      "events": [
+        {
+          "year": 2027,
+          "name": "The 33rd Annual International Conference on Mobile Computing and Networking",
+          "startDate": "2027-10-18",
+          "endDate": "2027-10-22",
+          "location": "Athens, Greece",
+          "sourceUrl": "https://www.sigmobile.org/mobicom/2027/",
+          "deadlines": [
+            {
+              "label": "Summer abstract registration",
+              "date": "2026-08-26",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html"
+            },
+            {
+              "label": "Summer paper submission",
+              "date": "2026-09-02",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.sigmobile.org/mobicom/2027/cfp.html"
+            }
+          ],
+          "unannouncedDeadlines": [
+            "Winter abstract registration",
+            "Winter paper submission"
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2028,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "The two-column summer/winter table has concrete summer dates but TBD for both winter registration and paper submission. Do not invent winter dates.",
+        "Artifact Evaluation Committee self-nomination is not a paper submission opportunity.",
+        "Both confirmed summer deadlines have elapsed; keep monitoring the winter round."
+      ]
+    },
+    {
+      "series": "ACM MobiHoc",
+      "status": "next-edition-unannounced",
+      "monitorUrls": [
+        "https://www.sigmobile.org/grav/events/conferences/mobihoc",
+        "https://www.sigmobile.org/mobihoc/2026/"
+      ],
+      "urlPattern": "https://www.sigmobile.org/mobihoc/{year}/",
+      "events": [
+        {
+          "year": 2026,
+          "name": "The 27th International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+          "startDate": "2026-11-23",
+          "endDate": "2026-11-26",
+          "location": "Tokyo, Japan",
+          "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/",
+          "deadlines": [
+            {
+              "label": "Paper registration",
+              "date": "2026-04-13",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/"
+            },
+            {
+              "label": "Paper submission",
+              "date": "2026-04-20",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.sigmobile.org/mobihoc/2026/"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2027,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "The SIGMOBILE conference series page still links MobiHoc 2026 as the newest edition.",
+        "The 2026 conference and its regular-paper deadlines have ended. Keep the series in the monitoring list without generating a 2027 event.",
+        "Poster/demo, workshop, camera-ready and author registration are separate from regular paper submission."
+      ]
+    },
+    {
+      "series": "ACM CoNEXT",
+      "status": "current-edition-verified-event-dates-tentative",
+      "monitorUrls": [
+        "https://conferences.sigcomm.org/co-next/2027/"
+      ],
+      "urlPattern": "https://conferences.sigcomm.org/co-next/{year}/",
+      "verifiedDetailUrls": [
+        "https://conferences.sigcomm.org/co-next/2027/js/app.js?updated=20240802",
+        "https://conferences.sigcomm.org/co-next/2027/js/variables.js?updated=20240802",
+        "https://conferences.sigcomm.org/co-next/2027/partials/home.html?updated=200122",
+        "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+      ],
+      "events": [
+        {
+          "year": 2027,
+          "name": "The 23rd International Conference on emerging Networking EXperiments and Technologies",
+          "startDate": "2027-12-06",
+          "endDate": "2027-12-09",
+          "dateStatus": "tentative",
+          "location": "Rio de Janeiro, Brazil",
+          "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/home.html?updated=200122",
+          "deadlines": [
+            {
+              "label": "December paper registration",
+              "date": "2026-11-27",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+            },
+            {
+              "label": "December paper submission",
+              "date": "2026-12-04",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+            },
+            {
+              "label": "June paper registration",
+              "date": "2027-05-28",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+            },
+            {
+              "label": "June paper submission",
+              "date": "2027-06-04",
+              "time": "23:59",
+              "timezone": "AoE",
+              "sourceUrl": "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2028,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "The homepage is an Angular shell. Follow its actual script references and the partial URLs listed in app.js; do not execute arbitrary JavaScript.",
+        "variables.js and the home partial explicitly mark the conference dates To be confirmed. This does not mark paper deadlines tentative.",
+        "There are two independent paper-submission rounds. As of the audit, the December round has closed and the June round remains ahead.",
+        "PACMNET publication dates, major revisions and camera-ready dates must not become new paper deadlines."
+      ]
+    },
+    {
+      "series": "IEEE WCNC",
+      "status": "current-edition-verified-regular-submission-closed",
+      "monitorUrls": [
+        "https://wcnc2027.ieee-wcnc.org/",
+        "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
+      ],
+      "urlPattern": "https://wcnc{year}.ieee-wcnc.org/",
+      "events": [
+        {
+          "year": 2027,
+          "name": "IEEE Wireless Communications and Networking Conference",
+          "startDate": "2027-04-05",
+          "endDate": "2027-04-08",
+          "location": "Panama City, Panama",
+          "sourceUrl": "https://wcnc2027.ieee-wcnc.org/",
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2026-11-09",
+              "status": "firm",
+              "sourceUrl": "https://wcnc2027.ieee-wcnc.org/authors/call-papers"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2028,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "The homepage and technical CFP agree on the firm regular-paper deadline. No timezone is stated in this deadline row.",
+        "The workshop paper and tutorial proposal dates on the homepage are not regular-paper deadlines."
+      ]
+    },
+    {
+      "series": "IEEE CCNC",
+      "status": "current-edition-verified-regular-submission-closed",
+      "monitorUrls": [
+        "https://ccnc2027.ieee-ccnc.org/",
+        "https://ccnc2027.ieee-ccnc.org/authors/call-technical-papers"
+      ],
+      "urlPattern": "https://ccnc{year}.ieee-ccnc.org/",
+      "events": [
+        {
+          "year": 2027,
+          "name": "IEEE Consumer Communications & Networking Conference",
+          "startDate": "2027-01-09",
+          "endDate": "2027-01-12",
+          "location": "Las Vegas, Nevada, USA",
+          "sourceUrl": "https://ccnc2027.ieee-ccnc.org/",
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2026-08-31",
+              "status": "firm",
+              "sourceUrl": "https://ccnc2027.ieee-ccnc.org/authors/call-technical-papers"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2028,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "The homepage and technical-paper CFP agree on the regular-paper deadline. No timezone is stated in this deadline row.",
+        "The November camera-ready deadline is not a new submission deadline."
+      ]
+    },
+    {
+      "series": "IEEE VTS APWCS",
+      "status": "next-edition-not-yet-officially-verified",
+      "monitorUrls": [
+        "https://www.apwcs2026.org/",
+        "https://vtsociety.org/taxonomy/term/17"
+      ],
+      "verifiedDetailUrls": [
+        "https://www.apwcs2026.org/call-for-papers.html",
+        "https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf",
+        "https://www.apwcs2026.org/information-for-authors.html"
+      ],
+      "urlPattern": null,
+      "events": [
+        {
+          "year": 2026,
+          "name": "IEEE VTS Asia Pacific Wireless Communications Symposium",
+          "startDate": "2026-08-12",
+          "endDate": "2026-08-14",
+          "location": "Soongsil University, Seoul, Korea",
+          "sourceUrl": "https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf",
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2026-06-15",
+              "sourceUrl": "https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2027,
+        "status": "no-official-announcement-found-in-checked-sources",
+        "officialDate": null,
+        "officialDeadline": null
+      },
+      "parserNotes": [
+        "The official homepage links the 2026 CFP page and PDF. The PDF confirms the event dates, venue and June 15 paper deadline.",
+        "No timezone was stated; do not infer AoE from a third-party calendar.",
+        "The HTML CFP page contains stale 2022 duplicated content and a 2022 submission/PDF link near its end. Require edition consistency.",
+        "The VTS Region 10 directory currently contains an APWCS 2024 listing, not a confirmed 2027 announcement.",
+        "Secondary listings disagree or extrapolate dates. Do not seed an upcoming APWCS event from them.",
+        "Monitor the verified latest homepage and official society directory for actual links to a new edition. A {year} homepage pattern has not been verified."
+      ]
+    },
+    {
+      "series": "ICUFN",
+      "status": "current-edition-and-paper-deadline-verified",
+      "monitorUrls": [
+        "https://icufn.org/",
+        "https://icufn.org/cfp_cfp"
+      ],
+      "urlPattern": "https://icufn.org/",
+      "events": [
+        {
+          "year": 2027,
+          "name": "The 18th International Conference on Ubiquitous and Future Networks",
+          "startDate": "2027-07-06",
+          "endDate": "2027-07-09",
+          "location": "Campus Puerta de Toledo, Universidad Carlos III de Madrid (UC3M), Madrid, Spain",
+          "sourceUrl": "https://icufn.org/cfp_cfp",
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2027-02-12",
+              "sourceUrl": "https://icufn.org/cfp_cfp"
+            }
+          ]
+        }
+      ],
+      "nextEdition": {
+        "year": 2028,
+        "status": "not-found-in-checked-official-sources"
+      },
+      "parserNotes": [
+        "This is a rolling fixed homepage, not a year-formatted URL. Read the edition from the current home/CFP content.",
+        "The current CFP explicitly covers full and short papers, with a common submission deadline. The EDAS direct submission link is not announced yet.",
+        "No timezone appears in the deadline row; do not infer one.",
+        "Some shared-navigation subordinate pages retain 2026 content, and a workshop navigation URL still includes 2026 although its label says 2027.",
+        "Publication/indexing details are announced as pending on the 2027 CFP; do not infer IEEE Xplore publication from older editions."
+      ]
+    },
+    {
+      "series": "USENIX NSDI",
+      "status": "2027-regular-submissions-closed-2028-cfp-unannounced",
+      "monitorUrls": [
+        "https://www.usenix.org/conferences",
+        "https://www.usenix.org/conference/nsdi27",
+        "https://www.usenix.org/conference/nsdi27/call-for-papers"
+      ],
+      "urlPattern": "https://www.usenix.org/conference/nsdi{yy}",
+      "events": [
+        {
+          "year": 2027,
+          "name": "24th USENIX Symposium on Networked Systems Design and Implementation",
+          "startDate": "2027-05-11",
+          "endDate": "2027-05-13",
+          "location": "Omni Providence Hotel, Providence, Rhode Island, USA",
+          "sourceUrl": "https://www.usenix.org/conferences",
+          "deadlines": [
+            {
+              "label": "Spring abstract registration",
+              "date": "2026-04-16",
+              "time": "23:59",
+              "timezone": "US EDT",
+              "instant": "2026-04-16T23:59:00-04:00",
+              "sourceUrl": "https://www.usenix.org/conference/nsdi27/call-for-papers"
+            },
+            {
+              "label": "Spring paper submission",
+              "date": "2026-04-23",
+              "time": "23:59",
+              "timezone": "US EDT",
+              "instant": "2026-04-23T23:59:00-04:00",
+              "sourceUrl": "https://www.usenix.org/conference/nsdi27/call-for-papers"
+            },
+            {
+              "label": "Fall abstract registration",
+              "date": "2026-09-10",
+              "time": "23:59",
+              "timezone": "US EDT",
+              "instant": "2026-09-10T23:59:00-04:00",
+              "sourceUrl": "https://www.usenix.org/conference/nsdi27/call-for-papers"
+            },
+            {
+              "label": "Fall paper submission",
+              "date": "2026-09-17",
+              "time": "23:59",
+              "timezone": "US EDT",
+              "instant": "2026-09-17T23:59:00-04:00",
+              "sourceUrl": "https://www.usenix.org/conference/nsdi27/call-for-papers"
+            }
+          ]
+        },
+        {
+          "year": 2028,
+          "name": "25th USENIX Symposium on Networked Systems Design and Implementation",
+          "startDate": "2028-05-09",
+          "endDate": "2028-05-11",
+          "location": "Hyatt Regency Santa Clara, Santa Clara, California, USA",
+          "sourceUrl": "https://www.usenix.org/conferences",
+          "deadlines": [],
+          "cfpStatus": "unannounced",
+          "homepageStatus": "no-edition-link-in-verified-directory"
+        }
+      ],
+      "parserNotes": [
+        "Preserve both Spring and Fall headings, each with a registration and full-paper row.",
+        "Use explicitly stated US EDT (UTC-04:00) from the CFP. The generic directory displays Pacific equivalents and is not the source timezone.",
+        "2028 event metadata is official, but a future CFP URL and submission deadline must not be inferred.",
+        "Test-of-Time nominations, artifact registration and final papers are not new paper submissions."
+      ]
+    },
+    {
+      "series": "USENIX Security",
+      "status": "2027-cycle2-open-2028-cfp-unannounced",
+      "monitorUrls": [
+        "https://www.usenix.org/conferences",
+        "https://www.usenix.org/conferences?page=1",
+        "https://www.usenix.org/conference/usenixsecurity27",
+        "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
+        "https://www.usenix.org/conference/usenixsecurity28"
+      ],
+      "urlPattern": "https://www.usenix.org/conference/usenixsecurity{yy}",
+      "events": [
+        {
+          "year": 2027,
+          "name": "36th USENIX Security Symposium",
+          "startDate": "2027-08-11",
+          "endDate": "2027-08-13",
+          "location": "Hyatt Regency Denver at Colorado Convention Center, Denver, Colorado, USA",
+          "sourceUrl": "https://www.usenix.org/conferences",
+          "deadlines": [
+            {
+              "label": "Cycle 1 mandatory paper registration",
+              "date": "2026-08-18",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+            },
+            {
+              "label": "Cycle 1 paper submission",
+              "date": "2026-08-25",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+            },
+            {
+              "label": "Cycle 2 mandatory paper registration",
+              "date": "2027-01-19",
+              "timezone": "AoE",
+              "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+            },
+            {
+              "label": "Cycle 2 paper submission",
+              "date": "2027-01-26",
+              "timezone": "AoE",
+              "prerequisite": "The paper must be registered by 2027-01-19 AoE; unregistered papers will not be reviewed.",
+              "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+            }
+          ]
+        },
+        {
+          "year": 2028,
+          "name": "37th USENIX Security Symposium",
+          "startDate": "2028-08-16",
+          "endDate": "2028-08-18",
+          "location": "Hyatt Regency Seattle, Seattle, Washington, USA",
+          "sourceUrl": "https://www.usenix.org/conferences?page=1",
+          "url": "https://www.usenix.org/conference/usenixsecurity28",
+          "homepageStatus": "reachable-title-only-placeholder",
+          "deadlines": [],
+          "cfpStatus": "unannounced"
+        }
+      ],
+      "parserNotes": [
+        "The deadline section is h2 Important Information (AoE), followed by h3 Cycle 1 / Cycle 2 and list items.",
+        "Mandatory registration is paper/abstract registration, not attendee registration.",
+        "The words tentative title/authors/abstract concern allowed edits to paper metadata, not tentative dates. Do not set deadline status tentative from these words.",
+        "Artifact, shepherded approval, final-paper and review response deadlines must be excluded.",
+        "Security28 returns HTTP 200 but has only a title in the checked body. It does not yet verify a CFP. Event metadata comes from the official directory."
+      ]
+    },
+    {
+      "series": "USENIX OSDI",
+      "status": "2027-full-paper-open-prerequisite-registration-closed",
+      "monitorUrls": [
+        "https://www.usenix.org/conferences",
+        "https://www.usenix.org/conferences?page=1",
+        "https://www.usenix.org/conference/osdi27",
+        "https://www.usenix.org/conference/osdi27/call-for-papers"
+      ],
+      "urlPattern": "https://www.usenix.org/conference/osdi{yy}",
+      "events": [
+        {
+          "year": 2027,
+          "name": "21st USENIX Symposium on Operating Systems Design and Implementation",
+          "startDate": "2027-07-07",
+          "endDate": "2027-07-09",
+          "location": "Hyatt Regency Baltimore Inner Harbor, Baltimore, Maryland, USA",
+          "sourceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers",
+          "deadlines": [
+            {
+              "label": "Abstract registration",
+              "date": "2026-12-01",
+              "time": "17:59",
+              "timezone": "EST",
+              "instant": "2026-12-01T22:59:00Z",
+              "sourceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers"
+            },
+            {
+              "label": "Complete paper submission",
+              "date": "2026-12-08",
+              "time": "17:59",
+              "timezone": "EST",
+              "instant": "2026-12-08T22:59:00Z",
+              "sourceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers",
+              "prerequisite": "Abstract registration by 2026-12-01 22:59 UTC is mandatory. As of this audit, the remaining full-paper deadline applies only to registered papers.",
+              "noteKo": "초록 등록(2026-12-01 22:59 UTC)을 완료한 논문만 제출할 수 있습니다."
+            }
+          ]
+        },
+        {
+          "year": 2028,
+          "name": "22nd USENIX Symposium on Operating Systems Design and Implementation",
+          "startDate": "2028-07-10",
+          "endDate": "2028-07-12",
+          "location": "The Westin Seattle, Seattle, Washington, USA",
+          "sourceUrl": "https://www.usenix.org/conferences?page=1",
+          "deadlines": [],
+          "cfpStatus": "unannounced",
+          "homepageStatus": "no-edition-link-in-verified-directory"
+        }
+      ],
+      "parserNotes": [
+        "Important Dates list items explicitly give both 5:59 pm EST and 10:59 pm UTC. This is not end of day: preserve the exact instant.",
+        "The body requires both abstract registration and full-paper submission by their respective hard deadlines, without extensions.",
+        "Do not display the remaining December 8 deadline as unrestricted new registration. Show the prerequisite note.",
+        "OSDI concerns computer systems including distributed/networked systems. It was explicitly retained in this task; additional USENIX events are outside this update's chosen scope."
+      ]
+    }
+  ],
+  "retiredSeries": [
+    {
+      "series": "USENIX ATC",
+      "status": "discontinued",
+      "lastEditionYear": 2025,
+      "sourceUrls": [
+        "https://www.usenix.org/blog/usenix-atc-announcement",
+        "https://www.usenix.org/blog/preserving-legacy-usenix-atc"
+      ],
+      "evidence": "USENIX's official announcement says the Annual Technical Conference concludes after ATC '25 in July 2025; its later October 2025 statement confirms the discontinuation.",
+      "recommendation": "Do not generate or monitor speculative ATC 2027 editions as an active annual conference."
+    }
+  ],
+  "monitoringRecommendations": [
+    "Keep all 10 required series visible in a monitoring checklist even when regular submissions have closed or the next edition is not yet announced.",
+    "A successful fetch is insufficient to verify a CFP: distinguish confirmed deadline, next-round TBD, no new edition announcement, directory-only event metadata, and title-only placeholder.",
+    "Continue following official directories and current-edition links for future editions. Do not infer dates from URL years or transplant old deadlines to a new year.",
+    "Keep regular-paper deadlines separate from workshop, artifact, final/camera-ready, rebuttal/revision, nomination, and attendee-registration dates.",
+    "Publication dates and event dates may be tentative independently of submission deadlines; preserve each field's own status."
+  ],
+  "outOfScopeInThisUpdate": [
+    "VehicleSec",
+    "WOOT",
+    "FAST",
+    "SAIS",
+    "SREcon",
+    "SOUPS"
+  ]
+}
