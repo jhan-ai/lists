@@ -1,0 +1,268 @@
+{
+  "checkedAt": "2026-12-06T23:31:48+09:00",
+  "asOfDate": "2026-12-06",
+  "displayTimezone": "Asia/Seoul",
+  "scope": "Verify designated monitoring for IEEE Communications Magazine, IEEE Transactions on Mobile Computing, IEEE Transactions on Wireless Communications, and IEEE Transactions on Communications. Eligible records must be special issues whose own CFP explicitly names WLAN, IEEE 802.11, wireless LAN, or Wi-Fi and has a future initial manuscript submission deadline.",
+  "method": "Official directory/homepage retrieval, navigation/link inspection, direct retrieval of current linked CFP bodies, and targeted official-site web searches. HTTP success alone is not treated as evidence that substantive content was read.",
+  "conclusion": {
+    "verifiedJournalCount": 4,
+    "eligibleOpenWlanSpecialIssues": 0,
+    "eligibleIssues": [],
+    "limitation": "No eligible calls were found in the checked official pages and their current linked calls. This does not assert that these journals never publish special issues or that unpublished/unlinked calls cannot exist."
+  },
+  "journals": [
+    {
+      "id": "ieee-communications-magazine",
+      "acronym": "ComMag",
+      "name": "IEEE Communications Magazine",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine",
+      "cfpDirectory": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp",
+      "alreadyConfigured": true,
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-open-wlan-match",
+      "directoryHttpStatus": 200,
+      "openDatedSpecialIssueCount": 8,
+      "ongoingSeriesCount": 9,
+      "checkedCalls": [
+        {
+          "title": "Intelligent Electromagnetic Environments and Adaptive Transceiver Design for 6G and Beyond",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/intelligent-electromagnetic-environments-and-adaptive-transceiver-design-6g-and-beyond",
+          "httpStatus": 200,
+          "bodyLength": 8358,
+          "initialSubmissionDeadline": "2027-04-15",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Memory Poisoning Across Networked Learning-Enabled Agents: Threats, Detection, and Defense",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/memory-poisoning-across-networked-learning-enabled-agents-threats-detection-and-defense",
+          "httpStatus": 200,
+          "bodyLength": 5879,
+          "initialSubmissionDeadline": "2027-03-15",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "The Upper Mid-Band (FR3) for 6G: Technologies, Systems, and Deployment",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment",
+          "httpStatus": 200,
+          "bodyLength": 3622,
+          "initialSubmissionDeadline": "2027-03-15",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Agent Gateways: Enabling Secure, Scalable, and Autonomous Interoperability in Agentic AI Environment",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/agent-gateways-enabling-secure-scalable-and-autonomous-interoperability-agentic-ai-environment",
+          "httpStatus": 200,
+          "bodyLength": 4649,
+          "initialSubmissionDeadline": "2027-02-15",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Post-Quantum Cryptography for Real-World Deployment",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/post-quantum-cryptography-real-world-deployment",
+          "httpStatus": 200,
+          "bodyLength": 4032,
+          "initialSubmissionDeadline": "2027-02-15",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Internet of Agents for Communications and Networking: Architectures, Protocols, and Orchestration",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/internet-agents-communications-and-networking-architectures-protocols-and-orchestration",
+          "httpStatus": 200,
+          "bodyLength": 6729,
+          "initialSubmissionDeadline": "2027-02-01",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Edge and In-Network Computing for Underwater Communication",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication",
+          "httpStatus": 200,
+          "bodyLength": 5019,
+          "initialSubmissionDeadline": "2027-01-01",
+          "deadlineExtended": false,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        },
+        {
+          "title": "Security and Privacy of Multimodal Embodied IoT",
+          "url": "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/security-and-privacy-multimodal-embodied-iot",
+          "httpStatus": 200,
+          "bodyLength": 4833,
+          "initialSubmissionDeadline": "2026-12-15",
+          "deadlineExtended": true,
+          "timezoneStated": false,
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The linked special-issue CFP body and topics were read. Its initial manuscript deadline is future, but WLAN, IEEE 802.11, wireless LAN, and Wi-Fi are absent."
+        }
+      ],
+      "parsingNotes": [
+        "The CFP table includes ongoing series with Periodically in the deadline column; those are not dated special issues.",
+        "Read each linked special-issue body and its initial Manuscript Submission Deadline; never use final manuscript, revision, initial decision, or publication dates.",
+        "Security and Privacy of Multimodal Embodied IoT explicitly extends initial submission to 15 December 2026.",
+        "The Intelligent Electromagnetic Environments CFP has a November/December 2027 publication-month discrepancy between sidebar/directory and body; its initial submission date is consistently 15 April 2027, so this does not affect filtering."
+      ],
+      "recommendation": "Retain the existing ComSoc CFP adapter and make this journal a designated monitor. Zero eligible WLAN calls is a verified successful result."
+    },
+    {
+      "id": "ieee-tmc",
+      "acronym": "TMC",
+      "name": "IEEE Transactions on Mobile Computing",
+      "publisher": "IEEE",
+      "society": "IEEE Computer Society",
+      "homepage": "https://www.computer.org/csdl/journal/tm/",
+      "cfpDirectory": "https://www.computer.org/publications/author-resources/calls-for-papers",
+      "regularCallUrl": "https://www.computer.org/digital-library/journals/tm/cfp-ieee-transactions-mobile-computing",
+      "officialPagesRead": true,
+      "sourceStatus": "verified-regular-call-only",
+      "checkedPages": [
+        {
+          "url": "https://www.computer.org/digital-library/journals/tm/cfp-ieee-transactions-mobile-computing",
+          "httpStatus": 200,
+          "contentVerified": true,
+          "title": "Call for Papers: IEEE Transactions on Mobile Computing",
+          "evidence": "The substantive article is a standing call for regular papers. It contains no special issue/section announcement and no finite manuscript deadline.",
+          "contentSelector": "Longest nonempty article.general-post-content",
+          "contentLength": 3437
+        },
+        {
+          "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
+          "httpStatus": 200,
+          "contentVerified": true,
+          "evidence": "The checked directory contains one TMC-related CFP link: the standing general call above. No additional TMC special-issue call is linked in the checked directory."
+        },
+        {
+          "url": "https://www.computer.org/csdl/journal/tm/",
+          "httpStatus": 200,
+          "contentVerified": false,
+          "sourceStatus": "raw-html-spa-shell",
+          "evidence": "Direct HTML has the generic CSDL title and no substantive journal CFP content. A 200 response from this URL alone cannot establish successful monitoring."
+        }
+      ],
+      "eligibleIssues": [],
+      "parsingNotes": [
+        "The regular CFP has an empty main.flex-1 and two article.general-post-content elements; the first is empty, while the second contains the verified 3437-character article.",
+        "The CS-wide CFP directory also has an empty/incomplete first main region; find journal-owned CFP links in the actual page body, not only that empty main.",
+        "Restrict CS-wide directory candidates to this journal's own title or /digital-library/journals/tm/ links. Unrelated Computer Society journals have many future special issues.",
+        "Generic regular-paper text without a finite special-issue deadline must never create an eligible issue."
+      ],
+      "recommendation": "Monitor the substantive regular CFP plus the official CS-wide CFP directory for newly published TMC-owned special calls. Report verified zero matching calls separately from a CSDL shell/content-unavailable result."
+    },
+    {
+      "id": "ieee-twc",
+      "acronym": "TWC",
+      "name": "IEEE Transactions on Wireless Communications",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/journals/ieee-twc",
+      "cfpDirectory": null,
+      "monitorUrls": [
+        "https://www.comsoc.org/publications/journals/ieee-twc",
+        "https://www.comsoc.org/publications/journals/ieee-twc/policies-guidelines"
+      ],
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-current-special-call-found",
+      "checkedPages": [
+        {
+          "url": "https://www.comsoc.org/publications/journals/ieee-twc",
+          "httpStatus": 200,
+          "contentVerified": true,
+          "evidence": "The journal identity, regular submission description, scope, and own navigation were read. No journal-owned current special-issue CFP link or dated special-issue manuscript deadline was found."
+        },
+        {
+          "url": "https://www.comsoc.org/publications/journals/ieee-twc/policies-guidelines",
+          "httpStatus": 200,
+          "contentVerified": true,
+          "contentLength": 33424,
+          "evidence": "The official author/reviewer/editor policies describe regular manuscript submissions. The checked body has no special-issue announcement."
+        }
+      ],
+      "eligibleIssues": [],
+      "parsingNotes": [
+        "The general journal scope includes next-generation WiFi. General scope is not the scope of a special-issue CFP and cannot create a match.",
+        "The 1 January 2027 date on the homepage is an Editor-in-Chief term commencement, not a manuscript deadline.",
+        "IEEE Wireless Communications is a separate magazine; its calls must not be attributed to IEEE Transactions on Wireless Communications.",
+        "Do not invent a /cfp path. Follow a future actual journal-owned CFP link if it appears."
+      ],
+      "recommendation": "Retain a verified-content homepage monitor with zero current eligible calls. Keep monitor-only/absence of a current call distinct from fetch failure."
+    },
+    {
+      "id": "ieee-tcom",
+      "acronym": "TCOM",
+      "name": "IEEE Transactions on Communications",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
+      "cfpDirectory": null,
+      "monitorUrls": [
+        "https://www.comsoc.org/publications/journals/ieee-transactions-communications"
+      ],
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-current-special-call-found",
+      "checkedPages": [
+        {
+          "url": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
+          "httpStatus": 200,
+          "contentVerified": true,
+          "evidence": "The official journal identity, regular manuscript submission description, topic scope, and its own navigation were read. No current journal-owned special-issue CFP link or finite special-issue initial deadline was found."
+        }
+      ],
+      "eligibleIssues": [],
+      "parsingNotes": [
+        "Broad wireless/WiFi journal scope is not evidence of a specific WLAN special issue.",
+        "Do not invent a /cfp URL or borrow calls from ComMag, JSAC, or another publication."
+      ],
+      "recommendation": "Monitor the verified official homepage for newly linked journal-owned special calls. Zero current calls is not a request failure when the journal body/identity was successfully verified."
+    }
+  ],
+  "integrationExpectations": {
+    "newEligibleRecords": 0,
+    "retainDesignatedMonitoring": true,
+    "successCriteria": "A substantive official journal/directory body was read and any current linked relevant calls were checked. Distinguish this from a 200 response with a shell or empty selected element.",
+    "deadlinePolicy": "Use initial manuscript submission deadlines. Do not infer AoE when the source does not state it.",
+    "scopePolicy": "Match WLAN terms in the specific CFP scope, never global navigation, journal-general scope, biographies, or unrelated directory cards."
+  }
+}

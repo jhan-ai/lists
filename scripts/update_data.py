@@ -56,7 +56,12 @@ def clean(value):
 
 def canonical(url):
     p = urlparse(urldefrag(url)[0])
-    return (p.netloc.lower().removeprefix("www.") + p.path).rstrip("/")
+    identity = (p.netloc.lower().removeprefix("www.") + p.path).rstrip("/")
+    if (p.hostname or "").lower().removeprefix("www.") == "kics.or.kr":
+        query = dict(parse_qsl(p.query))
+        if query.get("seq"):
+            identity += "?" + urlencode(sorted((key, value) for key, value in query.items() if key in {"pmode", "smode", "seq"}))
+    return identity
 
 
 def host(url):
@@ -171,6 +176,7 @@ def parse_dates(text):
 def parse_date_range(text):
     """Only complete dates / explicitly written ranges, never infer a year."""
     text = re.sub(r"\(\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z.]*\s*\)", "", clean(text), flags=re.I)
+    text = re.sub(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\.?(?=\s|[,–—-]|$)", "", text, flags=re.I)
     text = clean(text).replace("–", "-").replace("—", "-").replace("~", "-")
     patterns = [
         rf"\b({MONTH})\s+(\d{{1,2}})\s*-\s*(\d{{1,2}})[,\s]+(20\d{{2}})\b",
@@ -229,7 +235,7 @@ def soup_for(html):
 
 
 def body_for(soup):
-    for region in (soup.find("main"), soup.find("article")):
+    for region in [*soup.find_all("main"), *soup.find_all("article")]:
         if region is not None and len(clean(region.get_text(" ", strip=True))) >= 40:
             return region
     return soup
@@ -561,19 +567,51 @@ def conference_links(html, url, exclusions=None):
 def issue_candidates(html, source, now):
     soup = soup_for(html)
     result, closed = [], []
+    if source["kind"] == "monitor-home":
+        body = body_for(soup)
+        text = clean(body.get_text(" ", strip=True))
+        if len(text) < 160 or not re.search(source["identityPattern"], clean(soup.get_text(" ", strip=True)), re.I):
+            raise ValueError("Official journal identity and readable information could not be verified")
+        # Some official indexes render journal cards outside their MAIN intro.
+        # Keep link discovery on the original document; ownership stays bounded
+        # by the journal path and the explicitly listed regular-call exclusions.
+        for a in soup.select("a[href]"):
+            url = urljoin(source["url"], a["href"])
+            label = clean(a.get_text(" ", strip=True))
+            if (host(url) == host(source["url"]) and canonical(url) != canonical(source["url"])
+                    and canonical(url) not in {canonical(regular) for regular in source.get("regularCallUrls", [])}
+                    and re.search(source["candidatePathPattern"], urlparse(url).path, re.I)
+                    and re.search(r"special\s+(?:issue|section)|call for papers|\bCFP\b", label, re.I)):
+                result.append({"url": url, "title": label})
+        return list({canonical(item["url"]): item for item in result}.values()), []
+    if source["kind"] == "kics-board":
+        form = soup.select_one("form#actForm[action]")
+        if form is None:
+            raise ValueError("Official journal bulletin form was not found")
+        target = urlparse(urljoin(source["url"], form["action"]))
+        for a in soup.select(".btnTitle[seq]"):
+            title = clean(a.get_text(" ", strip=True))
+            if not a["seq"].isdigit() or not re.search(r"special\s*issue|특집", title, re.I):
+                continue
+            query = dict(parse_qsl(target.query)); query["seq"] = a["seq"]
+            result.append({"url": urlunparse(target._replace(query=urlencode(query))), "title": title})
+        return list({canonical(item["url"]): item for item in result}.values()), []
     if source["kind"] == "direct-cfp":
         heading = soup.find(["h2", "h1"])
         return [{"url": source["url"], "title": clean(heading.get_text(" ", strip=True)) if heading else source["journal"]}], []
     if source["kind"] == "linked-cfp":
         body = soup  # A listing can contain several ARTICLE cards under one section.
         section = source.get("section")
-        if section and not any(clean(h.get_text(" ", strip=True)).casefold() == section.casefold() for h in body.find_all("h2")):
+        section_tag = source.get("sectionTag", "h2")
+        if source.get("emptyPattern") and re.search(source["emptyPattern"], clean(body.get_text(" ", strip=True)), re.I):
+            return [], []
+        if section and not any(clean(h.get_text(" ", strip=True)).casefold() == section.casefold() for h in body.find_all(section_tag)):
             raise ValueError("Expected official CFP section was not found; source layout may have changed")
         for a in body.select("a[href]"):
             url = urljoin(source["url"], a["href"])
             if host(url) != host(source["url"]) or not re.search(source["candidatePathPattern"], urlparse(url).path, re.I):
                 continue
-            heading = a.find_previous("h2")
+            heading = a.find_previous(section_tag)
             if section and (not heading or clean(heading.get_text(" ", strip=True)).casefold() != section.casefold()):
                 continue
             candidate = {"url": url, "title": clean(a.get_text(" ", strip=True))}
@@ -594,7 +632,7 @@ def issue_candidates(html, source, now):
                 if len(text) > 1400:
                     break
                 dates = parse_dates(text)
-                pdf_links = [link for link in parent.select('a[href]') if urlparse(link['href']).path.lower().endswith('.pdf')]
+                pdf_links = {canonical(urljoin(source["url"], link['href'])) for link in parent.select('a[href]') if urlparse(link['href']).path.lower().endswith('.pdf')}
                 if dates and re.search(r"deadline|ends? on", text, re.I) and len(pdf_links) == 1:
                     candidate["deadline"] = dates[-1]
                     candidate["deadlineSourceUrl"] = source["url"]
@@ -603,7 +641,7 @@ def issue_candidates(html, source, now):
                 closed.append(canonical(url))
             else:
                 result.append(candidate)
-        return list({canonical(item["url"]): item for item in result}.values()), closed
+        return list({canonical(item["url"]): item for item in result if canonical(item["url"]) not in closed}.values()), list(dict.fromkeys(closed))
     if source["kind"] == "comsoc":
         tables = soup.find_all("table")
         if not tables:
@@ -662,10 +700,37 @@ def descriptive_issue_title(value, source):
     return not re.fullmatch(r"(?:(?:download|view|read|open)\s+)?(?:cfp|pdf|call for papers|special issue|special section)(?:\s+(?:pdf|file|here))?", title, re.I)
 
 
-def parse_issue(html, candidate, source, now):
+def issue_soup(html, source):
     soup = soup_for(html)
+    if source.get("contentSelector"):
+        content = soup.select_one(source["contentSelector"])
+        if content is None:
+            raise ValueError("Expected journal CFP content block was not found")
+        soup = BeautifulSoup(str(content), "html.parser")
+        for attachment in soup.select(".btnDownload"):
+            attachment.decompose()
+    return soup
+
+
+def kics_pdf_attachment(html, url):
+    """Translate the observed bulletin's published PDF download control."""
+    parsed = urlparse(url); query = dict(parse_qsl(parsed.query))
+    if host(url) != "kics.or.kr" or query.get("pmode") != "BBBS0000300099" or not query.get("seq", "").isdigit():
+        return None
+    links = [a for a in soup_for(html).select(".btnDownload[fseq][fnm]")
+             if a["fseq"].isdigit() and a["fnm"].lower().endswith(".pdf")]
+    if len(links) != 1:
+        return None
+    action_query = {"pmode": query["pmode"], "smode": "ajax", "fn": "FileDownloadSeq", "bseq": query["seq"]}
+    return urlunparse(parsed._replace(query=urlencode(action_query))), {"fileSeq": links[0]["fseq"]}
+
+
+def parse_issue(html, candidate, source, now):
+    soup = issue_soup(html, source)
     heading = soup.find("h1")
-    if source.get("kind") == "direct-cfp":
+    if source.get("titleSelector"):
+        heading = soup.select_one(source["titleSelector"])
+    elif source.get("kind") == "direct-cfp":
         heading = next((node for node in soup.find_all("h2") if re.search(r"special (?:issue|section)|collection", node.get_text(" ", strip=True), re.I)), heading)
     title = clean(heading.get_text(" ", strip=True)) if heading else candidate.get("title", "")
     if not descriptive_issue_title(title, source):
@@ -703,12 +768,13 @@ class Fetcher:
         self.requests = 0
         self.final_urls = {}
 
-    def get(self, url):
+    def get(self, url, form=None):
         if not safe_url(url):
             raise ValueError("Unsupported URL")
+        cache_key = url if form is None else ("POST", url, tuple(sorted(form.items())))
         with self.lock:
-            if url in self.cache:
-                saved = self.cache[url]
+            if cache_key in self.cache:
+                saved = self.cache[cache_key]
                 if isinstance(saved, Exception):
                     raise saved
                 return saved
@@ -716,7 +782,8 @@ class Fetcher:
                 raise RuntimeError("Daily request budget reached")
             self.requests += 1
         try:
-            req = Request(url, headers={"User-Agent": "CommunicationsResearchCalendar/1.0 (+https://jhan-ai.github.io/lists/)", "Accept": "text/html,application/xhtml+xml,application/pdf"})
+            req = Request(url, data=urlencode(form).encode("utf-8") if form is not None else None,
+                          headers={"User-Agent": "CommunicationsResearchCalendar/1.0 (+https://jhan-ai.github.io/lists/)", "Accept": "text/html,application/xhtml+xml,application/pdf"})
             with urlopen(req, timeout=18) as response:
                 kind = response.headers.get("Content-Type", "")
                 final_url = public_url(response.geturl())
@@ -738,15 +805,25 @@ class Fetcher:
                 if re.search(r"<title>\s*(?:Just a moment|Access Denied|Attention Required|Robot Check)", value, re.I):
                     raise ValueError("Publisher access restriction")
             with self.lock:
-                self.cache[url] = value
+                self.cache[cache_key] = value
                 self.final_urls[url] = final_url
             return value
         except (HTTPError, URLError, TimeoutError, ValueError, OSError) as exc:
             with self.lock:
-                self.cache[url] = exc
+                self.cache[cache_key] = exc
                 if isinstance(exc, HTTPError):
                     self.final_urls[url] = public_url(exc.geturl())
             raise
+
+    def post(self, url, form):
+        query = dict(parse_qsl(urlparse(url).query))
+        # This published form action only downloads a KICS bulletin attachment.
+        if (host(url) != "kics.or.kr" or query.get("pmode") != "BBBS0000300099"
+                or query.get("smode") != "ajax" or query.get("fn") != "FileDownloadSeq"
+                or not query.get("bseq", "").isdigit() or set(form) != {"fileSeq"}
+                or not str(form["fileSeq"]).isdigit()):
+            raise ValueError("Unsupported public document download form")
+        return self.get(url, form=form)
 
 
 def pdf_html(text):
@@ -809,6 +886,8 @@ def source_report(source, now, count=0, errors=None, pages=None):
     return {"name": source["name"], "url": selected["finalUrl"] if selected else source["url"], "status": status,
             **({"mandatory": True} if source.get("mandatory") else {}),
             **({"sourceType": "journal"} if source.get("sourceType") == "journal" or source.get("journal") else {}),
+            **({"journal": source["journal"]} if source.get("journal") else {}),
+            **({"discoveryNote": source["discoveryNote"]} if source.get("discoveryNote") else {}),
             "checkedAt": stamp(now), "recordsFound": count, "pages": pages,
             **({"message": "; ".join(messages)[:1000]} if messages else {})}
 
@@ -1174,6 +1253,13 @@ def collect_series(source, fetcher):
 
 def next_directory_page(html, url):
     soup = BeautifulSoup(html, "html.parser")
+    if host(url) == "kics.or.kr" and soup.select_one("form#actForm"):
+        parsed = urlparse(url); query = dict(parse_qsl(parsed.query)); current = int(query.get("page", "1"))
+        later = sorted({int(a["data-page"]) for a in soup.select("a[data-page]") if a["data-page"].isdigit() and int(a["data-page"]) > current})
+        if later:
+            query["page"] = str(later[0])
+            return urlunparse(parsed._replace(query=urlencode(query)))
+        return None
     for link in soup.select("a[href]"):
         label = clean(link.get("aria-label") or link.get_text(" ", strip=True))
         if "next" in link.get("rel", []) or re.fullmatch(r"next(?:\s+page)?|›|»", label, re.I):
@@ -1192,7 +1278,9 @@ def collect_journal(source, fetcher):
             html = fetcher.get(next_url)
             candidates, ended = issue_candidates(html, {**source, "url": next_url}, fetcher.now)
             closed.extend(ended)
-            pages.append(page_check(next_url, fetcher, count=len(candidates)))
+            pages.append(page_check(next_url, fetcher, count=len(candidates), message=(
+                "Official journal information verified; no special-issue CFP link found on this page" if source["kind"] == "monitor-home" and not candidates
+                else source.get("discoveryNote"))))
             for item in candidates:
                 if exclusion_reason({**source, **item}, getattr(fetcher, "exclusions", {})):
                     continue
@@ -1204,11 +1292,21 @@ def collect_journal(source, fetcher):
                 checked += 1
                 try:
                     detail = fetcher.get(item["url"])
-                    record = parse_issue(detail, item, source, fetcher.now)
-                    matched = matches_wlan(issue_scope(soup_for(detail)))
+                    detail_source = source
+                    attachment = kics_pdf_attachment(detail, item["url"]) if source["kind"] == "kics-board" else None
+                    if attachment:
+                        detail = fetcher.post(*attachment)
+                        detail_source = {key: value for key, value in source.items() if key != "contentSelector"}
+                    scope_soup = issue_soup(detail, detail_source)
+                    scope = issue_scope(scope_soup)
+                    if len(clean(scope)) < 120 and scope_soup.find("img"):
+                        raise ValueError("Image-only CFP: scope and submission deadline require visual verification")
+                    record = parse_issue(detail, item, detail_source, fetcher.now)
+                    matched = matches_wlan(scope)
                     if not record and matched:
                         raise ValueError("WLAN scope matched, but an issue title and initial manuscript deadline could not both be verified")
-                    pages.append(page_check(item["url"], fetcher, count=int(bool(record))))
+                    pages.append(page_check(item["url"], fetcher, count=int(bool(record)),
+                                            message="Verified the official PDF attached to this bulletin" if attachment else None))
                     if record:
                         if active_until(record["deadline"], fetcher.now):
                             results.append(record)
@@ -1216,7 +1314,7 @@ def collect_journal(source, fetcher):
                             closed.append(canonical(record["url"]))
                 except Exception as exc:
                     pages.append(failed_page(item["url"], fetcher, exc))
-            more = next_directory_page(html, next_url)
+            more = None if source["kind"] == "monitor-home" else next_directory_page(html, next_url)
             if not more:
                 next_url = None
                 break
@@ -1225,6 +1323,14 @@ def collect_journal(source, fetcher):
             pages.append(page_check(next_url, fetcher, "unparsed", message="More directory pages exist beyond the configured scan limit"))
     except Exception as exc:
         pages.append(failed_page(next_url or source["url"], fetcher, exc))
+    for index_url in source.get("additionalIndexes", []):
+        descriptor = {key: value for key, value in source.items() if key != "additionalIndexes"}
+        descriptor.update({"url": index_url, "regularCallUrls": [source["url"], *source.get("regularCallUrls", [])]})
+        extra, report, ended = collect_journal(descriptor, fetcher)
+        results.extend(extra)
+        pages.extend(report["pages"])
+        closed.extend(ended)
+    results = list({canonical(item["url"]): item for item in results}.values())
     return results, source_report(source, fetcher.now, len(results), pages=pages), closed
 
 
@@ -1385,8 +1491,14 @@ def run(now, offline=False, max_requests=600, output=None):
             if canonical(old["url"]) in closed_this_run or any(canonical(i["url"]) == canonical(old["url"]) for i in issues):
                 continue
             source = {"name": old["journal"] + " · " + old["title"], "journal": old["journal"], "publisher": old["publisher"], "url": old["url"]}
+            descriptor = next((entry for entry in config["journalDirectories"] if entry.get("journal") == old["journal"]), {})
+            source.update({key: descriptor[key] for key in ("kind", "contentSelector", "titleSelector") if key in descriptor})
             try:
                 html = fetcher.get(old["url"])
+                attachment = kics_pdf_attachment(html, old["url"]) if source.get("kind") == "kics-board" else None
+                if attachment:
+                    html = fetcher.post(*attachment)
+                    source.pop("contentSelector", None)
                 item = parse_issue(html, {"url": old["url"], "title": old["title"]}, source, now)
                 if item:
                     if active_until(item["deadline"], now):

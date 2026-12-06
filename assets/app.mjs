@@ -112,7 +112,7 @@ function renderStatus(now) {
   $('collection-note').textContent = `공식 홈페이지의 메뉴와 CFP·Important Dates 링크를 따라 확인합니다. ‘일부 확인’은 정상적으로 읽은 자료와 확인하지 못한 페이지가 함께 있는 경우입니다. ‘자동 접근 제한’은 수집 요청이 거절된 상태로, 일반 브라우저에서는 열릴 수 있습니다. 차년도 주소의 추가 탐색 결과는 정상 수집한 학회의 실패로 집계하지 않습니다. 아래에서 실제 확인한 페이지와 결과를 볼 수 있습니다. 확인 완료 상태에서 공고가 없으면 현재 수집 조건에 맞는 공고를 찾지 못한 것입니다. 원문 수집은 매일 09:17 KST에 예약되어 있습니다.${lastSuccess}`;
   const openSources = new Set([...document.querySelectorAll('.source-pages[open]')].map(details=>details.dataset.sourceKey));
   $('source-list').innerHTML = sources.map(source => {
-    const message = String(source.message || '').replace(/\s+/g,' ').trim();
+    const message = [source.discoveryNote,source.message].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
     const shortMessage = message.length > 180 ? `${message.slice(0,177)}…` : message;
     const status = sourceStatus(source);
     const pages = Array.isArray(source.pages) ? source.pages.filter(page=>!isExcludedItem(page,catalog.exclusions)) : [];

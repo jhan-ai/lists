@@ -1,0 +1,515 @@
+{
+  "checkedAt": "2026-12-06T14:40:26.237Z",
+  "asOfDate": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "scope": "ICOIN, ICT Express and Journal of Communications and Networks official source verification",
+  "method": "Followed official homepage navigation, public board view links and all three KICS CFP listing pages. Read HTML scope and initial deadlines; visually inspected seven archived image CFPs in ordinary Chromium.",
+  "conference": {
+    "name": "ICOIN",
+    "fullName": "International Conference on Information Networking",
+    "monitorUrl": "https://icoin.org/",
+    "edition": 2027,
+    "startDate": "2027-01-13",
+    "endDate": "2027-01-15",
+    "location": "Nha Trang, Vietnam",
+    "paperDeadline": "2026-10-23",
+    "deadlineStatus": "firm; closed",
+    "cfpUrl": "https://icoin.org/about_info",
+    "linkedPdf": "https://d2j16w31g89z0j.cloudfront.net/site/icoin2027/cfp/ICOIN2027_CFP_v6.pdf",
+    "evidence": [
+      "Current homepage banner names Nha Trang, Vietnam and January 13–15, 2027.",
+      "Homepage and linked CFP both print the final October 23, 2026 paper deadline."
+    ],
+    "cautions": [
+      "Some legacy subpages contain older city names or 2025 registration details; use current edition banner and explicitly dated 2027 CFP milestones.",
+      "The rolling root URL must be monitored for the next edition. Closed paper submissions do not create a visible card."
+    ]
+  },
+  "journals": [
+    {
+      "name": "ICT Express",
+      "publisher": "KICS / Elsevier",
+      "monitorUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099",
+      "officialHomepageEvidence": "https://www.kics.or.kr/html/?pmode=authorsGuide",
+      "httpStatus": 200,
+      "listingPages": 3,
+      "reviewedSpecialIssues": 20,
+      "eligibleIssues": 0,
+      "secondaryEndpoint": {
+        "url": "https://www.sciencedirect.com/journal/ict-express/about/call-for-papers",
+        "status": "HTTP 403"
+      },
+      "navigationEvidence": {
+        "publicViewScript": "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/list.js",
+        "publicPagingScript": "https://www.kics.or.kr/inc/js/board.js",
+        "view": "The official list click handler uses pmode, smode=view and the displayed seq attribute.",
+        "paging": "The official pager uses the displayed data-page and the page query parameter."
+      },
+      "findings": [
+        "The latest 6G special issue accepts manuscripts on a continuing basis, supplies no dated initial deadline and does not explicitly mention WLAN, IEEE 802.11 or Wi-Fi.",
+        "Selected Papers from ICUFN 2021 explicitly includes WLAN but closed on September 10, 2021.",
+        "Seven image-only archived CFPs have initial deadlines in 2015–2017, verified separately from automatic HTML parsing.",
+        "The standing Call for Survey and Tutorial Papers is a regular call, not a dated special issue."
+      ],
+      "textReviews": [
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=4077",
+          "title": "Special Issue on Embracing the Next Era: Exploring the Landscape of 6G Technology and Beyond",
+          "textLength": 5117,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": true,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3141",
+          "title": "Special Issue on Data Quality and Security in AI-driven ICT (Submission Due: February 28, 2022)",
+          "textLength": 3991,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2022-02-28",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3141",
+              "status": "tentative"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3085",
+          "title": "Special Issue on Artificial Intelligence and Machine Learning Approaches to Communication",
+          "textLength": 4032,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2021-10-01",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3085",
+              "status": "tentative"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3022",
+          "title": "Special Issue on Selected Papers from ICUFN 2021",
+          "textLength": 3940,
+          "wlan": [
+            "WLAN"
+          ],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2021-09-10",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=3022"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2919",
+          "title": "Special Issue on Emerging Blockchain Technologies for Content Protection (Extended Submission Due: March 31, 2021)",
+          "textLength": 2635,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2021-03-31",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2919",
+              "status": "tentative"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2846",
+          "title": "Special Issue on Mobile and Edge Computing Systems",
+          "textLength": 3074,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2021-01-31",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2846"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2597",
+          "title": "Special Issue on Artificial Intelligence and Data Science",
+          "textLength": 3754,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2020-02-29",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2597"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2482",
+          "title": "Special issue on Military Communications and Applications",
+          "textLength": 3533,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2019-12-31",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2482"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2274",
+          "title": "Special Issue on Blockchain Technologies and Applications for 5G Enabled IoT",
+          "textLength": 3009,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2271",
+          "title": "Special Issue on Service-oriented and microservices-based approaches for application, data and network management",
+          "textLength": 4706,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2211",
+          "title": "Special Issue on the Emergence of Humanistic Digital Data in Informatics",
+          "textLength": 4088,
+          "wlan": [],
+          "deadlines": [
+            {
+              "label": "Paper submission",
+              "date": "2018-07-01",
+              "sourceUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=2211"
+            }
+          ],
+          "continuing": false,
+          "pdfs": [],
+          "images": 0
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1995",
+          "title": "Special Issue on Artificial Intelligence and Machine Learning",
+          "textLength": 2830,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1994",
+          "title": "Special Issue on Intelligent Transportation Communication Systems",
+          "textLength": 5000,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 1
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1993",
+          "title": "Special Issue on CI & Smart Grid Cyber Security",
+          "textLength": 41,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1992",
+          "title": "Special Issue on Patents, Standardization and Open Problems in ICT Practices",
+          "textLength": 56,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1991",
+          "title": "Special Issue on Emerging Technologies for Medical Diagnostics",
+          "textLength": 60,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1990",
+          "title": "Special Issue on ICT Convergence in the Internet of Things (IoT)",
+          "textLength": 38,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1989",
+          "title": "Special Issue on Information and Communication Technologies for the Future Transportation",
+          "textLength": 61,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1987",
+          "title": "Special Issue on Positioning Techniques and Applications",
+          "textLength": 62,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        },
+        {
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1986",
+          "title": "Special Issue on Next generation (5G/6G) mobile communications",
+          "textLength": 48,
+          "wlan": [],
+          "deadlines": [],
+          "continuing": false,
+          "pdfs": [],
+          "images": 2
+        }
+      ],
+      "imageReviews": [
+        {
+          "seq": 1993,
+          "title": "Special Issue on CI & Smart Grid Cyber Security",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1993",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2017-12-01",
+          "dateEvidence": "December 1, 2017: Paper submission deadline.",
+          "scheduleTentative": false,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1992,
+          "title": "Special Issue on Patents, Standardization and Open Problems in ICT Practices",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1992",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2017-02-28",
+          "dateEvidence": "February 28, 2017: Paper submission deadline.",
+          "scheduleTentative": false,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1991,
+          "title": "Special Issue on Emerging Technologies for Medical Diagnostics",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1991",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2016-08-01",
+          "dateEvidence": "August 1, 2016 Paper submission deadline.",
+          "scheduleTentative": true,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1990,
+          "title": "Special Issue on ICT Convergence in the Internet of Things (IoT)",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1990",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2016-05-01",
+          "dateEvidence": "5/1/2016 Electronic manuscript (Word or Latex) submission to ICT Express website",
+          "scheduleTentative": true,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1989,
+          "title": "Special Issue on Information and Communication Technologies for the Future Transportation",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1989",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2016-03-01",
+          "dateEvidence": "March 1, 2016 Electronic manuscript (Word or Latex) submission to ICT Express website",
+          "scheduleTentative": true,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1987,
+          "title": "Special Issue on Positioning Techniques and Applications",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1987",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2015-10-30",
+          "dateEvidence": "10/30/2015 Electronic manuscript (Word or Latex) submission to ICT Express website",
+          "scheduleTentative": true,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        },
+        {
+          "seq": 1986,
+          "title": "Special Issue on Next generation (5G/6G) mobile communications",
+          "url": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1986",
+          "httpStatus": 200,
+          "imageLoaded": true,
+          "initialSubmissionDeadline": "2015-09-14",
+          "dateEvidence": "9/14/2015 Electronic manuscript (Word or Latex) submission to ICT Express website",
+          "scheduleTentative": true,
+          "status": "manually-verified-closed",
+          "wlanScopeDecision": "Not needed to exclude: the initial submission deadline has expired.",
+          "automatedTextStatus": "image-only-cfp-body-not-parsed",
+          "notes": "The visible image contains the CFP. HTML text exposes attachment names, not the scope/deadline body. A no-keyword text result cannot verify the image's contents."
+        }
+      ]
+    },
+    {
+      "name": "Journal of Communications and Networks",
+      "publisher": "KICS",
+      "monitorUrl": "https://www.jcn.or.kr/html/?pmode=CallforPapers",
+      "officialHomepageEvidence": "https://www.jcn.or.kr/html/",
+      "httpStatus": 200,
+      "eligibleIssues": 0,
+      "currentCalls": [
+        {
+          "title": "LEO Satellite-Based Non-Terrestrial Networks for 6G",
+          "initialDeadline": "2027-03-15",
+          "revisionDeadline": "2027-06-15",
+          "finalManuscriptDeadline": "2027-07-31",
+          "wlanMatch": false,
+          "decision": "Exclude from WLAN listing; keep journal monitoring."
+        }
+      ],
+      "cautions": [
+        "The notice that special issue proposals are not accepted concerns proposals, not submissions to the announced special issue.",
+        "The CFP is inline on the Special Issues page; p.other contains the actual issue title. Do not use the general page heading as the issue title."
+      ]
+    }
+  ],
+  "eligibleIssues": [],
+  "pdfDownloadVerification": [
+    {
+      "seq": 1993,
+      "page": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1993",
+      "downloadUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=ajax&fn=FileDownloadSeq&bseq=1993",
+      "method": "POST",
+      "formFieldNames": [
+        "fileSeq"
+      ],
+      "fileSeq": "2297",
+      "filename": "3552980290_NrMKB4A2_ICTExpress2B18032Bv3.pdf",
+      "httpStatus": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 103550,
+      "magicIsPdf": true,
+      "officialScriptUrls": [
+        "https://www.kics.or.kr/inc/js/board.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/view.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/comment.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/list.js?ver=2026120623"
+      ],
+      "pages": 1,
+      "extractedChars": 4401,
+      "dateLines": [
+        "relating to CI and smart grids. Original submissions reflecting latest research observation and achievement in the following",
+        "December 1, 2017: Paper submission deadline. PDF format with MS word or LaTex source to ICT Express website",
+        "January 7, 2018: Papers will be either accepted, rejected, or returned to the authors with requests for minor changes by guest editors",
+        "January 15, 2018: Reviews returned to authors. Papers will be either accepted, rejected, or returned to the authors with requests for minor",
+        "January 31, 2018: Final revised manuscript due",
+        "February 7, 2018: Final Decision by Lead guest editor and guest editors",
+        "March 31, 2018: Publication date",
+        "ntention for practical applications in the CIs and smart grids are also invited. Electronic submissions should be made",
+        "double columns) high-quality, original articles. Learn more about this journal and click here for submission tips. Please"
+      ]
+    },
+    {
+      "seq": 1987,
+      "page": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1987",
+      "downloadUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=ajax&fn=FileDownloadSeq&bseq=1987",
+      "method": "POST",
+      "formFieldNames": [
+        "fileSeq"
+      ],
+      "fileSeq": "2291",
+      "filename": "3552980290_IxT2sJ1Y_ICT2BExpress2BCFP28Positioning2Band2BITS29_v7.pdf",
+      "httpStatus": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 179038,
+      "magicIsPdf": true,
+      "officialScriptUrls": [
+        "https://www.kics.or.kr/inc/js/board.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/view.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/comment.js?ver=2026120623",
+        "https://www.kics.or.kr/modules/board/boardManager/user/core/view/inc/js/list.js?ver=2026120623"
+      ],
+      "pages": 1,
+      "extractedChars": 3082,
+      "dateLines": [
+        "robots, etc. The special issue encourages the submission of papers in the following topics (but not",
+        "10/30/2015  Electronic manuscript (Word or Latex) submission to ICT Express website",
+        "12/20/2015  Reviews returned to authors. Papers will be either accepted, rejected,",
+        "1/15/2016    Final revised manuscript due",
+        "3/31/2016              Special Issue published",
+        "Electronic submissions should be made through the Elsevier’s ICT Express web site",
+        "http://www.journals.elsevier.com/ict-express/. The information on submission is available on the web"
+      ]
+    }
+  ],
+  "pdfGetProbe": {
+    "checkedAt": "2026-12-06 14:39:11 UTC",
+    "method": "GET",
+    "page": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=view&seq=1993",
+    "requestedUrl": "https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=ajax&fn=FileDownloadSeq&bseq=1993&fileSeq=2297",
+    "httpStatus": 500,
+    "result": "HTTP Error 500: Internal Server Error",
+    "pdfVerified": false,
+    "requestCount": 1,
+    "conclusion": "This exact GET variant failed. The previously verified working request is POST to the same official action, carrying fileSeq=2297 as form data.",
+    "successfulPostProof": ".cache/ict-pdf-download-proof.json",
+    "displaySourcePolicy": "Keep the public view-post URL as the user-facing source. Do not expose the POST action without its form data as a usable PDF link."
+  }
+}

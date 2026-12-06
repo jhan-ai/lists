@@ -629,6 +629,104 @@ class OfficialNavigation(unittest.TestCase):
 
 
 class JournalSources(unittest.TestCase):
+    def test_monitor_uses_nonempty_article_and_does_not_treat_regular_scope_as_issue(self):
+        html = '<main></main><article></article><article><h1>IEEE Transactions on Mobile Computing</h1><p>' + 'Regular rolling submissions cover wireless LAN research. ' * 5 + '</p></article>'
+        source = {'kind': 'monitor-home', 'url': 'https://example.org/tm', 'identityPattern': 'Transactions on Mobile Computing', 'candidatePathPattern': '/tm/'}
+        self.assertIn('Regular rolling', c.body_for(c.soup_for(html)).get_text())
+        self.assertEqual(c.issue_candidates(html, source, NOW), ([], []))
+        with self.assertRaises(ValueError):
+            c.issue_candidates('<h1>Transactions on Mobile Computing</h1>', source, NOW)
+
+    def test_monitor_secondary_index_only_follows_owned_special_calls(self):
+        source = {'name': 'TMC', 'journal': 'Transactions on Mobile Computing', 'publisher': 'IEEE', 'kind': 'monitor-home', 'url': 'https://example.org/tm/regular', 'identityPattern': 'Transactions on Mobile Computing', 'candidatePathPattern': '/tm/', 'additionalIndexes': ['https://example.org/calls']}
+        context = '<p>Transactions on Mobile Computing. ' + 'Official publication information. ' * 6 + '</p>'
+        pages = {source['url']: context, 'https://example.org/calls': '<main>' + context + '</main><div><a href="/tm/regular">Call for Papers</a><a href="/other/new">Special Issue</a><a href="/tm/new">Special Issue on WLAN</a></div>', 'https://example.org/tm/new': '<h1>Special Issue on WLAN</h1><p>Paper Submission: 1 February 2027</p><p>Scope: wireless LAN and IEEE 802.11.</p>'}
+        fetcher = FakeFetcher(pages)
+        issues, report, _ = c.collect_journal(source, fetcher)
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(fetcher.called.count(source['url']), 1)
+        self.assertNotIn('https://example.org/other/new', fetcher.called)
+        self.assertEqual(report['status'], 'ok')
+
+    def test_access_explicit_empty_statement_does_not_follow_published_archive(self):
+        source = {'kind': 'linked-cfp', 'url': 'https://example.org/sections/', 'section': 'Open Special Sections', 'emptyPattern': 'no Special Sections open for article submission', 'candidatePathPattern': '/sections/.+'}
+        html = '<h2>Open Special Sections</h2><p>There are currently no Special Sections open for article submission.</p><h2>Published Special Sections</h2><a href="/sections/wlan">WLAN</a>'
+        self.assertEqual(c.issue_candidates(html, source, NOW), ([], []))
+
+    def test_iot_upcoming_skips_commented_list_and_stops_at_closed_heading(self):
+        source = {'kind': 'linked-cfp', 'url': 'https://example.org/issues', 'section': 'Upcoming Special Issues', 'sectionTag': 'h4', 'candidatePathPattern': '/files/.*\\.pdf$'}
+        html = '<h4>Upcoming Special Issues</h4><ul><!--<a href="/files/comment.pdf">Old</a>--></ul><ul><li><a href="/files/open.pdf">Industrial Networks</a></li></ul><h4>Closed Special Issues</h4><a href="/files/closed.pdf">Closed</a>'
+        candidates, _ = c.issue_candidates(html, source, NOW)
+        self.assertEqual([item['url'] for item in candidates], ['https://example.org/files/open.pdf'])
+
+    def test_duplicate_pdf_icon_and_title_share_authoritative_closed_card_deadline(self):
+        source = {'kind': 'linked-cfp', 'url': 'https://example.org/calls', 'section': 'Current Calls', 'candidatePathPattern': '/files/.*\\.pdf$'}
+        html = '<h2>Current Calls</h2><article><div><a href="/files/one.pdf"><img src="pdf.png"></a></div><div><h3><a href="https://example.org/files/one.pdf">Wireless Networks</a></h3><p>Deadline: 1 November 2026</p></div></article>'
+        candidates, closed = c.issue_candidates(html, source, NOW)
+        self.assertEqual(candidates, [])
+        self.assertEqual(closed, ['example.org/files/one.pdf'])
+
+    def test_jcn_inline_title_and_initial_deadline_are_separate_from_revision(self):
+        source = {'kind': 'direct-cfp', 'journal': 'Journal of Communications and Networks', 'publisher': 'KICS', 'titleSelector': 'p.other'}
+        html = '<h1>Call for Papers</h1><p class="other">Wireless LAN Networking</p><p>Scope: IEEE 802.11 and Wi-Fi.</p><p>Paper Submission: 15 March 2027</p><p>Revised Paper Submission: 15 June 2027</p><p>Final Manuscripts Due: 31 July 2027</p>'
+        item = c.parse_issue(html, {'url': 'https://example.org/cfp'}, source, NOW)
+        self.assertEqual((item['title'], item['deadline']), ('Wireless LAN Networking', '2027-03-15'))
+
+    def test_kics_board_identity_pagination_and_regular_call_exclusion(self):
+        url = 'https://www.kics.or.kr/html/?pmode=BBBS0000300099'
+        source = {'kind': 'kics-board', 'url': url}
+        html = '<form id="actForm" action="?pmode=BBBS0000300099&smode=view"></form><a class="btnTitle" seq="4077">Special Issue on Networks</a><a class="btnTitle" seq="3022">Special Issue on Wireless LAN</a><a class="btnTitle" seq="999">Call for Survey and Tutorial Papers</a><a data-page="1">1</a><a data-page="2">2</a>'
+        candidates, _ = c.issue_candidates(html, source, NOW)
+        self.assertEqual(len({c.canonical(item['url']) for item in candidates}), 2)
+        self.assertEqual(c.next_directory_page(html, url), url + '&page=2')
+        self.assertEqual(c.canonical(candidates[0]['url']), c.canonical('https://kics.or.kr/html/?seq=4077&smode=view&pmode=BBBS0000300099'))
+
+    def test_kics_attachment_uses_official_post_and_keeps_bulletin_source(self):
+        url = 'https://www.kics.or.kr/html/?pmode=BBBS0000300099'
+        detail_url = url + '&smode=view&seq=1993'
+        html = '<div class="v_txt"><img src="cfp.png"><a class="btnDownload" fnm="official.pdf" fseq="2297" href="javascript:;">CFP.pdf</a></div>'
+        action, form = c.kics_pdf_attachment(html, detail_url)
+        self.assertEqual(form, {'fileSeq': '2297'})
+        self.assertIn('fn=FileDownloadSeq&bseq=1993', action)
+        source = {'name': 'ICT Express', 'journal': 'ICT Express', 'publisher': 'KICS', 'kind': 'kics-board', 'url': url, 'contentSelector': '.v_txt'}
+        fetcher = FakeFetcher({url: '<form id="actForm" action="?pmode=BBBS0000300099&smode=view"></form><a class="btnTitle" seq="1993">Special Issue on Wireless LAN</a>', detail_url: html})
+        with patch.object(fetcher, 'post', create=True, return_value=c.pdf_html('Special Issue on Wireless LAN\nScope\nIEEE 802.11 networks.\nImportant Dates\nManuscript Submission Deadline: 1 February 2027')) as post:
+            items, report, _ = c.collect_journal(source, fetcher)
+        post.assert_called_once_with(action, form)
+        self.assertEqual(items[0]['url'], detail_url)
+        self.assertEqual(report['pages'][-1]['url'], detail_url)
+        self.assertEqual(report['status'], 'ok')
+
+    def test_image_only_cfp_is_not_a_successful_zero_match(self):
+        url = 'https://www.kics.or.kr/html/?pmode=BBBS0000300099'
+        source = {'name': 'ICT Express', 'journal': 'ICT Express', 'publisher': 'KICS', 'kind': 'kics-board', 'url': url, 'contentSelector': '.v_txt'}
+        fetcher = FakeFetcher({url: '<form id="actForm" action="?pmode=BBBS0000300099&smode=view"></form><a class="btnTitle" seq="1993">Special Issue on Networks</a>', url + '&smode=view&seq=1993': '<div class="v_txt"><img src="cfp.png"></div>'})
+        items, report, _ = c.collect_journal(source, fetcher)
+        self.assertEqual(items, [])
+        self.assertEqual(report['status'], 'partial')
+        self.assertIn('Image-only CFP', report['pages'][-1]['message'])
+
+    def test_download_post_is_limited_to_exact_readonly_action_and_cached_by_body(self):
+        fetcher = c.Fetcher(NOW)
+        action = 'https://www.kics.or.kr/html/?pmode=BBBS0000300099&smode=ajax&fn=FileDownloadSeq&bseq=1993'
+        with patch.object(fetcher, 'get', return_value='PDF') as get:
+            self.assertEqual(fetcher.post(action, {'fileSeq': '2297'}), 'PDF')
+            get.assert_called_once_with(action, form={'fileSeq': '2297'})
+        for target, form in [(action.replace('FileDownloadSeq', 'Delete'), {'fileSeq': '2297'}), (action.replace('kics.or.kr', 'other.org'), {'fileSeq': '2297'}), (action, {'fileSeq': '2297', 'delete': '1'})]:
+            with self.assertRaises(ValueError):
+                fetcher.post(target, form)
+        fetcher.cache[action] = 'GET value'
+        fetcher.cache[('POST', action, (('fileSeq', '2297'),))] = 'first PDF'
+        fetcher.cache[('POST', action, (('fileSeq', '2298'),))] = 'second PDF'
+        self.assertEqual(fetcher.get(action), 'GET value')
+        self.assertEqual(fetcher.post(action, {'fileSeq': '2297'}), 'first PDF')
+        self.assertEqual(fetcher.post(action, {'fileSeq': '2298'}), 'second PDF')
+
+    def test_icoin_weekday_banner_and_official_cfp(self):
+        self.assertEqual(c.parse_date_range('JAN. 13 WED. - 15 FRI. 2027'), ('2027-01-13', '2027-01-15'))
+        result = c.extract_deadlines(c.soup_for('<h2>Important Dates</h2><p>Paper Submission Deadline (firm): October 23, 2026</p><p>Final Paper Submission: December 5, 2026</p>'), 'https://icoin.org/about_info')
+        self.assertEqual([(item['label'], item['date']) for item in result], [('Paper submission', '2026-10-23')])
+
     def test_generic_pdf_link_uses_card_or_explicit_pdf_issue_heading(self):
         source = {'name': 'IEEE TVT', 'journal': 'IEEE Transactions on Vehicular Technology', 'publisher': 'IEEE',
                   'url': 'https://example.org/cfp', 'kind': 'linked-cfp', 'candidatePathPattern': r'/files/.*\.pdf$'}

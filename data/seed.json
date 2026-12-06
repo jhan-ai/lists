@@ -467,6 +467,27 @@
       ],
       "verifiedAt": "2026-12-06T13:34:44.339889Z",
       "dateStatus": "confirmed"
+    },
+    {
+      "id": "icoin-2027",
+      "acronym": "ICOIN 2027",
+      "name": "International Conference on Information Networking",
+      "location": "Nha Trang, Vietnam",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-15",
+      "url": "https://icoin.org/",
+      "sourceUrl": "https://icoin.org/about_info",
+      "deadlines": [
+        {
+          "label": "Paper submission",
+          "date": "2026-10-23",
+          "sourceUrl": "https://icoin.org/about_info"
+        }
+      ],
+      "topics": [
+        "Information networking"
+      ],
+      "verifiedAt": "2026-12-06T14:40:26.237Z"
     }
   ],
   "specialIssues": [
@@ -491,6 +512,25 @@
       ],
       "verifiedAt": "2026-11-30T00:00:00+09:00",
       "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다."
+    },
+    {
+      "id": "ieee-iotj-iiot-cnets-2027",
+      "title": "Industrial Internet of Things Communication Networks (IIoT-CNets): Architectures, Protocols, and Intelligence for Next-Generation Industrial Systems",
+      "journal": "IEEE Internet of Things Journal",
+      "publisher": "IEEE",
+      "deadline": "2027-03-31",
+      "url": "https://ieee-iotj.org/wp-content/uploads/2026/09/Industrial_Internet_Things.pdf",
+      "sourceUrl": "https://ieee-iotj.org/special-issues/",
+      "topics": [
+        "Industrial IoT",
+        "Wi-Fi 7/8",
+        "Wired-wireless convergence"
+      ],
+      "matchedKeywords": [
+        "Wi-Fi"
+      ],
+      "verifiedAt": "2026-12-06T14:30:45.562367+00:00",
+      "note": "공식 CFP가 Wi-Fi 7/8을 포함한 유무선 통합을 모집 범위로 명시합니다. 최초 논문 제출 마감은 2027년 3월 31일이며 시간대는 명시되지 않았습니다."
     }
   ]
 }
