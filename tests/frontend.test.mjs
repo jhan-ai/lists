@@ -87,6 +87,32 @@ test('catalog exclusion policy filters legacy records without excluding similarl
   assert.deepEqual(activeItems(catalog,'specialIssues',now).map(item=>item.id),['ieee']);
   assert.equal(isExcludedItem({url:'https://notmdpi.com/'},exclusions),false);
 });
+test('journal exclusions match the named journal and official path without blocking sibling IEEE journals',()=>{
+  const exclusions={journals:[{name:'IEEE Open Journal of the Communications Society',aliases:['IEEE OJ-COMS','IEEE OJCOMS','OJ-COMS'],urlPrefixes:['https://www.comsoc.org/publications/journals/ieee-ojcoms']}]};
+  const blocked=[
+    {journal:'IEEE Open Journal of the Communications Society'},
+    {name:'IEEE OJ-COMS · WLAN collection'},
+    {name:'IEEE OJCOMS'},
+    {url:'https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/example?ref=test'},
+    {finalUrl:'https://www.comsoc.org/publications/journals/ieee-ojcoms'}
+  ];
+  const kept=[
+    {publisher:'IEEE',journal:'IEEE Journal on Selected Areas in Communications'},
+    {name:'IEEE OJ-COMS Research Forum'},
+    {title:'Comparison with IEEE OJ-COMS',journal:'IEEE Transactions on Networking'},
+    {url:'https://www.comsoc.org/publications/journals/ieee-ojcoms-extra/cfp'},
+    {url:'https://unrelated.org/publications/journals/ieee-ojcoms/cfp'}
+  ];
+  for(const record of blocked) assert(isExcludedItem(record,exclusions),JSON.stringify(record));
+  for(const record of kept) assert(!isExcludedItem(record,exclusions),JSON.stringify(record));
+  const specialIssues=[...blocked,...kept].map((item,id)=>({...item,id,deadline:'2026-12-20'}));
+  assert.deepEqual(activeItems({exclusions,specialIssues},'specialIssues',now).map(item=>item.id),[5,6,7,8,9]);
+});
+test('selected USENIX series and SmartGridComm are excluded while NSDI remains',()=>{
+  const exclusions={conferences:[{acronym:'OSDI',aliases:['Operating Systems Design and Implementation']},{acronym:'USENIXSecurity',aliases:['USENIX Security','USENIX Security Symposium']},{acronym:'SmartGridComm',aliases:['Smart Grid Communications']}]};
+  for(const item of [{acronym:'USENIX OSDI 2027'},{name:'USENIX Security 2028'},{url:'https://smartgridcomm2027.ieee-smartgridcomm.org/'}]) assert(isExcludedItem(item,exclusions));
+  assert(!isExcludedItem({name:'USENIX NSDI',url:'https://www.usenix.org/conference/nsdi27'},exclusions));
+});
 test('nearest actual submission instant orders cards and tracks regardless of printed date',() => {
   const catalog = {conferences:[
     {id:'later',acronym:'A',endDate:'2027-01-01',deadlines:[{date:'2026-12-02'},{date:'2026-12-01',timezone:'AoE'}]},

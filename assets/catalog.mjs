@@ -88,12 +88,27 @@ export function isSubmissionDeadline(deadline) {
 export function isExcludedItem(item, policy = {}) {
   const publisher = String(item.publisher || '').trim().toLowerCase();
   if ((policy.publishers || []).some(name=>String(name).toLowerCase() === publisher)) return true;
-  const urls = [item.url,item.sourceUrl].filter(Boolean);
+  const urls = [item.url,item.sourceUrl,item.finalUrl].filter(Boolean);
   if (urls.some(value=>{
     try {
       const host = new URL(value).hostname.toLowerCase();
       return (policy.domains || []).some(value=>{const domain=String(value).toLowerCase();return host===domain || host.endsWith(`.${domain}`);});
     } catch {return false;}
+  })) return true;
+  const journalName = value=>String(value || '').split(' · ')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
+  if ((policy.journals || []).some(rule=>{
+    const names = [rule.name,...(rule.aliases || [])].map(journalName).filter(Boolean);
+    if ([item.journal,item.name].some(value=>names.includes(journalName(value)))) return true;
+    return urls.some(value=>{
+      try {
+        const target = new URL(value);
+        return (rule.urlPrefixes || []).some(prefix=>{
+          const base = new URL(prefix);
+          const path = base.pathname.replace(/\/+$/,'');
+          return target.origin === base.origin && (target.pathname === path || target.pathname.startsWith(`${path}/`));
+        });
+      } catch {return false;}
+    });
   })) return true;
   const identity = [item.id,item.acronym,item.name,...urls].filter(Boolean).join(' ');
   const words = value=>String(value).toLowerCase().replace(/\b(?:the|on|of|and)\b/g,'').replace(/[^a-z0-9]/g,'');

@@ -1,4 +1,4 @@
-import {activeItems, selectItems, upcomingDeadlines, soonCount, expiryTime, nextExpiry, timezoneLabel, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
+import {activeItems, selectItems, upcomingDeadlines, soonCount, expiryTime, nextExpiry, timezoneLabel, isExcludedItem, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
 import {sourceStatus,sourceSummary,pageStatus} from './source-status.mjs';
 
 const $ = id => document.getElementById(id);
@@ -55,7 +55,7 @@ function conferenceHTML(item, now) {
 }
 
 function issueHTML(item, now) {
-  return `<article class="issue-card"><div><div class="issue-journal">${e(item.journal || item.publisher || 'Journal Special Issue')}</div><h2 class="issue-title">${titleLink(item.url,item.title)}</h2><p class="issue-meta">${e(item.publisher || '')}</p>${topics(item.matchedKeywords?.length ? item.matchedKeywords : item.topics)}${item.note ? `<p class="item-note">${e(item.note)}</p>` : ''}<div class="record-source">${sourceLink(item.sourceUrl || item.url,'공식 Call for Papers')}${verifiedAtHTML(item.verifiedAt)}</div></div><div><span class="mini-label">논문 제출 마감</span><ul class="deadline-list">${deadlineHTML({date:item.deadline,label:'Manuscript submission',timezone:item.timezone},now)}</ul></div></article>`;
+  return `<article class="issue-card"><div><div class="issue-journal">${e(item.journal || item.publisher || 'Journal Special Issue')}</div><h2 class="issue-title">${titleLink(item.url,item.title)}</h2><p class="issue-meta">${e(item.publisher || '')}</p>${topics(item.matchedKeywords?.length ? item.matchedKeywords : item.topics)}${item.note ? `<p class="item-note">${e(item.note)}</p>` : ''}<div class="record-source">${sourceLink(item.sourceUrl || item.url,'공식 Call for Papers')}${verifiedAtHTML(item.verifiedAt)}</div></div><div><span class="mini-label">논문 제출 마감</span><ul class="deadline-list">${deadlineHTML({date:item.deadline,label:'Manuscript submission',timezone:item.timezone,sourceUrl:item.deadlineSourceUrl},now)}</ul></div></article>`;
 }
 
 function emptyHTML(items, active) {
@@ -106,7 +106,7 @@ function renderStatus(now) {
   $('updated-at').classList.toggle('stale',stale || Boolean(state.error));
   if (renderedStatusCatalog === catalog) return;
   renderedStatusCatalog = catalog;
-  const sources = Array.isArray(catalog.sources) ? catalog.sources : [];
+  const sources = Array.isArray(catalog.sources) ? catalog.sources.filter(source=>!isExcludedItem(source,catalog.exclusions)) : [];
   $('source-summary').textContent = sourceSummary(sources);
   const lastSuccess = catalog.lastSuccessfulUpdate ? ` 최근 수집 성공: ${localTimestamp(catalog.lastSuccessfulUpdate)} KST.` : '';
   $('collection-note').textContent = `공식 홈페이지의 메뉴와 CFP·Important Dates 링크를 따라 확인합니다. ‘일부 확인’은 정상적으로 읽은 자료와 확인하지 못한 페이지가 함께 있는 경우입니다. ‘자동 접근 제한’은 수집 요청이 거절된 상태로, 일반 브라우저에서는 열릴 수 있습니다. 차년도 주소의 추가 탐색 결과는 정상 수집한 학회의 실패로 집계하지 않습니다. 아래에서 실제 확인한 페이지와 결과를 볼 수 있습니다. 확인 완료 상태에서 공고가 없으면 현재 수집 조건에 맞는 공고를 찾지 못한 것입니다. 원문 수집은 매일 09:17 KST에 예약되어 있습니다.${lastSuccess}`;
@@ -115,7 +115,7 @@ function renderStatus(now) {
     const message = String(source.message || '').replace(/\s+/g,' ').trim();
     const shortMessage = message.length > 180 ? `${message.slice(0,177)}…` : message;
     const status = sourceStatus(source);
-    const pages = Array.isArray(source.pages) ? source.pages : [];
+    const pages = Array.isArray(source.pages) ? source.pages.filter(page=>!isExcludedItem(page,catalog.exclusions)) : [];
     const sourceKey = `${source.name}|${source.url}`;
     const pageDetails = pages.length ? `<details class="source-pages" data-source-key="${e(sourceKey)}"${openSources.has(sourceKey) ? ' open' : ''}><summary>페이지 확인 기록 ${pages.length}건</summary><ol>${pages.map(page=>{
       const address = safeUrl(page.url || page.finalUrl);
@@ -126,7 +126,7 @@ function renderStatus(now) {
       const message = String(page.message || '').replace(/\s+/g,' ').trim().slice(0,180);
       return `<li><a href="${e(address)}" target="_blank" rel="noopener noreferrer">${e(label)}</a><span class="page-check ${e(page.status || '')}">${pageStatus(page)}${page.optional ? ' · 추가 탐색' : ''}</span>${finalAddress !== original && finalAddress !== '#' ? `<span class="redirect-note">최종 주소: ${e(finalAddress)}</span>` : ''}${message ? `<span class="page-check-message">${e(message)}</span>` : ''}</li>`;
     }).join('')}</ol></details>` : '';
-    return `<li class="source-entry"><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${source.mandatory === true ? '<span class="source-required">지정 학회</span>' : ''}${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}${pageDetails}</div><span class="source-status ${status.tone}">${e(status.label)}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
+    return `<li class="source-entry"><div class="source-description"><a href="${e(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${e(source.name || new URL(safeUrl(source.url) === '#' ? 'https://unknown.invalid' : source.url).hostname)}</a>${source.mandatory === true ? `<span class="source-required">지정 ${source.sourceType === 'journal' ? '저널' : '학회'}</span>` : ''}${shortMessage ? `<p class="source-message">${e(shortMessage)}</p>` : ''}${pageDetails}</div><span class="source-status ${status.tone}">${e(status.label)}${source.checkedAt ? `<small>${e(localTimestamp(source.checkedAt))} KST</small>` : ''}</span></li>`;
   }).join('');
 }
 

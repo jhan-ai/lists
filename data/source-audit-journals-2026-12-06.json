@@ -1,0 +1,239 @@
+{
+  "checkedAt": "2026-12-06T23:09:33+09:00",
+  "asOfDate": "2026-12-06",
+  "displayTimezone": "Asia/Seoul",
+  "scope": "Add or retain official monitoring for JSAC, TVT, TNET, TCE, and TNSE. Display only special issues whose own CFP explicitly includes WLAN / IEEE 802.11 / wireless LAN / Wi-Fi and whose initial manuscript submission deadline is still open.",
+  "clarification": {
+    "userInput": "TSNE",
+    "confirmedJournal": "IEEE Transactions on Network Science and Engineering",
+    "canonicalAcronym": "TNSE",
+    "status": "User confirmed TNSE via parent agent on 2026-12-06",
+    "officialEvidence": "https://www.comsoc.org/publications/journals/ieee-transactions-network-science-and-engineering"
+  },
+  "conclusion": {
+    "verifiedJournalCount": 5,
+    "eligibleOpenWlanSpecialIssues": 0,
+    "eligibleIssues": [],
+    "limitation": "This conclusion concerns the checked official journal directories, their current CFP links, and the separately noted GCCE announcement. It does not claim an exhaustive search of all possible unpublished or unlinked calls."
+  },
+  "journals": [
+    {
+      "id": "ieee-jsac",
+      "acronym": "JSAC",
+      "name": "IEEE Journal on Selected Areas in Communications",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/journals/ieee-jsac",
+      "cfpDirectory": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp",
+      "alreadyConfigured": true,
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-open-wlan-match",
+      "checkedCalls": [
+        {
+          "title": "Next-Generation Underwater Acoustic Communication Systems",
+          "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems",
+          "initialSubmissionDeadline": "2027-03-31",
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The open call covers underwater acoustic systems, with optical/RF hybrid links also welcome. Its own scope and topics do not explicitly name WLAN, IEEE 802.11, wireless LAN, or Wi-Fi."
+        },
+        {
+          "title": "The Future of Wi-Fi and Wireless Technologies in Unlicensed Spectra",
+          "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/future-wi-fi-and-wireless-technologies-unlicensed-spectra",
+          "initialSubmissionDeadline": "2024-11-30",
+          "openAsOfAudit": false,
+          "explicitWlanScope": true,
+          "matchedKeywords": [
+            "Wi-Fi"
+          ],
+          "decision": "exclude-closed",
+          "evidence": "The CFP explicitly covers Wi-Fi standards, protocols, sensing, coexistence and related unlicensed-spectrum technologies. The directory marks it closed, and the original-submission date in the body is November 30, 2024."
+        }
+      ],
+      "directoryEvidence": "The only dated open special issue is the underwater acoustic call. Other special-issue rows are Closed. The ongoing quantum series is not an open WLAN special-issue deadline.",
+      "parserNotes": [
+        "Retain the existing JSAC source once; do not duplicate it.",
+        "Read the manuscript deadline column rather than the publication-date column.",
+        "Match WLAN terms in the specific CFP scope/body, not the entire journal site or navigation."
+      ]
+    },
+    {
+      "id": "ieee-tvt",
+      "acronym": "TVT",
+      "name": "IEEE Transactions on Vehicular Technology",
+      "publisher": "IEEE",
+      "society": "IEEE Vehicular Technology Society",
+      "homepage": "https://vtsociety.org/publication/ieee-transactions-vehicular-technology",
+      "cfpDirectory": "https://vtsociety.org/publication/transactions-vehicular-technology/call-papers",
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-open-wlan-match",
+      "checkedCalls": [
+        {
+          "title": "Edge Intelligence and In-Network Computing for Connected Autonomous Underwater Vehicles",
+          "url": "https://vtsociety.org/files/ieeevts/2026-07/call-for-papers_underwater_tvt_2026_v1-1.pdf",
+          "announcementUrl": "https://vtsociety.org/post/call-papers-edge-intelligence-network-computing-connected-autonomous-underwater-vehicles",
+          "initialSubmissionDeadline": "2026-12-15",
+          "openAsOfAudit": true,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-non-wlan",
+          "evidence": "The official open-call directory, linked text PDF and journal news announcement agree on December 15, 2026. The scope focuses on edge/in-network computation for underwater vehicles and acoustic/optical/magnetic/hybrid links, without explicit WLAN terms."
+        }
+      ],
+      "directoryEvidence": "One item is in Open Call for Papers. Advanced Driving Intelligence and Low-Altitude Wireless Networks, among others, are under Past Special Sections.",
+      "parserNotes": [
+        "Follow current cards under Open Call for Papers; use the h3 field--name-name anchor and its associated Deadline field.",
+        "The current CFP link is a same-host text PDF under /files/ieeevts/2026-07/.",
+        "Past Special Sections and their revision/final dates must not reopen a call.",
+        "No timezone is stated for the verified initial deadline; do not infer AoE.",
+        "The current PDF contains an invalid April 31 date for a revised manuscript. It is not the initial submission deadline and must never be used for listing expiry."
+      ]
+    },
+    {
+      "id": "ieee-tnet",
+      "acronym": "TNET",
+      "aliases": [
+        "ToN",
+        "IEEE/ACM Transactions on Networking"
+      ],
+      "name": "IEEE Transactions on Networking",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/journals/ieee-tnet",
+      "cfpDirectory": "https://www.comsoc.org/publications/journals/ieee-tnet/ieee-transactions-networking-call-papers",
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-open-wlan-match",
+      "checkedCalls": [
+        {
+          "title": "AI and Networking",
+          "url": "https://www.comsoc.org/publications/journals/ieee-tnet/ieee-transactions-networking-call-papers",
+          "initialSubmissionDeadline": "2025-01-15",
+          "openAsOfAudit": false,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-closed",
+          "evidence": "The official CFP currently contains one special issue. Its initial manuscript deadline is January 15, 2025. The text discusses generic wired/wireless networking and AI but does not explicitly name WLAN terms."
+        }
+      ],
+      "namingEvidence": "The current ComSoc homepage and CFP use IEEE Transactions on Networking. Older IEEE/ACM naming is retained only as an alias.",
+      "parserNotes": [
+        "This source is a direct CFP body, not a table linking many detail pages. Parse its own heading and initial deadline.",
+        "The journal homepage mentions WiFi as a general topic; that does not make this particular CFP WLAN-specific.",
+        "Revised manuscript, final manuscript and planned publication dates are distinct from initial submission."
+      ]
+    },
+    {
+      "id": "ieee-tce",
+      "acronym": "TCE",
+      "name": "IEEE Transactions on Consumer Electronics",
+      "publisher": "IEEE",
+      "society": "IEEE Consumer Technology Society",
+      "homepage": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
+      "cfpDirectory": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
+      "officialPagesRead": true,
+      "sourceStatus": "verified-no-open-wlan-match",
+      "checkedCalls": [
+        {
+          "title": "Generative AI for Consumer Electronics",
+          "url": "https://ctsoc.ieee.org/images/TCE_FILES/Approved_CFP/December_2025/TCE_SS_CFP_Generative_AI_for_Consumer_Electronics.pdf",
+          "initialSubmissionDeadline": "2026-11-30",
+          "originalPdfDeadline": "2026-08-31",
+          "deadlineSourceUrl": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
+          "openAsOfAudit": false,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-closed",
+          "evidence": "The homepage strikes out August 31 and replaces it with November 30, 2026. The linked PDF retains August 31. Its topic list focuses on generative AI, edge/mobile models and consumer interaction, with no explicit WLAN terms."
+        },
+        {
+          "title": "Research and Applications of Low-Altitude Urban Air Mobility for Consumers in Smart Cities",
+          "url": "https://ctsoc.ieee.org/images/TCE_FILES/Approved_CFP/December_2025/TCE_SS_CFP_Research_and_Applications_of_Low-Altitude_Urban_Air_Mobility_for_Consumers_in_Smart_Cities.pdf",
+          "initialSubmissionDeadline": "2026-09-30",
+          "originalPdfDeadline": "2026-03-31",
+          "deadlineSourceUrl": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
+          "openAsOfAudit": false,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-closed",
+          "evidence": "The homepage strikes out March 31 and replaces it with September 30, 2026. The linked PDF retains March 31. Aerial communications include 5G/6G and V2X examples, without explicit WLAN terms."
+        },
+        {
+          "title": "GCCE 2026 Special Issue of IEEE Transactions on Consumer Electronics",
+          "url": "https://ieee-gcce.org/2026/instructions.html",
+          "initialSubmissionDeadline": null,
+          "announcedDeadlineMonth": "2027-01",
+          "dateStatus": "schedule-and-procedures-pending",
+          "openAsOfAudit": null,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-no-exact-deadline-and-no-explicit-wlan-scope",
+          "evidence": "The official conference instructions announce a TCE special issue for extended GCCE work and say a January 2027 deadline is scheduled, with exact schedule and procedures to follow. It is not a WLAN-specific CFP and does not give an exact day. No date is inferred."
+        }
+      ],
+      "directoryEvidence": "The homepage's Ongoing Special Section(s) section currently links two Approved_CFP PDFs. Both have already elapsed after their homepage-announced extensions.",
+      "parserNotes": [
+        "The journal homepage is also the CFP directory. Select anchors within Ongoing Special Section(s), preferably /images/TCE_FILES/Approved_CFP/ PDF links.",
+        "Each call is a p containing an anchor, an ends-on phrase, a span styled text-decoration: line-through for the original date, and a later replacement date.",
+        "Prefer the explicit homepage extension over the older PDF date. Both are original-submission deadlines for the same call.",
+        "Do not collect Proposal Guideline, Guest Editor Statement, blank CFP Template or List of completed TCE SS as live calls.",
+        "The heading Ongoing is not sufficient evidence that a deadline remains open.",
+        "No exact January 2027 deadline should be generated from the GCCE announcement."
+      ]
+    },
+    {
+      "id": "ieee-tnse",
+      "acronym": "TNSE",
+      "userAlias": "TSNE",
+      "name": "IEEE Transactions on Network Science and Engineering",
+      "publisher": "IEEE",
+      "society": "IEEE Communications Society",
+      "homepage": "https://www.comsoc.org/publications/journals/ieee-transactions-network-science-and-engineering",
+      "cfpDirectory": "https://www.comsoc.org/publications/journals/ieee-tnse/cfp",
+      "officialPagesRead": true,
+      "sourceStatus": "verified-all-listed-calls-closed",
+      "directoryEvidence": {
+        "rowsMarkedClosed": 44,
+        "openRowsFound": 0
+      },
+      "checkedCalls": [
+        {
+          "title": "Tutorials and Surveys on AI and Quantum-enabled Learning for Future Wireless Networks",
+          "url": "https://www.comsoc.org/publications/journals/ieee-tnse/cfp/tutorials-and-surveys-ai-and-quantum-enabled-learning-future",
+          "initialSubmissionDeadline": "2026-09-01",
+          "openAsOfAudit": false,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-closed",
+          "evidence": "The newest listed call is marked Closed; the detail body confirms September 1, 2026 for manuscripts. Its 2027 dates refer to acceptance, final manuscript and publication."
+        },
+        {
+          "title": "AI-Driven Low-Altitude Intelligent Networks: From Modeling to Real-World Deployment",
+          "url": "https://www.comsoc.org/publications/journals/ieee-tnse/cfp/ai-driven-low-altitude-intelligent-networks-modeling-real-world-deployment",
+          "initialSubmissionDeadline": "2026-08-31",
+          "deadlineStatus": "extended",
+          "openAsOfAudit": false,
+          "explicitWlanScope": false,
+          "matchedKeywords": [],
+          "decision": "exclude-closed",
+          "evidence": "The detail body confirms an extended August 31, 2026 initial deadline. The directory marks it Closed; the January 2027 date is for final manuscripts."
+        }
+      ],
+      "parserNotes": [
+        "Use the canonical acronym TNSE; the user confirmed that TSNE was intended to mean this journal.",
+        "The existing ComSoc table adapter can handle this directory: title, publication date and manuscript deadline columns.",
+        "All 44 currently listed calls are closed. A journal remains in the monitoring list even when it supplies no active WLAN special issue.",
+        "The journal's general network-science scope or an article mentioning Wi-Fi must not substitute for a matching special-issue CFP."
+      ]
+    }
+  ],
+  "eligibleIssues": [],
+  "implementationRecommendations": [
+    "Add TVT, TNET, TCE and TNSE as official monitored journal sources; retain the already configured JSAC source.",
+    "Use a text-PDF-aware adapter for TVT/TCE and a direct-CFP-body adapter for TNET.",
+    "Keep author/submission deadlines separate from revised/final manuscripts, guest-editor proposal schedules, publication dates and conference camera-ready dates.",
+    "Accept a display item only when both an explicit WLAN-related CFP scope and an unexpired initial submission deadline are verified.",
+    "Do not treat no matching open special issue as a collection failure when the official source and its relevant contents were successfully read."
+  ]
+}

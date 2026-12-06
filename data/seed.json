@@ -381,28 +381,6 @@
       "note": "Winter round 제출 마감은 아직 TBD입니다."
     },
     {
-      "id": "smartgridcomm-2027",
-      "acronym": "IEEE SmartGridComm 2027",
-      "name": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids",
-      "location": "Tokyo, Japan",
-      "startDate": "2027-10-25",
-      "endDate": "2027-10-28",
-      "url": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
-      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
-      "deadlines": [
-        {
-          "label": "논문 제출",
-          "date": "2027-03-31"
-        }
-      ],
-      "topics": [
-        "Communications",
-        "Smart grids",
-        "Networking"
-      ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00"
-    },
-    {
       "id": "icufn-2027",
       "acronym": "IEEE ICUFN 2027",
       "name": "International Conference on Ubiquitous and Future Networks",
@@ -468,80 +446,6 @@
       "dateStatus": "confirmed"
     },
     {
-      "id": "usenix-security-2027",
-      "acronym": "USENIX Security 2027",
-      "name": "USENIX Security Symposium",
-      "location": "Denver, Colorado, United States",
-      "startDate": "2027-08-11",
-      "endDate": "2027-08-13",
-      "url": "https://www.usenix.org/conference/usenixsecurity27",
-      "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27",
-      "deadlines": [
-        {
-          "label": "Abstract registration (Cycle 1)",
-          "date": "2026-08-18",
-          "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-          "timezone": "AoE"
-        },
-        {
-          "label": "Paper submission (Cycle 1)",
-          "date": "2026-08-25",
-          "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-          "timezone": "AoE"
-        },
-        {
-          "label": "Abstract registration (Cycle 2)",
-          "date": "2027-01-19",
-          "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-          "timezone": "AoE"
-        },
-        {
-          "label": "Paper submission (Cycle 2)",
-          "date": "2027-01-26",
-          "sourceUrl": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-          "timezone": "AoE"
-        }
-      ],
-      "topics": [
-        "Communications",
-        "Networking"
-      ],
-      "verifiedAt": "2026-12-06T13:34:44.339889Z",
-      "dateStatus": "confirmed"
-    },
-    {
-      "id": "usenix-osdi-2027",
-      "acronym": "USENIX OSDI 2027",
-      "name": "USENIX Symposium on Operating Systems Design and Implementation",
-      "location": "Baltimore, Maryland, United States",
-      "startDate": "2027-07-07",
-      "endDate": "2027-07-09",
-      "url": "https://www.usenix.org/conference/osdi27",
-      "sourceUrl": "https://www.usenix.org/conference/osdi27",
-      "deadlines": [
-        {
-          "label": "Abstract",
-          "date": "2026-12-01T17:59:00-05:00",
-          "sourceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers",
-          "timezone": "EST"
-        },
-        {
-          "label": "Paper submission",
-          "date": "2026-12-08T17:59:00-05:00",
-          "sourceUrl": "https://www.usenix.org/conference/osdi27/call-for-papers",
-          "timezone": "EST"
-        }
-      ],
-      "topics": [
-        "Communications",
-        "Networking"
-      ],
-      "verifiedAt": "2026-12-06T13:34:44.339889Z",
-      "dateStatus": "confirmed",
-      "requiresAbstractRegistration": true,
-      "note": "초록 등록이 이미 종료되어 기존 등록자만 논문을 제출할 수 있습니다."
-    },
-    {
       "id": "apwcs-2026",
       "acronym": "IEEE APWCS 2026",
       "name": "IEEE VTS Asia Pacific Wireless Communications Symposium",
@@ -566,25 +470,6 @@
     }
   ],
   "specialIssues": [
-    {
-      "id": "ojcoms-dtn-6g-2026",
-      "title": "Delay-Tolerant Networking for 6G: Architectures, Protocols, and Sustainable Connectivity",
-      "journal": "IEEE Open Journal of the Communications Society",
-      "publisher": "IEEE",
-      "deadline": "2026-12-31",
-      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
-      "sourceUrl": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
-      "topics": [
-        "DTN",
-        "Wi-Fi",
-        "6G"
-      ],
-      "matchedKeywords": [
-        "Wi-Fi"
-      ],
-      "verifiedAt": "2026-11-30T00:00:00+09:00",
-      "note": "Wi-Fi 전용 특집은 아니며, CFP의 모집 주제에 Wi-Fi convergence layer가 포함됩니다."
-    },
     {
       "id": "npj-wifi8-beyond-2027",
       "title": "Wi-Fi 8 and Beyond: Exploring the Future of Wireless Connectivity",

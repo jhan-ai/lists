@@ -18,11 +18,15 @@
 
 `config/`에 등록된 공식 학회 일정과 출판사의 CFP 목록에서 새 항목을 찾습니다. 홈페이지 메뉴, Authors/Important Dates 허브, 연결된 CFP와 공개 PDF까지 범위를 정해 탐색하며, 동적으로 본문을 불러오는 CoNEXT는 공식 페이지가 연결한 공개 데이터와 본문 파일을 읽습니다. 제출 라운드와 논문 종류를 구분하며, 표시되는 각 날짜에 근거 페이지 링크를 붙입니다. 초기 확인 자료는 `data/seed.json`, 근거와 제외 사유는 `data/research-notes.json`에 있습니다. 통신 분야 전체를 빠짐없이 검색하는 서비스는 아닙니다. 새 출판사·학회는 수집 소스에 추가할 수 있습니다.
 
-2026-12-06 사용자 지정 범위에서 **MDPI**와 **ICBC, HPSR, LatinIoT, NetSoft, MeditCom, CTW, HEALTHCOM**은 제외합니다. `config/sources.json`의 `exclusions`를 수집 전에 적용해 기존 자료와 공식 디렉터리에서 다시 들어오지 않도록 하며, 같은 정책을 공개 데이터에도 포함해 화면에서 재확인합니다. 과거 감사 파일은 당시 확인 근거로 보존되며 현재 수집 대상 목록과는 다릅니다.
+2026-12-06 사용자 지정 범위에서 **MDPI, IEEE OJ-COMS**와 **ICBC, HPSR, LatinIoT, NetSoft, MeditCom, CTW, HEALTHCOM, SmartGridComm, USENIX OSDI, USENIX Security**는 제외합니다. `config/sources.json`의 `exclusions`를 수집 전에 적용해 기존 자료와 공식 디렉터리에서 다시 들어오지 않도록 하며, 같은 정책을 공개 데이터에도 포함해 화면에서 재확인합니다. 특정 저널은 저널명과 공식 URL 경로로 구분하여 다른 IEEE 저널에 영향을 주지 않습니다. 과거 감사 파일은 당시 확인 근거로 보존되며 현재 수집 대상 목록과는 다릅니다.
 
-필수 확인 대상은 **ACM MobiCom·MobiHoc·CoNEXT, IEEE WCNC·CCNC·APWCS·ICUFN, USENIX NSDI·Security·OSDI**입니다. [지정 학회 공식 출처 점검](data/source-audit-required-2026-12-06.json)에 확인 근거를 기록했습니다. 다음 회차가 아직 공지되지 않았거나 제출이 끝난 경우에도 공식 출처를 계속 확인하되, 미공개 개최일과 마감일을 추정해 표시하지 않습니다. 신규 원고 제출에 사전 초록 등록이 필요한 경우 공식 조건을 함께 안내합니다. 종료된 USENIX ATC는 추가하지 않습니다.
+필수 확인 대상 학회는 **ACM MobiCom·MobiHoc·CoNEXT, IEEE WCNC·CCNC·APWCS·ICUFN, USENIX NSDI**입니다. [지정 학회 공식 출처 점검](data/source-audit-required-2026-12-06.json)에 확인 근거를 기록했습니다. 다음 회차가 아직 공지되지 않았거나 제출이 끝난 경우에도 공식 출처를 계속 확인하되, 미공개 개최일과 마감일을 추정해 표시하지 않습니다. 종료된 USENIX ATC는 추가하지 않습니다.
+
+지정 저널은 **IEEE JSAC, TVT, TNET, Transactions on Consumer Electronics(TCE), TNSE**입니다. 사용자가 적은 TSNE는 확인을 거쳐 **IEEE Transactions on Network Science and Engineering(TNSE)**로 등록했습니다. 특집호의 모집 주제에 WLAN·IEEE 802.11·Wi-Fi가 명시되어 있고 신규 논문 마감이 남아 있을 때만 공고 목록에 표시합니다. 조건에 맞는 공고가 없어도 저널은 확인 대상으로 유지합니다. [지정 저널 공식 출처 점검](data/source-audit-journals-2026-12-06.json)에 저널별 판정과 근거를 기록했습니다.
 
 출판사 페이지가 접근을 차단하거나 구조를 바꾸면 자동 확인이 실패할 수 있습니다. 이때 기존 확인 자료를 보존하고 접힌 상세 영역에서 실제로 방문한 URL과 결과를 공개합니다. 수집 상태는 **완료**, **일부 확인**, **자동 접근 제한**, **차기 공지 미확인**, **오류**로 구분합니다. 정상인 현재 학회와 별개로 아직 없는 차년도 주소를 추가 탐색한 결과는 현재 학회의 실패로 합산하지 않습니다. 일반 브라우저나 검색 서비스에서 내용을 볼 수 있다는 사실을 자동 수집 성공으로 취급하지 않습니다. 확인 실패는 사용자에게 작업을 요청하거나 논문 접수가 마감되었다는 의미가 아닙니다.
+
+2026-12-06 [자동 접근 제한 조사](data/access-audit-2026-12-06.json)에서는 GLOBECOM의 차단된 과거 뉴스와 별개로 공식 Authors/CFP 페이지를 정상 확인했습니다. Elsevier Computer Networks·Computer Communications는 HTTP 요청과 일반 Chromium에서 모두 차단됐으며, 과거 저널 주소도 같은 ScienceDirect 주소로 연결됩니다. [Elsevier 공식 지원 안내](https://www.elsevier.support/sciencedirect/answer/why-am-i-getting-an-error-message-indicating-that-my-ip-address-has-been-blocked)는 프로그램을 통한 웹사이트 접근 대신 API를 안내합니다. 다만 공개 문서에서 CFP 마감 제공 API를 확인하지 못했으므로 API 키만으로 해결된다고 가정하지 않습니다. RSS는 발행된 논문 알림이라 CFP 마감의 대체 자료로 사용하지 않습니다. 공식 대체 공지·PDF를 확보하거나 출판사가 CFP 데이터 접근을 승인하는 경우 연동할 수 있으며, 그전에는 차단 상태와 이전 확인 자료를 그대로 보존합니다.
 
 공식 링크를 직접 따라 확인한 점검 기록은 [학회 출처 점검](data/source-audit-conferences.json)과 [저널 출처 점검](data/source-audit-journals.json)에 있습니다. 수동 점검에서 확인한 자료와 정기 수집 실행 결과를 구분해 기록합니다. 마감 연장, 복수 제출 라운드, 아직 발표되지 않은 일정은 원문 확인이 필요합니다. 특집 제목이 WLAN 전용이 아니더라도 **모집 주제에 WLAN이 명시된 특집**을 포함하며, 단순히 편집자 소개에 Wi-Fi가 등장하는 경우는 포함하지 않습니다. 최종 원고·수정 원고 마감을 신규 논문 제출 마감으로 사용하지 않습니다.
 

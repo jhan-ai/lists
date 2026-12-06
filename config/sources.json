@@ -2,6 +2,9 @@
   "exclusions": {
     "publishers": ["MDPI"],
     "domains": ["mdpi.com"],
+    "journals": [
+      {"name":"IEEE Open Journal of the Communications Society", "aliases":["IEEE OJ-COMS", "IEEE OJCOMS", "OJ-COMS"], "urlPrefixes":["https://www.comsoc.org/publications/journals/ieee-ojcoms"]}
+    ],
     "conferences": [
       {"acronym":"ICBC", "aliases":["Blockchain and Cryptocurrency"]},
       {"acronym":"HPSR", "aliases":["High Performance Switching and Routing"]},
@@ -9,9 +12,13 @@
       {"acronym":"NetSoft", "aliases":["Network Softwarization"]},
       {"acronym":"MeditCom", "aliases":["Mediterranean Conference on Communications and Networking"]},
       {"acronym":"CTW", "aliases":["Communication Theory Workshop"]},
-      {"acronym":"HEALTHCOM", "aliases":["E-health Networking Application Services", "E-health Networking Applications Services"]}
+      {"acronym":"HEALTHCOM", "aliases":["E-health Networking Application Services", "E-health Networking Applications Services"]},
+      {"acronym":"OSDI", "aliases":["Operating Systems Design and Implementation"]},
+      {"acronym":"USENIXSecurity", "aliases":["USENIX Security", "USENIX Security Symposium"]},
+      {"acronym":"SmartGridComm", "aliases":["Communications Control and Computing Technologies for Smart Grids", "Communications Control and Computing Technologies Smart Grids"]}
     ]
   },
+  "conferenceCfpExclusions": ["workshop", "special-session"],
   "conferenceDirectories": [
     {"name": "IEEE Communications Society", "url": "https://www.comsoc.org/conferences-events/search", "kind": "comsoc", "maxPages": 4}
   ],
@@ -29,13 +36,14 @@
     {"name":"ACM CoNEXT","url":"https://conferences.sigcomm.org/co-next/{year}/","kind":"conext-angular","mandatory":true},
     {"name":"IEEE APWCS","url":"https://www.apwcs{year}.org/","metadataUrl":"https://www.apwcs{year}.org/assets/apwcs{year}_cfp.pdf","mandatory":true},
     {"name":"IEEE ICUFN","url":"https://icufn.org/","kind":"current-edition","mandatory":true},
-    {"name":"USENIX NSDI","url":"https://www.usenix.org/conference/nsdi{year2}","mandatory":true},
-    {"name":"USENIX Security","url":"https://www.usenix.org/conference/usenixsecurity{year2}","mandatory":true},
-    {"name":"USENIX OSDI","url":"https://www.usenix.org/conference/osdi{year2}","requiresAbstractRegistration":true,"mandatory":true}
+    {"name":"USENIX NSDI","url":"https://www.usenix.org/conference/nsdi{year2}","mandatory":true}
   ],
   "journalDirectories": [
-    {"name":"IEEE JSAC", "journal":"IEEE Journal on Selected Areas in Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-jsac/cfp"},
-    {"name":"IEEE OJ-COMS", "journal":"IEEE Open Journal of the Communications Society", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp"},
+    {"name":"IEEE JSAC", "journal":"IEEE Journal on Selected Areas in Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-jsac/cfp", "mandatory":true, "sourceType":"journal"},
+    {"name":"IEEE TVT", "journal":"IEEE Transactions on Vehicular Technology", "publisher":"IEEE", "kind":"linked-cfp", "url":"https://vtsociety.org/publication/transactions-vehicular-technology/call-papers", "section":"Open Call for Papers", "candidatePathPattern":"/files/ieeevts/.*\\.pdf$", "mandatory":true, "sourceType":"journal"},
+    {"name":"IEEE TNET", "journal":"IEEE Transactions on Networking", "publisher":"IEEE", "kind":"direct-cfp", "url":"https://www.comsoc.org/publications/journals/ieee-tnet/ieee-transactions-networking-call-papers", "mandatory":true, "sourceType":"journal"},
+    {"name":"IEEE TCE", "journal":"IEEE Transactions on Consumer Electronics", "publisher":"IEEE", "kind":"linked-cfp", "url":"https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics", "candidatePathPattern":"/TCE_FILES/Approved_CFP/.*\\.pdf$", "mandatory":true, "sourceType":"journal"},
+    {"name":"IEEE TNSE", "journal":"IEEE Transactions on Network Science and Engineering", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/journals/ieee-tnse/cfp", "mandatory":true, "sourceType":"journal"},
     {"name":"IEEE Wireless Communications", "journal":"IEEE Wireless Communications", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp"},
     {"name":"IEEE Communications Magazine", "journal":"IEEE Communications Magazine", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp"},
     {"name":"IEEE Network", "journal":"IEEE Network", "publisher":"IEEE", "kind":"comsoc", "url":"https://www.comsoc.org/publications/magazines/ieee-network/cfp"},

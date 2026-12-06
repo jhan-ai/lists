@@ -1,0 +1,392 @@
+{
+  "auditedAt": "2026-12-06T14:10:34.258Z",
+  "asOfDate": "2026-12-06",
+  "purpose": "자동 접근 제한의 원인과 공식 대체 경로를 조사하고, 검증된 해결책과 아직 해결하지 못한 범위를 구분한다.",
+  "scope": {
+    "included": [
+      "Elsevier Computer Networks CFP",
+      "Elsevier Computer Communications CFP",
+      "IEEE GLOBECOM 2026 news link /node/4411"
+    ],
+    "excluded": [
+      "USENIX OSDI",
+      "USENIX Security"
+    ],
+    "sourceSnapshot": "GitHub bot commit 9525eab1과 동기화된 data/catalog.json의 blocked/partial 항목을 시작점으로 확인"
+  },
+  "methods": {
+    "automatedHttp": "CommunicationsResearchCalendar/1.0 (+https://jhan-ai.github.io/lists/) 식별 User-Agent로 공개 URL을 GET하고 리다이렉트 상태를 기록했다.",
+    "browser": "기본 설정의 설치된 Chromium headless에서 각 Elsevier CFP에 한 번 방문했다. User-Agent 위장, stealth, 프록시, 사용자 쿠키, 로그인, CAPTCHA 처리 없이 차단 화면에서 중단했다.",
+    "officialDocumentation": "출판사 공식 지원 문서 및 개발자 문서를 웹 검색/열기로 읽었다. 검색 도구의 캐시/색인 결과를 현재 자동 수집 성공으로 취급하지 않았다.",
+    "runtimeBoundary": "이 감사에서 GitHub Actions를 새로 실행하지 않았다. 기존 GitHub 수집본의 403을 로컬 식별 HTTP에서 재현했고 일반 Chromium도 별도로 확인했다. 사용자의 개인 브라우저 세션 접근 여부는 확인하지 않았다.",
+    "privacy": "차단 화면의 IP 주소나 요청 참조번호, 원본 스크린샷은 이 보고서에 포함하지 않는다."
+  },
+  "summary": {
+    "httpChecks": 10,
+    "browserChecks": 2,
+    "elsevierBrowserFallbackProven": false,
+    "officialCfpApiOrRssProven": false,
+    "globecomCanonicalCfpAvailable": true
+  },
+  "elsevier": {
+    "result": "두 저널의 CFP는 식별 HTTP와 일반 Chromium에서 모두 HTTP 403 / CPE00001. 확인한 공식 대체 URL로 자동 수집이 해결되지 않았다.",
+    "alternatives": [
+      {
+        "kind": "이전 Elsevier 저널 CFP 주소",
+        "urls": [
+          "https://www.journals.elsevier.com/computer-networks/call-for-papers",
+          "https://www.journals.elsevier.com/computer-communications/call-for-papers"
+        ],
+        "result": "301 리다이렉트로 현재 ScienceDirect CFP에 도착한 뒤 동일한 403. 독립 대체 출처가 아니다."
+      },
+      {
+        "kind": "Elsevier locate 저널 주소",
+        "urls": [
+          "https://www.elsevier.com/locate/comnet",
+          "https://www.elsevier.com/locate/comcom"
+        ],
+        "result": "307 리다이렉트로 ScienceDirect 저널 페이지에 도착한 뒤 403."
+      },
+      {
+        "kind": "Journal Insights",
+        "url": "https://www.sciencedirect.com/journal/computer-networks/about/insights",
+        "result": "이 환경에서는 403. 출판사 안내상 Journal Insights는 저널 지표/색인 정보이며 CFP 마감의 대체 데이터가 아니다."
+      },
+      {
+        "kind": "공식 주제별 CFP 통합 목록",
+        "url": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+        "result": "출판사 공식 특집호 안내가 연결하는 정식 목록이다. 검색 도구에서는 색인된 내용이 보이나 현재 식별 HTTP는 403이므로 자동 수집 성공으로 처리할 수 없다."
+      },
+      {
+        "kind": "공개 RSS",
+        "result": "공식 RSS는 새로 발표된 저널/책 시리즈 콘텐츠의 알림이다. 공식 안내는 CFP 추적을 별도 Calls for papers 페이지로 안내한다. 모집 공고와 제출 마감을 제공하는 RSS는 이 감사에서 확인하지 못했다.",
+        "references": [
+          "https://www.elsevier.support/sciencedirect/answer/how-do-i-set-up-an-rss-feed",
+          "https://www.elsevier.support/sciencedirect/answer/how-do-i-set-up-and-manage-my-alerts",
+          "https://www.elsevier.support/sciencedirect/answer/whats-the-difference-between-a-sciencedirect-alert-and-rss-feed"
+        ]
+      },
+      {
+        "kind": "공식 API",
+        "result": "공개 API 명세는 저널 메타데이터, 논문 검색/조회, 권한 등이다. 특집호 모집/제출 마감 endpoint는 확인하지 못했다. ScienceDirect API에는 검증된 이용 자격 또는 승인된 연동이 필요하며 API key만 발급받아도 해결된다고 말할 수 없다.",
+        "references": [
+          "https://dev.elsevier.com/sd_api_spec.html",
+          "https://dev.elsevier.com/sd_apis.html",
+          "https://dev.elsevier.com/api_key_settings.html"
+        ]
+      },
+      {
+        "kind": "CFP PDF 또는 편집자/학회 공식 재게시",
+        "result": "공식 홈페이지에서 연결된 개별 CFP PDF나 편집자 공지를 확인할 수 있는 경우에만 건별 보조 출처가 될 수 있다. 이번 조사에서 두 저널 전체의 새 모집 공고를 계속 발견할 수 있는 현재 공개 PDF/JSON 대체 목록은 검증하지 못했다. IFIP Networking 2026 공식 홈페이지는 Computer Communications 특집호 선별 추천을 언급하지만 해당 페이지에 특집호 마감 및 WLAN 특화 범위를 입증하는 내용은 없으므로 그것만으로 새 SI를 등록할 수 없다.",
+        "reference": "https://networking.ifip.org/2026/"
+      }
+    ],
+    "officialRestriction": {
+      "url": "https://www.elsevier.support/sciencedirect/answer/why-am-i-getting-an-error-message-indicating-that-my-ip-address-has-been-blocked",
+      "legacyUrl": "https://service.elsevier.com/app/answers/detail/a_id/10117/supporthub/sciencedirect/",
+      "updatedOn": "2026-10-15",
+      "finding": "공식 지원 문서는 해당 화면을 IP 차단으로 설명한다. ScienceDirect 웹사이트의 프로그램 접근은 허용되지 않으며 API 이용을 안내한다. 일반 사용자의 지속되는 오류는 지원팀에 문의할 수 있다고 설명한다."
+    },
+    "implementationOptions": [
+      "승인된 CFP feed/API가 마련될 때까지 명시적인 manual-review 또는 documented-offline 수집 정책을 둘 수 있다. 이를 성공/0건으로 위장하지 말고 자동 수집 제한과 수동 확인일을 별도 표시한다.",
+      "기존에 실제 검증한 유효 공고는 verifiedAt을 유지하며 만료 규칙만 계속 적용한다. 미확인 새 공고나 연장 마감은 추정하지 않는다.",
+      "자동화가 필요하면 출판사 지원에 이 두 저널의 공개 CFP 데이터 사용과 허용된 기계 판독 인터페이스 제공 여부를 확인해야 한다. 이 감사에서는 메시지를 발송하거나 인증 정보를 요청하지 않았다.",
+      "일반 Chromium도 실패했으므로 headless 브라우저 fallback을 새로 넣는 개선은 근거가 없다. User-Agent 변경, 프록시, CAPTCHA 우회, 사용자 쿠키 이식은 제안하지 않는다."
+    ],
+    "limits": [
+      "사용자의 브라우저가 열리는 것과 GitHub/자동 수집이 허용되고 동작하는 것은 별개다.",
+      "공식 API가 있다는 사실은 CFP 데이터가 제공된다는 증거가 아니다.",
+      "RSS/기사 검색 결과를 모집 중인 특집호 공고로 대체하면 안 된다."
+    ]
+  },
+  "globecom": {
+    "badNewsLink": {
+      "homepageLabel": "IEEE GLOBECOM 2026 Call for Papers Announced",
+      "url": "https://globecom2026.ieee-globecom.org/node/4411",
+      "redirects": [
+        "http://globecom2026.ieee-globecom.org/call-papers-and-proposals",
+        "https://globecom2026.ieee-globecom.org/call-papers-and-proposals"
+      ],
+      "finalStatus": 403
+    },
+    "verifiedOfficialAlternative": {
+      "homepage": "https://globecom2026.ieee-globecom.org/",
+      "homepageStatus": 200,
+      "menuLabel": "Call for Symposium Papers",
+      "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
+      "status": 200,
+      "authorsHub": "https://globecom2026.ieee-globecom.org/authors",
+      "deadline": {
+        "date": "2026-05-03",
+        "label": "Deadline for Paper Submission",
+        "qualification": "Firm Deadline",
+        "expired": true
+      },
+      "linkedCfpPdf": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2026-03/gc-2026-cfp-final-r1.pdf",
+      "pdfValidation": "정식 HTML에 공개 연결된 URL을 확인했다. 이번 감사에서는 PDF 본문을 재다운로드하거나 재검증하지 않았다."
+    },
+    "identityCaveat": "node/4411의 실제 리다이렉트 목적지는 call-papers-and-proposals이며 authors/call-symposium-papers가 아니다. 두 URL이 동일 문서의 alias라고 입증한 것은 아니다. 홈페이지가 직접 연결하고 동일 행사의 본 논문 CFP/마감을 제공하는 정식 대체 경로를 확인했다.",
+    "recommendations": [
+      "홈페이지의 Authors/Important Dates/정식 CFP 메뉴를 뉴스 노드보다 우선 탐색한다.",
+      "충분히 확인된 본 논문 CFP와 별도로 실패한 보조 뉴스 링크의 실제403을 보존한다. 실패 페이지 자체를 ok로 바꾸지 않는다.",
+      "출처 전체 상태는 사용자가 요청한 본 논문 일정의 검증 범위와 별도로 산정할 수 있다. 워크숍/특수 세션이 범위에서 제외됐으면 탐색 큐에 넣기 전에 제외하여 불필요한 scan-limit를 줄인다.",
+      "30페이지 탐색 제한은 HTTP 접근 차단과 다른 원인이므로 메시지와 진단을 분리한다."
+    ]
+  },
+  "documentation": [
+    {
+      "url": "https://www.elsevier.com/en-gb/publishing/publish-in-a-journal/journal-selection/special-issues",
+      "finding": "공식 특집호 안내는 마감을 저널 CFP 및 ScienceDirect 통합 CFP 목록에서 확인하도록 안내한다. Journal Insights는 지표/색인 정보 안내다."
+    },
+    {
+      "url": "https://dev.elsevier.com/sd_api_spec.html",
+      "finding": "ScienceDirect API의 공개 목적은 논문/저널 메타데이터·검색·조회·권한 등이며 CFP 마감 API는 나열되지 않는다."
+    },
+    {
+      "url": "https://dev.elsevier.com/sd_apis.html",
+      "finding": "ScienceDirect API 이용 자격은 별도 확인/승인이 필요하다."
+    },
+    {
+      "url": "https://www.elsevier.support/sciencedirect/answer/how-do-i-set-up-an-rss-feed",
+      "finding": "RSS의 문서화된 범위는 새로 발표된 저널/책 시리즈 콘텐츠다."
+    },
+    {
+      "url": "https://www.elsevier.support/sciencedirect/answer/how-do-i-set-up-and-manage-my-alerts",
+      "finding": "권호 알림은 발행 후 제공되며 CFP/특집호 모집은 Calls for papers 페이지에서 확인하도록 구분한다."
+    }
+  ],
+  "probes": {
+    "checkedAt": "2026-12-06T14:07:21.971Z",
+    "http": [
+      {
+        "name": "Computer Networks CFP",
+        "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Communications CFP",
+        "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Networks legacy CFP",
+        "url": "https://www.journals.elsevier.com/computer-networks/call-for-papers",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.journals.elsevier.com/computer-networks/call-for-papers",
+            "status": 301
+          },
+          {
+            "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Communications legacy CFP",
+        "url": "https://www.journals.elsevier.com/computer-communications/call-for-papers",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.journals.elsevier.com/computer-communications/call-for-papers",
+            "status": 301
+          },
+          {
+            "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Networks locate",
+        "url": "https://www.elsevier.com/locate/comnet",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/science/journal/13891286",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.elsevier.com/locate/comnet",
+            "status": 307
+          },
+          {
+            "url": "https://www.sciencedirect.com/science/journal/13891286",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Communications locate",
+        "url": "https://www.elsevier.com/locate/comcom",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/science/journal/01403664",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.elsevier.com/locate/comcom",
+            "status": 307
+          },
+          {
+            "url": "https://www.sciencedirect.com/science/journal/01403664",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Computer Networks insights",
+        "url": "https://www.sciencedirect.com/journal/computer-networks/about/insights",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-networks/about/insights",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.sciencedirect.com/journal/computer-networks/about/insights",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "Official subject CFP index",
+        "url": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+        "status": 403,
+        "title": "ScienceDirect",
+        "bytes": 832979,
+        "restriction": "CPE00001",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-networks-and-communications",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "GLOBECOM broken news alias",
+        "url": "https://globecom2026.ieee-globecom.org/node/4411",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://globecom2026.ieee-globecom.org/call-papers-and-proposals",
+        "status": 403,
+        "title": "Access denied | IEEE Global Communications Conference (GLOBECOM) 2026 | IEEE GLOBECOM 2026",
+        "bytes": 35270,
+        "restriction": "Access denied",
+        "hasCFPTerms": false,
+        "chain": [
+          {
+            "url": "https://globecom2026.ieee-globecom.org/node/4411",
+            "status": 301
+          },
+          {
+            "url": "http://globecom2026.ieee-globecom.org/call-papers-and-proposals",
+            "status": 302
+          },
+          {
+            "url": "https://globecom2026.ieee-globecom.org/call-papers-and-proposals",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "name": "GLOBECOM canonical symposium CFP",
+        "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
+        "mode": "identified-collector-http",
+        "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
+        "status": 200,
+        "title": "Call for Symposium Papers | IEEE Global Communications Conference (GLOBECOM) 2026 | IEEE GLOBECOM 2026",
+        "bytes": 67387,
+        "restriction": null,
+        "hasCFPTerms": true,
+        "deadlineSnippets": [
+          "                                                 Instructions For Final Camera-Ready Manusc",
+          "                                                 Submission Guidelines",
+          "             Deadline for Paper Submission ",
+          "             Firm Deadline! ",
+          "v class=\"field field--name-field-heading field__item\">Final Paper Upload and Registration Deadline (NEW) ",
+          "wnloads/2026-03/gc-2026-cfp-final-r1.pdf\" class=\"button btn-primary\">Download the Call of Submission "
+        ],
+        "feedLinks": [],
+        "chain": [
+          {
+            "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
+            "status": 200
+          }
+        ]
+      }
+    ],
+    "browser": [
+      {
+        "name": "Computer Networks CFP",
+        "url": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "mode": "ordinary-chromium-default-headers",
+        "status": 403,
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-networks/about/call-for-papers",
+        "title": "ScienceDirect",
+        "restriction": "CPE00001",
+        "bodyChars": 751,
+        "hasCFP": false,
+        "stopReason": "Access restriction observed; no further attempts"
+      },
+      {
+        "name": "Computer Communications CFP",
+        "url": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+        "mode": "ordinary-chromium-default-headers",
+        "status": 403,
+        "finalUrl": "https://www.sciencedirect.com/journal/computer-communications/about/call-for-papers",
+        "title": "ScienceDirect",
+        "restriction": "CPE00001",
+        "bodyChars": 751,
+        "hasCFP": false,
+        "stopReason": "Access restriction observed; no further attempts"
+      }
+    ]
+  }
+}

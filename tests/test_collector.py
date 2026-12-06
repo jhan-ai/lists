@@ -391,6 +391,15 @@ class OfficialNavigation(unittest.TestCase):
         self.assertNotIn('https://www.usenix.org/conference/nsdi26/call-for-papers', fetcher.called)
         self.assertEqual(c.cfp_links('<a href="/user/login?destination=conference/nsdi27/call-for-papers">Sign In</a>', url), [])
 
+    def test_excluded_workshop_and_special_session_cfps_are_not_requested(self):
+        url = 'https://example.org/'
+        fetcher = FakeFetcher({url: self.page('<p>Paper Submission: 1 January 2027</p><nav><a href="/call-papers">Call for Papers</a><a href="/call-workshop-papers">Workshop Papers</a><a href="/call-special-sessions">Special Sessions</a></nav>'),
+                               url + 'call-papers': self.page('<p>Paper Submission: 1 January 2027</p>')})
+        fetcher.conference_cfp_exclusions = ['workshop', 'special-session']
+        _, checks = c.enrich_event({'url': url, 'startDate': '2027-05-01'}, fetcher)
+        self.assertEqual(fetcher.called, [url, url + 'call-papers'])
+        self.assertTrue(all(check['status'] == 'ok' for check in checks))
+
     def test_original_navigation_and_two_level_authors_hub_are_followed(self):
         home = "https://example.org/"
         pages = {home: self.page("<nav><a href='/authors'>Authors</a></nav>"),
@@ -619,6 +628,59 @@ class OfficialNavigation(unittest.TestCase):
         self.assertEqual(result[0]["label"], "Poster / Demo")
 
 
+class JournalSources(unittest.TestCase):
+    def test_generic_pdf_link_uses_card_or_explicit_pdf_issue_heading(self):
+        source = {'name': 'IEEE TVT', 'journal': 'IEEE Transactions on Vehicular Technology', 'publisher': 'IEEE',
+                  'url': 'https://example.org/cfp', 'kind': 'linked-cfp', 'candidatePathPattern': r'/files/.*\.pdf$'}
+        html = '<article><h3>Special Issue on Wireless Mobility</h3><a href="/files/cfp.pdf">Download PDF</a><p>Deadline: 15 January 2027</p></article>'
+        candidates, _ = c.issue_candidates(html, source, NOW)
+        self.assertEqual(candidates[0]['title'], 'Special Issue on Wireless Mobility')
+        body = c.pdf_html('IEEE Transactions on Vehicular Technology\nSpecial Issue on Wireless LAN Mobility\nScope\nIEEE 802.11 networks.\nImportant Dates\nManuscript Submission Deadline: 15 January 2027')
+        issue = c.parse_issue(body, {'url': 'https://example.org/files/cfp.pdf', 'title': 'CFP'}, source, NOW)
+        self.assertEqual(issue['title'], 'Special Issue on Wireless LAN Mobility')
+        missing = c.pdf_html('IEEE Transactions on Vehicular Technology\nScope\nIEEE 802.11 networks.\nImportant Dates\nManuscript Submission Deadline: 15 January 2027')
+        self.assertIsNone(c.parse_issue(missing, {'url': 'https://example.org/files/cfp.pdf', 'title': 'Download PDF'}, source, NOW))
+
+    def test_linked_open_pdf_is_filtered_by_wlan_scope_and_extension(self):
+        url = 'https://example.org/cfp'
+        pdf = 'https://example.org/files/open.pdf?download=1'
+        source = {'name': 'IEEE TVT', 'journal': 'IEEE Transactions on Vehicular Technology', 'publisher': 'IEEE',
+                  'url': url, 'kind': 'linked-cfp', 'section': 'Open Call for Papers', 'candidatePathPattern': r'/files/.*\.pdf$', 'mandatory': True}
+        listing = '<h2>Open Call for Papers</h2><article><h3><a href="/files/open.pdf?download=1">Special Issue on Wireless Mobility</a></h3><p>Deadline: 15 January 2027</p></article><h2>Past Special Sections</h2><article><h3><a href="/files/past.pdf">Old WLAN Issue</a></h3><p>Deadline: 1 February 2027</p></article>'
+        detail = c.pdf_html('Special Issue on Wireless Mobility\nScope\nThis issue covers IEEE 802.11 and wireless LAN mobility.\nImportant Dates\nManuscript Submission Deadline: 1 November 2026\nFinal Manuscripts Due: 1 March 2027\nGuest Editors\nAn editor biography.')
+        fetcher = FakeFetcher({url: listing, pdf: detail})
+        issues, report, _ = c.collect_journal(source, fetcher)
+        self.assertEqual(len(issues), 1)
+        self.assertEqual(issues[0]['deadline'], '2027-01-15')
+        self.assertEqual(issues[0]['deadlineSourceUrl'], url)
+        self.assertIn('IEEE 802.11', issues[0]['matchedKeywords'])
+        self.assertNotIn('https://example.org/files/past.pdf', fetcher.called)
+        self.assertEqual((report['status'], report['sourceType'], report['mandatory']), ('ok', 'journal', True))
+
+    def test_closed_tce_home_extension_does_not_follow_old_pdfs(self):
+        source = {'name': 'IEEE TCE', 'journal': 'IEEE Transactions on Consumer Electronics', 'publisher': 'IEEE',
+                  'url': 'https://example.org/tce', 'kind': 'linked-cfp', 'candidatePathPattern': r'/Approved_CFP/.*\.pdf$'}
+        html = '<p><a href="/Approved_CFP/one.pdf">Special Section: Consumer Networks</a> ends on <span style="text-decoration: line-through;">January 31, 2027</span> November 15, 2026</p><a href="/guidelines/template.pdf">Special Section Template</a>'
+        fetcher = FakeFetcher({source['url']: html})
+        issues, report, closed = c.collect_journal(source, fetcher)
+        self.assertEqual(issues, [])
+        self.assertEqual(closed, ['example.org/Approved_CFP/one.pdf'])
+        self.assertEqual(fetcher.called, [source['url']])
+        self.assertEqual(report['status'], 'ok')
+
+    def test_pdf_editor_biography_is_not_a_wlan_scope_match(self):
+        source = {'journal': 'IEEE TVT', 'publisher': 'IEEE'}
+        body = c.pdf_html('Special Issue on Underwater Vehicles\nScope\nThis issue concerns underwater edge intelligence.\nGuest Editors\nThe editor also studies Wi-Fi and WLAN.\nImportant Dates\nManuscript Submission Deadline: 15 December 2026')
+        issue = c.parse_issue(body, {'url': 'https://example.org/underwater.pdf', 'title': 'Underwater Vehicles'}, source, NOW)
+        self.assertIsNone(issue)
+
+    def test_direct_cfp_uses_special_issue_title_and_original_submission(self):
+        html = '<h1>IEEE Transactions on Networking Call for Papers</h1><h2>Special Issue on Wi-Fi Networks</h2><h3>Important Dates</h3><p>Paper Submission: 15 January 2027</p><p>Final Manuscripts Due: 15 May 2027</p><h3>Scope</h3><p>IEEE 802.11 networks.</p><h3>Guest Editors</h3>'
+        issue = c.parse_issue(html, {'url': 'https://example.org/cfp'}, {'kind': 'direct-cfp', 'journal': 'IEEE TNET', 'publisher': 'IEEE'}, NOW)
+        self.assertEqual(issue['title'], 'Special Issue on Wi-Fi Networks')
+        self.assertEqual(issue['deadline'], '2027-01-15')
+
+
 class Exclusions(unittest.TestCase):
     def setUp(self):
         self.policy = json.loads((SCRIPT.parents[1] / 'config' / 'sources.json').read_text(encoding='utf-8'))['exclusions']
@@ -631,6 +693,36 @@ class Exclusions(unittest.TestCase):
         self.assertTrue(c.exclusion_reason({'url': 'https://www.mdpi.com/journal/new/special_issues/x'}, self.policy))
         self.assertFalse(c.exclusion_reason({'acronym': 'IEEE ICMLCN 2027'}, self.policy))
         self.assertFalse(c.exclusion_reason({'acronym': 'IEEE APWCS 2027'}, self.policy))
+
+    def test_new_series_and_journal_are_precise_without_blocking_nsdi_or_ieee(self):
+        for record in ({'url': 'https://www.usenix.org/conference/osdi28'}, {'url': 'https://www.usenix.org/conference/usenixsecurity28'},
+                       {'name': 'USENIX Security 2028'}, {'name': 'IEEE SmartGridComm 2028'},
+                       {'url': 'https://www.comsoc.org/conferences-events/ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2028'},
+                       {'journal': 'IEEE Open Journal of the Communications Society'}, {'name': 'IEEE OJ-COMS · New Wi-Fi special issue'},
+                       {'url': 'https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/new?x=1#scope'}):
+            self.assertTrue(c.exclusion_reason(record, self.policy), record)
+        for record in ({'url': 'https://www.usenix.org/conference/nsdi28'}, {'name': 'USENIX NSDI 2028'},
+                       {'publisher': 'IEEE', 'journal': 'IEEE Journal on Selected Areas in Communications'},
+                       {'journal': 'IEEE Transactions on Network Science and Engineering'},
+                       {'title': 'A comparison with IEEE OJ-COMS', 'journal': 'IEEE Network'},
+                       {'url': 'https://www.comsoc.org/publications/journals/ieee-ojcoms-other/cfp'},
+                       {'url': 'https://www.comsoc.org.evil.test/publications/journals/ieee-ojcoms/cfp'}):
+            self.assertFalse(c.exclusion_reason(record, self.policy), record)
+
+    def test_removed_journal_cannot_reappear_from_stored_records_or_diagnostics(self):
+        url = 'https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/new'
+        issue = {'id': 'ojcoms', 'journal': 'IEEE Open Journal of the Communications Society', 'publisher': 'IEEE', 'url': url, 'deadline': '2027-12-31'}
+        snapshot = {'specialIssues': [issue], 'sources': [{'name': 'IEEE OJ-COMS', 'url': url, 'status': 'blocked', 'pages': []}], 'closedIssueUrls': [c.canonical(url)]}
+        self.assertEqual(c.merge_records(snapshot, snapshot, [issue], 'specialIssues', NOW, exclusions=self.policy), [])
+        filtered = c.filtered_catalog(snapshot, self.policy, NOW)
+        self.assertEqual((filtered['specialIssues'], filtered['sources'], filtered['closedIssueUrls']), ([], [], []))
+        config = {'exclusions': self.policy, 'conferenceDirectories': [], 'conferenceSeries': [],
+                  'journalDirectories': [{'name': 'IEEE OJ-COMS', 'journal': issue['journal'], 'publisher': 'IEEE', 'kind': 'comsoc', 'url': url}]}
+        fetcher = FakeFetcher({}); fetcher.requests = 0
+        with tempfile.TemporaryDirectory() as directory, patch.object(c, 'ROOT', Path(directory)), patch.object(c, 'Fetcher', return_value=fetcher), patch.object(c, 'read_json', side_effect=lambda path: config if path.name == 'sources.json' else snapshot):
+            result = c.run(NOW, output=Path(directory) / 'audit.json')
+        self.assertEqual(fetcher.called, [])
+        self.assertEqual(result['specialIssues'], [])
 
     def test_excluded_directory_cards_never_request_detail_and_pagination_continues(self):
         url = 'https://www.comsoc.org/conferences-events/search'

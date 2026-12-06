@@ -101,6 +101,16 @@ def exclusion_reason(record, exclusions=None):
         domain = host(url if "://" in url else "https://" + url)
         if any(domain == blocked or domain.endswith("." + blocked) for blocked in exclusions.get("domains", [])):
             return "domain"
+    journal_identity = lambda value: re.sub(r"[^a-z0-9]", "", clean(value).casefold())
+    identities = {journal_identity(clean(record.get(field)).split("·", 1)[0]) for field in ("journal", "name")} - {""}
+    for journal in exclusions.get("journals", []):
+        names = {journal_identity(value) for value in [journal["name"], *journal.get("aliases", [])]}
+        if identities & names:
+            return journal["name"]
+        for prefix in journal.get("urlPrefixes", []):
+            prefix = canonical(prefix)
+            if any(canonical(url) == prefix or canonical(url).startswith(prefix + "/") for url in urls):
+                return journal["name"]
     text = " ".join(clean(record.get(key)) for key in ("id", "acronym", "name", "title", "url", "sourceUrl", "finalUrl"))
     normalized = " ".join(word for word in re.findall(r"[a-z0-9]+", text.casefold()) if word not in {"on", "of", "and", "the"})
     for conference in exclusions.get("conferences", []):
@@ -209,7 +219,7 @@ def matches_wlan(text):
 
 def soup_for(html):
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup.select("script:not([type='application/ld+json']), style, nav, footer, del, s"):
+    for tag in soup.select("script:not([type='application/ld+json']), style, nav, footer, del, s, strike, [style*='line-through']"):
         tag.decompose()
     for aside in soup.find_all("aside"):
         description = " ".join([aside.get("id", ""), " ".join(aside.get("class", [])), aside.get("aria-labelledby", ""), aside.get_text(" ", strip=True)])
@@ -551,6 +561,49 @@ def conference_links(html, url, exclusions=None):
 def issue_candidates(html, source, now):
     soup = soup_for(html)
     result, closed = [], []
+    if source["kind"] == "direct-cfp":
+        heading = soup.find(["h2", "h1"])
+        return [{"url": source["url"], "title": clean(heading.get_text(" ", strip=True)) if heading else source["journal"]}], []
+    if source["kind"] == "linked-cfp":
+        body = soup  # A listing can contain several ARTICLE cards under one section.
+        section = source.get("section")
+        if section and not any(clean(h.get_text(" ", strip=True)).casefold() == section.casefold() for h in body.find_all("h2")):
+            raise ValueError("Expected official CFP section was not found; source layout may have changed")
+        for a in body.select("a[href]"):
+            url = urljoin(source["url"], a["href"])
+            if host(url) != host(source["url"]) or not re.search(source["candidatePathPattern"], urlparse(url).path, re.I):
+                continue
+            heading = a.find_previous("h2")
+            if section and (not heading or clean(heading.get_text(" ", strip=True)).casefold() != section.casefold()):
+                continue
+            candidate = {"url": url, "title": clean(a.get_text(" ", strip=True))}
+            if not descriptive_issue_title(candidate["title"], source):
+                for card in a.parents:
+                    if len(clean(card.get_text(" ", strip=True))) > 1400:
+                        break
+                    title = next((clean(h.get_text(" ", strip=True)) for h in card.find_all(["h3", "h4"])
+                                  if descriptive_issue_title(h.get_text(" ", strip=True), source)), None)
+                    if title:
+                        candidate["title"] = title
+                        break
+            # The row/card may announce an extension newer than its linked PDF.
+            for parent in a.parents:
+                if getattr(parent, "name", None) not in {"p", "li", "div", "article"}:
+                    continue
+                text = clean(parent.get_text(" ", strip=True))
+                if len(text) > 1400:
+                    break
+                dates = parse_dates(text)
+                pdf_links = [link for link in parent.select('a[href]') if urlparse(link['href']).path.lower().endswith('.pdf')]
+                if dates and re.search(r"deadline|ends? on", text, re.I) and len(pdf_links) == 1:
+                    candidate["deadline"] = dates[-1]
+                    candidate["deadlineSourceUrl"] = source["url"]
+                    break
+            if candidate.get("deadline") and not active_until(candidate["deadline"], now):
+                closed.append(canonical(url))
+            else:
+                result.append(candidate)
+        return list({canonical(item["url"]): item for item in result}.values()), closed
     if source["kind"] == "comsoc":
         tables = soup.find_all("table")
         if not tables:
@@ -585,13 +638,16 @@ def issue_candidates(html, source, now):
 def issue_scope(soup):
     body = body_for(soup)
     # Only scope/introduction text, not related articles, editor biographies, nav.
-    for heading in body.find_all(re.compile(r"^h[1-6]$")):
-        if re.search(r"^(?:scope|special issue information|about this collection|collection overview)$", clean(heading.get_text()), re.I):
+    for heading in body.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p"]):
+        if re.search(r"^(?:scope|aims and scope|topics of interest|introduction|special issue information|about this collection|collection overview)[:\s]*$", clean(heading.get_text()), re.I):
             parts = []
             for node in heading.next_siblings:
                 if getattr(node, "name", None) and re.fullmatch(r"h[1-6]", node.name):
                     break
-                parts.append(node.get_text(" ", strip=True) if hasattr(node, "get_text") else str(node))
+                text = node.get_text(" ", strip=True) if hasattr(node, "get_text") else str(node)
+                if re.fullmatch(r"(?:guest editors?|important dates|submission guidelines|submission information|manuscript submission)[:\s]*", clean(text), re.I):
+                    break
+                parts.append(text)
             if clean(" ".join(parts)):
                 return clean(" ".join(parts))
     text = clean(body.get_text(" ", strip=True))
@@ -599,10 +655,27 @@ def issue_scope(soup):
     return text[:16000]
 
 
+def descriptive_issue_title(value, source):
+    title = clean(value).casefold().strip(" :.-")
+    if not title or title in {clean(source.get(key)).casefold() for key in ("name", "journal")}:
+        return False
+    return not re.fullmatch(r"(?:(?:download|view|read|open)\s+)?(?:cfp|pdf|call for papers|special issue|special section)(?:\s+(?:pdf|file|here))?", title, re.I)
+
+
 def parse_issue(html, candidate, source, now):
     soup = soup_for(html)
     heading = soup.find("h1")
+    if source.get("kind") == "direct-cfp":
+        heading = next((node for node in soup.find_all("h2") if re.search(r"special (?:issue|section)|collection", node.get_text(" ", strip=True), re.I)), heading)
     title = clean(heading.get_text(" ", strip=True)) if heading else candidate.get("title", "")
+    if not descriptive_issue_title(title, source):
+        title = candidate.get("title", "")
+        if not descriptive_issue_title(title, source) and urlparse(candidate["url"]).path.lower().endswith(".pdf"):
+            # Narrow fallback for an explicit PDF heading, never an invented title.
+            title = next((clean(p.get_text(" ", strip=True)) for p in soup.find_all("p")[:16]
+                          if re.search(r"\bSpecial (?:Issue|Section)\s+(?:on\s+|[:–-]\s*)\S", p.get_text(" ", strip=True), re.I)), "")
+        if not descriptive_issue_title(title, source):
+            return None
     title = re.sub(r"^(?:Special Issue\s*[-:|]\s*)", "", title, flags=re.I)
     scope = issue_scope(soup)
     matched = matches_wlan(title + " " + scope)
@@ -617,7 +690,8 @@ def parse_issue(html, candidate, source, now):
     return {"id": "si-" + hashlib.sha256(canonical(candidate["url"]).encode()).hexdigest()[:14],
             "title": title, "journal": source["journal"], "publisher": source["publisher"],
             "deadline": deadline, "url": candidate["url"], "sourceUrl": candidate["url"],
-            "topics": ["Wireless LAN"], "matchedKeywords": matched, "verifiedAt": stamp(now)}
+            "topics": ["Wireless LAN"], "matchedKeywords": matched, "verifiedAt": stamp(now),
+            **({"deadlineSourceUrl": candidate["deadlineSourceUrl"]} if candidate.get("deadlineSourceUrl") else {})}
 
 
 class Fetcher:
@@ -734,6 +808,7 @@ def source_report(source, now, count=0, errors=None, pages=None):
     messages = [page.get("message", page["status"]) for page in bad]
     return {"name": source["name"], "url": selected["finalUrl"] if selected else source["url"], "status": status,
             **({"mandatory": True} if source.get("mandatory") else {}),
+            **({"sourceType": "journal"} if source.get("sourceType") == "journal" or source.get("journal") else {}),
             "checkedAt": stamp(now), "recordsFound": count, "pages": pages,
             **({"message": "; ".join(messages)[:1000]} if messages else {})}
 
@@ -760,7 +835,9 @@ def cfp_links(html, origin):
             continue
         if not external_workshop and not re.search(r"important.?dates|call.?for|/call-[a-z0-9-]+|call.?papers|call.?symposium|call.?workshop|technical.?papers|work.in.progress|recent.results|late.breaking|/authors/?$|\bworkshops?\b|\bcfp\b", text, re.I):
             continue
-        if external_workshop or re.search(r"workshop", text, re.I):
+        if re.search(r"special[\s_/-]*sessions?", text, re.I):
+            family = "special-session"
+        elif external_workshop or re.search(r"workshop", text, re.I):
             family = "workshop"
         elif re.search(r"tutorial", text, re.I):
             family = "tutorial"
@@ -800,6 +877,7 @@ def enrich_event(event, fetcher):
                  for link in event.get("cfpUrls", []) if official_link(link, url))
     seen, successful_families, attempted_families = set(), set(), {}
     common_workshop_dates = {}
+    excluded_families = set(getattr(fetcher, "conference_cfp_exclusions", []))
     home_has_cfp = False
     def wrong_edition(target):
         match = re.search(r"/(?:mobicom|mobihoc|co-next)/(20\d{2})/", target, re.I)
@@ -813,7 +891,7 @@ def enrich_event(event, fetcher):
     while queue and len(seen) < 30:
         item = queue.pop(0)
         target = item["url"]
-        if canonical(target) in seen or wrong_edition(target) or exclusion_reason({"url": target}, getattr(fetcher, "exclusions", {})):
+        if item["family"] in excluded_families or canonical(target) in seen or wrong_edition(target) or exclusion_reason({"url": target}, getattr(fetcher, "exclusions", {})):
             continue
         # Prefer real navigation over duplicate stale announcement aliases.
         if (item["depth"] == 1 and not item["navigation"]
@@ -860,7 +938,7 @@ def enrich_event(event, fetcher):
                 deadlines.extend(parsed)
                 refreshed_sources.append(final_url)
                 successful_families.add(item["family"])
-            next_links = cfp_links(html, final_url) if item["depth"] < 2 else []
+            next_links = [link for link in cfp_links(html, final_url) if link["family"] not in excluded_families] if item["depth"] < 2 else []
             if parsed or shared_message or item["depth"] == 0 or next_links:
                 status = "ok"
             elif waiting:
@@ -1129,7 +1207,7 @@ def collect_journal(source, fetcher):
                     record = parse_issue(detail, item, source, fetcher.now)
                     matched = matches_wlan(issue_scope(soup_for(detail)))
                     if not record and matched:
-                        raise ValueError("WLAN scope matched, but no initial manuscript submission deadline could be extracted")
+                        raise ValueError("WLAN scope matched, but an issue title and initial manuscript deadline could not both be verified")
                     pages.append(page_check(item["url"], fetcher, count=int(bool(record))))
                     if record:
                         if active_until(record["deadline"], fetcher.now):
@@ -1260,6 +1338,7 @@ def run(now, offline=False, max_requests=600, output=None):
     closed_this_run = set()
     fetcher = Fetcher(now, max_requests)
     fetcher.exclusions = exclusions
+    fetcher.conference_cfp_exclusions = config.get("conferenceCfpExclusions", [])
     fetcher.known_events = {canonical(item["url"]): item for item in [*seed.get("conferences", []), *previous.get("conferences", [])]}
     if not offline:
         with ThreadPoolExecutor(max_workers=5) as pool:
