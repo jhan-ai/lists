@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T15:02:28.344332Z",
+  "generatedAt": "2026-12-12T14:46:25.712582Z",
   "exclusions": {
     "publishers": [
       "MDPI"
@@ -88,84 +88,8 @@
     ]
   },
   "lastSuccessfulUpdate": null,
-  "lastPartialUpdate": "2026-12-11T15:02:28.344332Z",
+  "lastPartialUpdate": "2026-12-12T14:46:25.712582Z",
   "conferences": [
-    {
-      "id": "globecom-2026",
-      "acronym": "IEEE GLOBECOM 2026",
-      "name": "IEEE Global Communications Conference 2026",
-      "location": "Macau, China",
-      "startDate": "2026-12-07",
-      "endDate": "2026-12-11",
-      "url": "https://globecom2026.ieee-globecom.org/",
-      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2026",
-      "deadlines": [
-        {
-          "label": "Workshop proposal",
-          "date": "2026-03-01",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/"
-        },
-        {
-          "label": "Paper submission",
-          "date": "2026-05-03",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/"
-        },
-        {
-          "label": "Workshop paper",
-          "date": "2026-08-19",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors/call-workshop-papers"
-        },
-        {
-          "label": "Poster / Demo",
-          "date": "2026-10-30",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/authors"
-        },
-        {
-          "label": "Proposal",
-          "date": "2026-10-30",
-          "sourceUrl": "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals"
-        }
-      ],
-      "topics": [
-        "Communications"
-      ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
-      "note": "개최 일정은 공식 ComSoc 공지에서 확인했습니다. 제출 마감의 최신 공식 근거를 확보하지 못했습니다.",
-      "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
-      "stale": false,
-      "refreshedDeadlineSources": [
-        "https://globecom2026.ieee-globecom.org/",
-        "https://globecom2026.ieee-globecom.org/authors",
-        "https://globecom2026.ieee-globecom.org/authors/call-industry-panel-proposals",
-        "https://globecom2026.ieee-globecom.org/authors/call-research-collaboration-pitch-proposals",
-        "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-        "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
-        "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
-        "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-theory.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cqrm.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_gcsns.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_iotsn.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_mobile-and-wireless-networks.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ngni.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ons.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_aerial-communications.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_bigdata.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_cloudcomputing.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ehealth.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_isc.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mbmc.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mlcn.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ngma.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_quantum-communications-and-information-technology.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_risse.pdf",
-        "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_satellite-and-space-communications.pdf"
-      ]
-    },
     {
       "id": "conf-commnet-2026",
       "acronym": "CommNet 2026",
@@ -190,10 +114,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "http://www.commnet-conf.org/"
       ]
@@ -237,9 +161,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://ants2026.ieee-ants.org/",
@@ -295,9 +219,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://ccnc2027.ieee-ccnc.org/",
@@ -328,9 +252,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://icoin.org/about_info"
       ],
@@ -365,8 +289,8 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -410,8 +334,8 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -458,9 +382,9 @@
         "Optimization",
         "Networking"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "note": "4월 19일 워크숍, 4월 20–23일 본 학회.",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://wiopt2027.github.io/",
@@ -506,9 +430,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://secon2027.ieee-secon.org/",
@@ -565,9 +489,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://noms2027.ieee-noms.org/",
@@ -623,9 +547,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://www.usenix.org/conference/nsdi27/call-for-papers",
         "https://www.usenix.org/sites/default/files/nsdi27_cfp_083126.pdf"
@@ -656,9 +580,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://vnc2027.ieee-vnc.org/",
@@ -705,9 +629,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://dyspan2027.ieee-dyspan.org/",
@@ -835,9 +759,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://infocom2027.ieee-infocom.org/",
@@ -850,11 +774,11 @@
       "id": "icc-2027",
       "acronym": "IEEE ICC 2027",
       "name": "IEEE International Conference on Communications 2027",
-      "location": "Washington, DC, USA",
+      "location": "Washington, District of Columbia, United States",
       "startDate": "2027-05-30",
       "endDate": "2027-06-03",
       "url": "https://icc2027.ieee-icc.org/",
-      "sourceUrl": "https://icc2027.ieee-icc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
       "deadlines": [
         {
           "label": "Paper submission",
@@ -885,9 +809,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://icc2027.ieee-icc.org/authors",
@@ -945,9 +869,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://iwqos2027.ieee-iwqos.org/",
         "https://iwqos2027.ieee-iwqos.org/authors",
@@ -989,9 +913,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://icmlcn2027.ieee-icmlcn.org/",
@@ -1042,9 +966,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "note": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다.",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -1105,8 +1029,8 @@
         "Information theory",
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://2027.ieee-isit.org/",
@@ -1136,9 +1060,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://icufn.org/",
         "https://icufn.org/cfp_cfp"
@@ -1165,9 +1089,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://wfiot2027.iot.ieee.org/",
@@ -1200,9 +1124,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://pimrc2027.ieee-pimrc.org/",
@@ -1251,9 +1175,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://events.vtsociety.org/vtc2027-fall/",
@@ -1296,10 +1220,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "note": "Winter round 제출 마감은 아직 TBD입니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://www.sigmobile.org/mobicom/2027/",
@@ -1348,12 +1272,12 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "tentative",
       "cfpUrls": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
@@ -1383,9 +1307,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-11T15:02:28.344332Z",
+      "deadlinesVerifiedAt": "2026-12-12T14:46:25.712582Z",
       "refreshedDeadlineSources": [
         "https://globecom2026.ieee-globecom.org/"
       ],
@@ -1407,7 +1331,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false
     },
     {
@@ -1425,7 +1349,7 @@
         "IEEE 802.11",
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다.",
       "stale": false
     },
@@ -1443,7 +1367,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "note": "공식 CFP가 Wi-Fi 7/8을 포함한 유무선 통합을 모집 범위로 명시합니다. 최초 논문 제출 마감은 2027년 3월 31일이며 시간대는 명시되지 않았습니다.",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "stale": false
@@ -1462,7 +1386,7 @@
       "matchedKeywords": [
         "IEEE 802.11"
       ],
-      "verifiedAt": "2026-12-11T15:02:28.344332Z",
+      "verifiedAt": "2026-12-12T14:46:25.712582Z",
       "stale": false
     }
   ],
@@ -1890,6 +1814,7 @@
     "conext|2026",
     "cscn|2026",
     "fnwf|2026",
+    "globecom|2026",
     "hk6gws|2026",
     "infocom|2026",
     "is2|2026",
@@ -1918,7 +1843,7 @@
       "url": "https://conferences.sigcomm.org/co-next/2027/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -1992,7 +1917,7 @@
       "url": "https://www.sigmobile.org/mobicom/2027/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -2037,7 +1962,7 @@
       "url": "https://www.sigmobile.org/mobihoc/2026/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2069,7 +1994,7 @@
       "status": "blocked",
       "sourceType": "journal",
       "journal": "Computer Communications",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2088,7 +2013,7 @@
       "status": "blocked",
       "sourceType": "journal",
       "journal": "Computer Networks",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2106,7 +2031,7 @@
       "url": "https://icoin.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -2147,7 +2072,7 @@
       "sourceType": "journal",
       "journal": "ICT Express",
       "discoveryNote": "KICS의 공식 ICT Express 논문모집 게시판과 첨부 CFP를 확인합니다.",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2328,7 +2253,7 @@
       "url": "https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2368,7 +2293,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Access",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2385,7 +2310,7 @@
       "url": "https://ccnc2027.ieee-ccnc.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -2467,7 +2392,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Communications Magazine",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -2539,8 +2464,8 @@
       "name": "IEEE Communications Society",
       "url": "https://www.comsoc.org/conferences-events/search",
       "status": "partial",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
-      "recordsFound": 17,
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
+      "recordsFound": 16,
       "pages": [
         {
           "url": "https://www.comsoc.org/conferences-events/search",
@@ -3412,223 +3337,6 @@
           "recordsFound": 1
         },
         {
-          "url": "https://globecom2026.ieee-globecom.org/",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 2
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 3
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-industry-panel-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-industry-panel-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-research-collaboration-pitch-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-research-collaboration-pitch-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/node/4411",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-papers-and-proposals",
-          "status": "blocked",
-          "optional": false,
-          "message": "HTTP 403"
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-theory.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-theory.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cqrm.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cqrm.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_gcsns.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_gcsns.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_iotsn.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_iotsn.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_mobile-and-wireless-networks.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_mobile-and-wireless-networks.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ngni.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ngni.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ons.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ons.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_aerial-communications.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_aerial-communications.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_bigdata.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_bigdata.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_cloudcomputing.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_cloudcomputing.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ehealth.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ehealth.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_isc.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_isc.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mbmc.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mbmc.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mlcn.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mlcn.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ngma.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ngma.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_quantum-communications-and-information-technology.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_quantum-communications-and-information-technology.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_risse.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_risse.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_satellite-and-space-communications.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_satellite-and-space-communications.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/",
-          "status": "unparsed",
-          "optional": false,
-          "message": "Additional linked CFPs remain beyond the 30-page event scan limit"
-        },
-        {
           "url": "https://www.comsoc.org/conferences-events/search?page=1",
           "finalUrl": "https://www.comsoc.org/conferences-events/search?page=1",
           "status": "ok",
@@ -3769,7 +3477,7 @@
           "recordsFound": 1
         }
       ],
-      "message": "Additional linked CFPs remain beyond the 30-page event scan limit; No submission dates could be extracted from this CFP page; HTTP 403; Additional linked CFPs remain beyond the 30-page event scan limit"
+      "message": "Additional linked CFPs remain beyond the 30-page event scan limit; No submission dates could be extracted from this CFP page"
     },
     {
       "name": "IEEE Communications Standards Magazine",
@@ -3777,7 +3485,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Communications Standards Magazine",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -3799,9 +3507,9 @@
     {
       "name": "IEEE GLOBECOM",
       "url": "https://globecom2026.ieee-globecom.org/",
-      "status": "partial",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
-      "recordsFound": 1,
+      "status": "ok",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
+      "recordsFound": 0,
       "pages": [
         {
           "url": "https://globecom2026.ieee-globecom.org/",
@@ -3809,223 +3517,6 @@
           "status": "ok",
           "optional": false,
           "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 2
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 3
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-industry-panel-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-industry-panel-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-research-collaboration-pitch-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-research-collaboration-pitch-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/authors/call-symposium-papers",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-demo-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-podium-pitch-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-industry-presentations-proposals",
-          "status": "ok",
-          "optional": true,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/node/4411",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/call-papers-and-proposals",
-          "status": "blocked",
-          "optional": false,
-          "message": "HTTP 403"
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ciss.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cognitive-radio-and-ai-enabled-networks_0.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-software-and-multimedia-symposium.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-theory.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_communication-theory.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cqrm.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_cqrm.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_gcsns.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_gcsns.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_iotsn.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_iotsn.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_mobile-and-wireless-networks.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_mobile-and-wireless-networks.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ngni.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ngni.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ons.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_ons.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_aerial-communications.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_aerial-communications.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_bigdata.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_bigdata.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_cloudcomputing.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_cloudcomputing.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ehealth.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ehealth.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_isc.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_isc.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mbmc.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mbmc.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mlcn.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_mlcn.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ngma.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_ngma.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_quantum-communications-and-information-technology.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_quantum-communications-and-information-technology.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_risse.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_risse.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_satellite-and-space-communications.pdf",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/sites/default/files/downloads/2025-12/gc-2026-symposium-cfp_sac_satellite-and-space-communications.pdf",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 1
-        },
-        {
-          "url": "https://globecom2026.ieee-globecom.org/",
-          "finalUrl": "https://globecom2026.ieee-globecom.org/",
-          "status": "unparsed",
-          "optional": false,
-          "message": "Additional linked CFPs remain beyond the 30-page event scan limit"
         },
         {
           "url": "https://globecom2027.ieee-globecom.org/",
@@ -4041,14 +3532,13 @@
           "optional": true,
           "message": "<urlopen error [Errno -2] Name or service not known>"
         }
-      ],
-      "message": "HTTP 403; Additional linked CFPs remain beyond the 30-page event scan limit"
+      ]
     },
     {
       "name": "IEEE ICC",
       "url": "https://icc2027.ieee-icc.org/",
       "status": "partial",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4297,7 +3787,7 @@
       "url": "https://icufn.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4327,7 +3817,7 @@
       "name": "IEEE INFOCOM",
       "url": "https://infocom2027.ieee-infocom.org/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4385,7 +3875,7 @@
       "name": "IEEE ISIT 2027",
       "url": "https://2027.ieee-isit.org/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4439,7 +3929,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Internet of Things Journal",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4563,7 +4053,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Journal on Selected Areas in Communications",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4588,7 +4078,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Network",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4639,7 +4129,7 @@
       "name": "IEEE PIMRC",
       "url": "https://pimrc2027.ieee-pimrc.org/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4714,7 +4204,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Aerospace and Electronic Systems",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4775,7 +4265,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Consumer Electronics",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4795,7 +4285,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Communications",
       "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4814,7 +4304,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Green Communications and Networking",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4834,7 +4324,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Mobile Computing",
       "discoveryNote": "공식 정규 투고 안내와 IEEE Computer Society 공통 CFP 목록에서 TMC 특집 링크를 확인합니다.",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4862,7 +4352,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Networking",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4888,7 +4378,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Network Science and Engineering",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4907,7 +4397,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Vehicular Technology",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4934,7 +4424,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Wireless Communications",
       "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -4951,7 +4441,7 @@
       "name": "IEEE VTC Fall",
       "url": "https://events.vtsociety.org/vtc2027-fall/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -4995,7 +4485,7 @@
       "name": "IEEE VTC Spring",
       "url": "https://events.vtsociety.org/vtc2027-spring/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5047,7 +4537,7 @@
       "url": "https://wcnc2027.ieee-wcnc.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5135,7 +4625,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Wireless Communications",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -5175,7 +4665,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "Journal of Communications and Networks",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -5199,7 +4689,7 @@
       "url": "https://www.usenix.org/conference/nsdi27",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5250,7 +4740,7 @@
       "name": "WiOpt 2027",
       "url": "https://wiopt2027.github.io/",
       "status": "ok",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -5275,7 +4765,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "npj Wireless Technology",
-      "checkedAt": "2026-12-11T15:02:28.344332Z",
+      "checkedAt": "2026-12-12T14:46:25.712582Z",
       "recordsFound": 2,
       "pages": [
         {
@@ -5450,14 +4940,14 @@
     }
   ],
   "stats": {
-    "conferences": 26,
+    "conferences": 25,
     "specialIssues": 4,
-    "sourcesOk": 34,
-    "sourcesFailed": 5,
-    "sourcesPartial": 3,
+    "sourcesOk": 35,
+    "sourcesFailed": 4,
+    "sourcesPartial": 2,
     "sourcesBlocked": 2,
     "sourcesUnannounced": 0,
-    "requests": 381
+    "requests": 340
   },
   "coverage": {
     "mode": "official-source-registry",
