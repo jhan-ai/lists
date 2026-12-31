@@ -1,10 +1,14 @@
-import {activeItems, selectItems, upcomingDeadlines, soonCount, expiryTime, nextExpiry, timezoneLabel, isExcludedItem, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
+import {activeItems, selectItems, upcomingDeadlines, soonCount, expiryTime, nextExpiry, timezoneLabel, isExcludedItem, q1AreaCounts, escapeHtml as e, safeUrl, formatDate} from './catalog.mjs';
 import {sourceStatus,sourceSummary,pageStatus} from './source-status.mjs';
+import {q1MetadataHTML,q1CoverageHTML,q1StoredNoticeHTML} from './q1.mjs';
 
 const $ = id => document.getElementById(id);
-const state = {catalog:null,view:'conferences',query:'',loadedAt:0,loading:false,error:null};
+const state = {catalog:null,view:'conferences',query:'',area:'all',loadedAt:0,loading:false,error:null};
+const views = ['conferences','specialIssues','q1Issues'];
+const viewHashes = {conferences:'#conferences',specialIssues:'#wlan',q1Issues:'#q1'};
 let expiryTimer;
 let renderedStatusCatalog;
+let renderedCoverageCatalog;
 const mapIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const calendarIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16M8 15h2M14 15h2"/></svg>';
 
@@ -55,12 +59,14 @@ function conferenceHTML(item, now) {
 }
 
 function issueHTML(item, now) {
-  return `<article class="issue-card"><div><div class="issue-journal">${e(item.journal || item.publisher || 'Journal Special Issue')}</div><h2 class="issue-title">${titleLink(item.url,item.title)}</h2><p class="issue-meta">${e(item.publisher || '')}</p>${topics(item.matchedKeywords?.length ? item.matchedKeywords : item.topics)}${item.note ? `<p class="item-note">${e(item.note)}</p>` : ''}<div class="record-source">${sourceLink(item.sourceUrl || item.url,'공식 Call for Papers')}${verifiedAtHTML(item.verifiedAt)}</div></div><div><span class="mini-label">논문 제출 마감</span><ul class="deadline-list">${deadlineHTML({date:item.deadline,label:'Manuscript submission',timezone:item.timezone,sourceUrl:item.deadlineSourceUrl},now)}</ul></div></article>`;
+  const q1 = state.view === 'q1Issues';
+  return `<article class="issue-card${q1 ? ' q1-card' : ''}"><div><div class="issue-journal">${e(item.journal || item.publisher || 'Journal Special Issue')}</div><h2 class="issue-title">${titleLink(item.url,item.title)}</h2><p class="issue-meta">${e(item.publisher || '')}</p>${q1 ? q1MetadataHTML(item) : topics(item.matchedKeywords?.length ? item.matchedKeywords : item.topics)}${item.note ? `<p class="item-note">${e(item.note)}</p>` : ''}<div class="record-source">${sourceLink(item.sourceUrl || item.url,'공식 Call for Papers')}${verifiedAtHTML(item.verifiedAt)}${q1 ? q1StoredNoticeHTML(item) : ''}</div></div><div><span class="mini-label">논문 제출 마감</span><ul class="deadline-list">${deadlineHTML({date:item.deadline,label:'Manuscript submission',timezone:item.timezone,sourceUrl:item.deadlineSourceUrl},now)}</ul></div></article>`;
 }
 
 function emptyHTML(items, active) {
   if (state.error && !state.catalog) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>일정을 불러오지 못했습니다</h2><p>네트워크 연결을 확인한 뒤 다시 시도해 주세요.</p><button class="primary-button" type="button" data-action="retry">다시 불러오기</button></div>`;
   if (active.length && !items.length) return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>검색 조건에 맞는 일정이 없습니다</h2><p>다른 학회명, 장소 또는 키워드로 검색해 보세요.</p><button class="primary-button" type="button" data-action="reset">검색 조건 초기화</button></div>`;
+  if (state.view === 'q1Issues') return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 모집 중 Q1 특집호가 없습니다</h2><p>통신·디지털 트윈 분야와 Q1 등급 근거, 제출 마감이 확인된 공고를 표시합니다.<br>조사한 저널과 등급 기준은 위의 조사 범위에서 확인할 수 있습니다.</p></div>`;
   if (state.view === 'specialIssues') return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 모집 중 Special Issue가 없습니다</h2><p>IEEE 802.11, Wireless LAN, WLAN, Wi-Fi를 명시한 저널 공고를 수집합니다.<br>새 공고와 제출 마감이 확인되면 이곳에 자동으로 표시됩니다.</p></div>`;
   return `<div class="empty-state"><div class="empty-icon">${calendarIcon}</div><h2>현재 확인된 논문 접수 중 학회가 없습니다</h2><p>본 학회의 제출 마감이 남은 공고만 표시합니다.<br>수집 대상과 확인 기록에서 다음 공지를 기다리는 학회도 확인할 수 있습니다.</p></div>`;
 }
@@ -77,13 +83,27 @@ function render() {
   const catalog = state.catalog || {};
   const conferences = activeItems(catalog,'conferences',now);
   const issues = activeItems(catalog,'specialIssues',now);
-  const active = state.view === 'conferences' ? conferences : issues;
+  const q1Issues = activeItems(catalog,'q1Issues',now);
+  const active = state.view === 'conferences' ? conferences : state.view === 'q1Issues' ? q1Issues : issues;
   const items = selectItems(catalog,state,now);
   $('conference-count').textContent = state.catalog ? conferences.length : '—';
   $('issue-count').textContent = state.catalog ? issues.length : '—';
+  $('q1-count').textContent = state.catalog ? q1Issues.length : '—';
   $('soon-count').textContent = state.catalog ? soonCount(catalog,now) : '—';
   $('conference-tab-count').textContent = conferences.length;
   $('issue-tab-count').textContent = issues.length;
+  $('q1-tab-count').textContent = q1Issues.length;
+  if (state.view === 'q1Issues') {
+    const counts = q1AreaCounts(catalog,state.query,now);
+    document.querySelectorAll('[data-area]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.area === state.area));
+      $(`q1-area-${button.dataset.area}`).textContent = counts[button.dataset.area];
+    });
+  }
+  if (state.catalog && renderedCoverageCatalog !== catalog) {
+    $('q1-coverage-content').innerHTML = q1CoverageHTML(catalog.q1Coverage);
+    renderedCoverageCatalog = catalog;
+  }
   $('results-summary').innerHTML = `<strong>${items.length}</strong>개의 ${state.view === 'conferences' ? '학회' : 'Special Issue'}${items.length !== active.length ? ` · 전체 ${active.length}개` : ''}`;
   $('results').innerHTML = items.length ? items.map(item => state.view === 'conferences' ? conferenceHTML(item,now) : issueHTML(item,now)).join('') : emptyHTML(items,active);
   $('results').setAttribute('aria-busy','false');
@@ -130,8 +150,16 @@ function renderStatus(now) {
   }).join('');
 }
 
-function changeView(view, focus = false) {
+const areaHashes = {all:'#q1',communications:'#q1/communications',digitalTwin:'#q1/digital-twin',both:'#q1/both'};
+function syncLink(replace = true) {
+  const q1Hash = areaHashes[state.area];
+  $('q1-permalink').setAttribute('href',q1Hash);
+  if (replace) history.replaceState(null,'',state.view === 'q1Issues' ? q1Hash : viewHashes[state.view]);
+}
+function changeView(view, focus = false, updateHash = true) {
+  if (!views.includes(view)) return;
   state.view = view;
+  syncLink(updateHash);
   document.querySelectorAll('[role="tab"]').forEach(tab => {
     const selected = tab.dataset.view === view;
     tab.classList.toggle('active',selected);
@@ -140,9 +168,12 @@ function changeView(view, focus = false) {
     if (selected && focus) tab.focus();
   });
   const conferenceView = view === 'conferences';
-  $('results-panel').setAttribute('aria-labelledby',conferenceView ? 'conference-tab' : 'issue-tab');
+  const q1View = view === 'q1Issues';
+  $('q1-context').hidden = !q1View;
+  $('q1-filters').hidden = !q1View;
+  $('results-panel').setAttribute('aria-labelledby',conferenceView ? 'conference-tab' : q1View ? 'q1-tab' : 'issue-tab');
   $('search').placeholder = conferenceView ? '학회명, 장소, 키워드 검색' : '저널명, Special Issue, 키워드 검색';
-  $('view-description').textContent = '제출 마감이 남은 공고만 표시됩니다';
+  $('view-description').textContent = q1View ? 'Q1 근거와 제출 마감이 확인된 공고' : '제출 마감이 남은 공고만 표시됩니다';
   const heading = document.querySelector('.list-heading');
   heading.classList.toggle('issue-heading',!conferenceView);
   heading.innerHTML = conferenceView ? '<span>학회</span><span>개최 일정 · 장소</span><span>접수 중인 논문 제출 마감</span>' : '<span>저널 · Special Issue</span><span>논문 제출 마감</span>';
@@ -171,21 +202,31 @@ document.querySelectorAll('[role="tab"]').forEach(tab => {
   tab.addEventListener('keydown',event => {
     if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {
       event.preventDefault();
-      changeView(event.key === 'Home' ? 'conferences' : event.key === 'End' ? 'specialIssues' : state.view === 'conferences' ? 'specialIssues' : 'conferences',true);
+      const index = views.indexOf(state.view);
+      changeView(event.key === 'Home' ? views[0] : event.key === 'End' ? views.at(-1) : views[(index + (event.key === 'ArrowRight' ? 1 : views.length - 1)) % views.length],true);
     }
   });
 });
+document.querySelectorAll('[data-area]').forEach(button=>button.addEventListener('click',()=>{state.area = button.dataset.area;syncLink();render();}));
 $('refresh-button').addEventListener('click',loadData);
 $('source-nav').addEventListener('click',() => {$('source-details').open = true;});
 $('results').addEventListener('click',event => {
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'retry') loadData();
-  if (action === 'reset') {state.query = '';$('search').value = '';render();$('search').focus();}
+  if (action === 'reset') {state.query = '';state.area = 'all';$('search').value = '';syncLink();render();$('search').focus();}
 });
 document.addEventListener('visibilitychange',() => {
   if (!document.hidden) {render();if (Date.now() - state.loadedAt > 15 * 60_000) loadData();}
 });
 window.addEventListener('focus',render);
+function followHash() {
+  const area = Object.keys(areaHashes).find(key=>areaHashes[key] === location.hash);
+  if (area) state.area = area;
+  const view = area ? 'q1Issues' : views.find(view=>viewHashes[view] === location.hash);
+  if (view) changeView(view,false,false);
+}
+window.addEventListener('hashchange',followHash);
 setInterval(() => {if (!document.hidden) render();},60_000);
 setInterval(() => {if (!document.hidden) loadData();},30 * 60_000);
+followHash();
 loadData();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="국제 통신 학회 일정과 IEEE 802.11·무선랜 관련 저널 Special Issue의 논문 제출 마감을 한곳에서 확인하세요.">
+  <meta name="description" content="국제 통신 학회, 무선랜 저널 특집호, 통신·디지털 트윈 분야 Q1 저널 특집호의 논문 제출 마감을 확인하세요.">
   <title>SIGNAL — 통신 연구 일정</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/styles.css">
@@ -21,11 +21,12 @@
       <div class="hero-copy">
         <p class="eyebrow">FOR COMMUNICATIONS RESEARCHERS</p>
         <h1>Research,<br>on schedule.</h1>
-        <p class="hero-description">국제 통신 학회와 무선랜 저널 특집호.<br>다음 제출 마감을 한눈에 확인하세요.</p>
+        <p class="hero-description">국제 통신 학회, 무선랜·Q1 저널 특집호.<br>다음 제출 마감을 한눈에 확인하세요.</p>
       </div>
       <div class="overview" aria-label="일정 현황">
         <div class="stat"><span class="stat-label">논문 접수 중 학회<span>Conferences</span></span><span class="stat-number" id="conference-count">—</span></div>
-        <div class="stat"><span class="stat-label">모집 중 저널 특집호<span>WLAN Special Issues</span></span><span class="stat-number" id="issue-count">—</span></div>
+        <div class="stat"><span class="stat-label">모집 중 WLAN 특집호<span>WLAN Special Issues</span></span><span class="stat-number" id="issue-count">—</span></div>
+        <div class="stat"><span class="stat-label">모집 중 Q1 특집호<span>Communications · Digital Twin</span></span><span class="stat-number" id="q1-count">—</span></div>
         <div class="stat stat-deadline"><span class="stat-label">30일 이내 제출 마감<span>Closing soon</span></span><span class="stat-number" id="soon-count">—</span></div>
       </div>
     </div>
@@ -37,14 +38,27 @@
       <div class="tabs" role="tablist" aria-label="일정 종류">
         <button class="tab active" id="conference-tab" role="tab" aria-selected="true" aria-controls="results-panel" data-view="conferences">국제 학회 <span id="conference-tab-count">0</span></button>
         <button class="tab" id="issue-tab" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1" data-view="specialIssues">WLAN 특집호 <span id="issue-tab-count">0</span></button>
+        <button class="tab" id="q1-tab" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1" data-view="q1Issues">Q1 특집호 <span id="q1-tab-count">0</span></button>
       </div>
       <div class="updated" id="updated-at">일정을 불러오는 중</div>
     </div>
 
     <section class="workspace" aria-label="일정 검색 및 목록">
+      <section id="q1-context" class="q1-context" aria-labelledby="q1-heading" hidden>
+        <div class="q1-intro"><div><p class="eyebrow">JOURNAL SPECIAL ISSUES</p><h2 id="q1-heading">통신과 디지털 트윈, Q1 특집호</h2><p>두 분야 중 하나 이상에 해당하며, 특정 JCR 분야에서 Q1이 확인된 저널의 모집 공고입니다.</p></div><a id="q1-permalink" class="source-link" href="#q1" aria-label="선택한 Q1 분야 바로가기 링크">선택한 분야 링크</a></div>
+        <details id="q1-coverage" class="q1-coverage"><summary>Q1 확인 기준과 조사 범위</summary><div id="q1-coverage-content">Q1 확인 자료를 불러오는 중입니다.</div></details>
+        <p class="q1-scope-note">조사 대상 저널에서 확인된 공고이며, 전 세계 Q1 저널의 전체 목록은 아닙니다. WLAN 탭과 겹치는 공고는 30일 이내 마감에 한 번만 집계합니다.</p>
+      </section>
       <div class="toolbar">
         <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">일정 검색</span><input id="search" type="search" placeholder="학회명, 장소, 키워드 검색" autocomplete="off"></label>
         <p class="fixed-sort">제출 마감 빠른 순</p>
+      </div>
+      <div id="q1-filters" class="q1-filters" role="group" aria-label="Q1 특집호 분야" hidden>
+        <button type="button" data-area="all" aria-pressed="true">전체 <span id="q1-area-all">0</span></button>
+        <button type="button" data-area="communications" aria-pressed="false">통신 <span id="q1-area-communications">0</span></button>
+        <button type="button" data-area="digitalTwin" aria-pressed="false">디지털 트윈 <span id="q1-area-digitalTwin">0</span></button>
+        <button type="button" data-area="both" aria-pressed="false">두 분야 모두 <span id="q1-area-both">0</span></button>
+        <p>검색 결과 기준 · 두 분야에 해당하는 공고도 전체에서 1건으로 집계</p>
       </div>
       <div class="results-meta"><p id="results-summary" aria-live="polite">최신 일정을 확인하고 있습니다.</p><span id="view-description">제출 마감이 남은 공고만 표시됩니다</span></div>
       <div id="results-panel" role="tabpanel" aria-labelledby="conference-tab" tabindex="0">

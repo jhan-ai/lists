@@ -1,0 +1,355 @@
+{
+  "issues": [
+    {
+      "journal": "Telecommunications Policy",
+      "title": "Contested Latecomers in ICT Standardization: The Case of Rising Standards Powers",
+      "url": "https://www.sciencedirect.com/special-issue/335921/contested-latecomers-in-ict-standardization-the-case-of-rising-standards-powers",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/335921/contested-latecomers-in-ict-standardization-the-case-of-rising-standards-powers",
+      "deadline": "2027-01-08",
+      "areas": [
+        "communications"
+      ],
+      "topics": [
+        "Communications",
+        "ICT policy"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:21:59.226Z",
+      "note": "정보통신기술 국제표준 제정에 참여하는 후발국의 영향력과 표준화 전략을 다룹니다."
+    },
+    {
+      "journal": "Future Generation Computer Systems",
+      "title": "Agentic Federated Learning for the Edge Intelligence",
+      "url": "https://www.sciencedirect.com/special-issue/337966/agentic-federated-learning-for-the-edge-intelligence",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/337966/agentic-federated-learning-for-the-edge-intelligence",
+      "deadline": "2027-01-31",
+      "areas": [
+        "communications"
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "엣지 네트워크의 통신 효율을 높이는 연합학습과 무선 네트워크 응용이 포함됩니다."
+    },
+    {
+      "journal": "Journal of Systems Architecture",
+      "title": "Architectures and Systems for Intelligent Edge Computing",
+      "url": "https://www.sciencedirect.com/special-issue/339650/architectures-and-systems-for-intelligent-edge-computing",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/339650/architectures-and-systems-for-intelligent-edge-computing",
+      "deadline": "2027-02-01",
+      "areas": [
+        "communications",
+        "digitalTwin"
+      ],
+      "topics": [
+        "Communications",
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "엣지 시스템의 통신·네트워킹과 디지털 트윈 인프라를 모집합니다."
+    },
+    {
+      "journal": "Scientific Reports",
+      "title": "Advanced manufacturing for sustainable and intelligent production: Integrating additive, subtractive, and hybrid approaches",
+      "url": "https://www.nature.com/collections/fhehiafcdd",
+      "sourceUrl": "https://www.nature.com/collections/fhehiafcdd",
+      "deadline": "2027-02-12",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Springer Nature",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "첨단 제조 공정에 적용하는 디지털 트윈을 다룹니다."
+    },
+    {
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "title": "Agentic Intelligence for Materials Handling, Warehousing, and Logistics 5.0",
+      "url": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
+      "sourceUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+      "deadline": "2027-02-15",
+      "areas": [
+        "communications",
+        "digitalTwin"
+      ],
+      "publisher": "IEEE",
+      "verifiedAt": "2026-12-31T16:19:17Z",
+      "note": "산업용 통신망의 제약을 고려한 물류 제어와 디지털 트윈의 통합을 다룹니다.",
+      "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
+      "topics": [
+        "Communications",
+        "Digital twin"
+      ]
+    },
+    {
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "title": "Agentic Intelligence for Automation",
+      "url": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
+      "sourceUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+      "deadline": "2027-03-01",
+      "areas": [
+        "digitalTwin"
+      ],
+      "publisher": "IEEE",
+      "verifiedAt": "2026-12-31T16:19:17Z",
+      "note": "산업 자동화에서 디지털 트윈과 에이전트를 통합하는 연구를 모집합니다.",
+      "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
+      "topics": [
+        "Digital twin"
+      ]
+    },
+    {
+      "journal": "Scientific Reports",
+      "title": "AI-enhanced cyber-physical power and energy systems",
+      "url": "https://www.nature.com/collections/gjbdieahbj",
+      "sourceUrl": "https://www.nature.com/collections/gjbdieahbj",
+      "deadline": "2027-03-15",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Springer Nature",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "에너지 시스템과 전력 설비의 디지털 트윈 응용을 다룹니다."
+    },
+    {
+      "journal": "Nature Communications",
+      "title": "Next-Generation Digital Twins for Drug Discovery",
+      "url": "https://www.nature.com/collections/eigbhjeech",
+      "sourceUrl": "https://www.nature.com/collections/eigbhjeech",
+      "deadline": "2027-03-22",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Springer Nature",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "Nature Communications 등이 함께 모집하는 신약 개발 분야 디지털 트윈 컬렉션입니다."
+    },
+    {
+      "journal": "Biosystems Engineering",
+      "title": "Digital Twins for the Design, Control, and Management of Biosystems",
+      "url": "https://www.sciencedirect.com/special-issue/335249/digital-twins-for-the-design-control-and-management-of-biosystems",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/335249/digital-twins-for-the-design-control-and-management-of-biosystems",
+      "deadline": "2027-03-31",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "바이오시스템의 실시간 관측과 모델을 연결하는 디지털 트윈이 주제입니다."
+    },
+    {
+      "journal": "International Journal of Machine Tools and Manufacture",
+      "title": "AI Empowered Control of Machine Tools and Industrial Robots",
+      "url": "https://www.sciencedirect.com/special-issue/339352/ai-empowered-control-of-machine-tools-and-industrial-robots",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/339352/ai-empowered-control-of-machine-tools-and-industrial-robots",
+      "deadline": "2027-03-31",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "공작기계와 산업용 로봇의 제어·적응에 쓰이는 디지털 트윈을 모집합니다."
+    },
+    {
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "title": "Artificial Intelligence-Enabled Discrete Event Systems for Automation Science and Engineering",
+      "url": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
+      "sourceUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+      "deadline": "2027-03-31",
+      "areas": [
+        "digitalTwin"
+      ],
+      "publisher": "IEEE",
+      "verifiedAt": "2026-12-31T16:19:17Z",
+      "note": "이산 사건 시스템과 AI를 통합하는 디지털 트윈 연구를 포함합니다.",
+      "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
+      "topics": [
+        "Digital twin"
+      ]
+    },
+    {
+      "journal": "Telecommunications Policy",
+      "title": "Telecommunications Policy in Transition: Infrastructure, Platforms, Media and AI",
+      "url": "https://www.sciencedirect.com/special-issue/338746/telecommunications-policy-in-transition-infrastructure-platforms-media-and-ai",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/338746/telecommunications-policy-in-transition-infrastructure-platforms-media-and-ai",
+      "deadline": "2027-03-31",
+      "areas": [
+        "communications"
+      ],
+      "topics": [
+        "Communications",
+        "ICT policy"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:21:59.226Z",
+      "note": "국제통신학회(ITS) 도쿄 2026 학술대회에서 발표한 논문에 한해 제출할 수 있습니다.",
+      "submissionRestriction": "limited"
+    },
+    {
+      "journal": "Scientific Reports",
+      "title": "Resilient and sustainable urban governance and practices in global bay areas",
+      "url": "https://www.nature.com/collections/acfcafgdia",
+      "sourceUrl": "https://www.nature.com/collections/acfcafgdia",
+      "deadline": "2027-04-07",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Springer Nature",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "도시의 지속가능성과 회복력을 위한 디지털 트윈 기반 모니터링이 포함됩니다."
+    },
+    {
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "title": "Secure and Resilient Discrete-Event Systems: From Formal Guarantees to Intelligent Automation",
+      "url": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
+      "note": "산업용 네트워크의 분산 자동화와 통신 장애·공격에 대응하는 다중 로봇 제어가 포함됩니다.",
+      "deadline": "2027-04-30",
+      "sourceUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+      "areas": [
+        "communications"
+      ],
+      "publisher": "IEEE",
+      "verifiedAt": "2026-12-31T16:20:18.597587Z",
+      "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
+      "topics": [
+        "Communications"
+      ]
+    },
+    {
+      "journal": "Future Generation Computer Systems",
+      "title": "Advanced Networked Computing and Applications",
+      "url": "https://www.sciencedirect.com/special-issue/339083/advanced-networked-computing-and-applications",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/339083/advanced-networked-computing-and-applications",
+      "deadline": "2027-05-17",
+      "areas": [
+        "communications"
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "모바일 애드혹 네트워크, 차량 통신, 콘텐츠 전송 네트워크를 다룹니다."
+    },
+    {
+      "journal": "Safety Science",
+      "title": "Ensuring Safety in Digital and Autonomous Transport Systems: From Theory to Practice",
+      "url": "https://www.sciencedirect.com/special-issue/335234/ensuring-safety-in-digital-and-autonomous-transport-systems-from-theory-to-practice",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/335234/ensuring-safety-in-digital-and-autonomous-transport-systems-from-theory-to-practice",
+      "deadline": "2027-05-31",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "자율운송 시스템의 안전을 검증하는 디지털 트윈과 시뮬레이션을 다룹니다."
+    },
+    {
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "title": "AI-Enabled Digital Twins for Sustainable Energy Systems: Batteries, Electric Vehicles, Renewable Energy, and Smart Grids",
+      "url": "https://www.sciencedirect.com/special-issue/338859/ai-enabled-digital-twins-for-sustainable-energy-systems-batteries-electric-vehicles-renewable-energy-and-smart-grids",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/338859/ai-enabled-digital-twins-for-sustainable-energy-systems-batteries-electric-vehicles-renewable-energy-and-smart-grids",
+      "deadline": "2027-06-30",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "배터리·전기차·재생에너지·스마트 그리드의 AI 기반 디지털 트윈을 다룹니다.",
+      "deadlineSourceUrl": "https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence"
+    },
+    {
+      "journal": "Results in Engineering",
+      "title": "Industrial AI, Robotics and Self-Adaptive Manufacturing Systems",
+      "url": "https://www.sciencedirect.com/special-issue/338734/industrial-ai-robotics-and-self-adaptive-manufacturing-systems",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/338734/industrial-ai-robotics-and-self-adaptive-manufacturing-systems",
+      "deadline": "2027-06-30",
+      "areas": [
+        "communications",
+        "digitalTwin"
+      ],
+      "topics": [
+        "Communications",
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "스마트 제조 분야의 산업 통신, 상호운용성, 디지털 트윈을 모집합니다."
+    },
+    {
+      "journal": "Scientific Reports",
+      "title": "Power equipment condition monitoring, diagnosis and maintenance",
+      "url": "https://www.nature.com/collections/febedgdgbf",
+      "sourceUrl": "https://www.nature.com/collections/febedgdgbf",
+      "deadline": "2027-06-30",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Springer Nature",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "전력 설비의 상태 진단과 예측 유지보수에 적용하는 디지털 트윈을 다룹니다."
+    },
+    {
+      "journal": "International Journal of Applied Earth Observation and Geoinformation",
+      "title": "Geospatial Intelligence and Photogrammetric Computer Vision for Urban and Environmental Informatics",
+      "url": "https://www.sciencedirect.com/special-issue/339174/geospatial-intelligence-and-photogrammetric-computer-vision-for-urban-and-environmental-informatics",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/339174/geospatial-intelligence-and-photogrammetric-computer-vision-for-urban-and-environmental-informatics",
+      "deadline": "2027-12-31",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:17:07Z",
+      "note": "도시·환경 공간정보를 활용하는 스마트시티 디지털 트윈이 모집 범위에 포함됩니다."
+    }
+  ],
+  "scopeSummaries": {
+    "https://vtsociety.org/files/ieeevts/2026-11/callforpapers-fluid-antenna-systems.pdf": "고속 이동 환경의 차량 통신을 위한 유체 안테나의 빔·상태 설계, 디지털 트윈과 예측 제어를 다룹니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/edge-and-network-computing-underwater-communication": "수중 통신망에서 실측 데이터를 해양 디지털 트윈으로 전송하고 분산 처리하는 연구가 포함됩니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/08/Embodied_Active_Sensing.pdf": "6G 환경에서 IoT 디지털 트윈과 상황 인식 통신을 다룹니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/08/Ambient_Intelligence_AI.pdf": "주변 환경을 모델링하는 디지털 트윈과 자율 적응형 IoT 네트워크를 모집합니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/08/Distributed_Communication_Aware.pdf": "통신 제약을 고려해 분산 디지털 트윈과 IoT 에이전트를 연결하는 연구가 포함됩니다.",
+    "https://ieee-aess.org/files/ieeeaess/2026-05/cfp_lawn.pdf": "저고도 무선망의 위치 추정, 이상 탐지와 다중 에이전트 협력에 쓰이는 디지털 트윈을 다룹니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/upper-mid-band-fr3-6g-technologies-systems-and-deployment": "FR3 대역의 무선 자원 관리와 네트워크 최적화에 활용하는 디지털 트윈이 포함됩니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks": "위성·지상 통합망의 신뢰 기반 스케줄링을 디지털 트윈과 시험망에서 검증하는 연구를 다룹니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/09/Industrial_Internet_Things.pdf": "산업용 IoT 네트워크의 디지털 트윈과 실시간 사람·기계 통신, Wi-Fi 7/8 기반 유무선 통합이 포함됩니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-communications-magazine/cfp/sovereign-ai-6g-networks": "네트워크 디지털 트윈의 데이터와 AI 모델을 통제하는 6G 기술이 포함됩니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing": "위성군을 위한 디지털 트윈, 프로그래머블 네트워크와 가상화 AI 기능을 다룹니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/10/From_Sensing_Collaborative.pdf": "연결된 IoT 기기의 예측과 협력 동작에 쓰이는 디지털 트윈과 엣지·클라우드 통신을 다룹니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation": "무선 환경을 예측하고 주파수 자원을 제어하는 6G 네트워크 디지털 트윈이 관련됩니다.",
+    "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures": "AI 기반 무선 접속망의 표준화 방안을 시험망과 디지털 트윈으로 평가하는 연구를 다룹니다.",
+    "https://ieee-iotj.org/wp-content/uploads/2026/12/Human_Centric_IoT.pdf": "사람의 참여와 상황 인식을 반영하는 인간 중심 IoT 디지털 트윈이 포함됩니다."
+  }
+}

@@ -67,9 +67,47 @@ export function isOpen(value, now = Date.now(), timezone) {
 
 export function activeItems(catalog, view, now = Date.now()) {
   const items = Array.isArray(catalog?.[view]) ? catalog[view] : [];
-  return items.filter(item => item && !isExcludedItem(item,catalog?.exclusions) && (view === 'conferences'
+  const candidates = items.filter(item => item && !isExcludedItem(item,catalog?.exclusions) && (view !== 'q1Issues' || isVerifiedQ1(item)));
+  return (view === 'q1Issues' ? uniqueIssues(candidates) : candidates).filter(item => (view === 'conferences'
     ? isOpen(item.endDate,now) && upcomingDeadlines(item,view,now).length > 0
     : isOpen(item.deadline,now,item.timezone)));
+}
+
+export const Q1_AREAS = {communications:'통신',digitalTwin:'디지털 트윈'};
+export function issueAreas(item) {
+  return [...new Set((Array.isArray(item.areas) ? item.areas : []).filter(area=>Object.hasOwn(Q1_AREAS,area)))];
+}
+export function isVerifiedQ1(item) {
+  const jcr = item.jcr;
+  return jcr?.quartile === 'Q1' && Number.isFinite(jcr.jif) && jcr.jif >= 0
+    && /^\d{4}$/.test(String(jcr.jifYear)) && Boolean(jcr.jcrEdition)
+    && typeof jcr.category === 'string' && Boolean(jcr.category.trim())
+    && safeUrl(jcr.evidenceUrl) !== '#' && issueAreas(item).length > 0;
+}
+function issueIdentity(item) {
+  const normalize = value=>String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
+  if (item.journal && item.title) return `${normalize(item.journal)}|${normalize(item.title)}`;
+  const url = safeUrl(item.url);
+  return url !== '#' ? url.replace(/#.*$/,'') : item.id || item;
+}
+export function uniqueIssues(items) {
+  const seen = new Map();
+  for (const item of items) {
+    const key = issueIdentity(item);
+    const previous = seen.get(key);
+    if (!previous) {seen.set(key,item);continue;}
+    const newest = Date.parse(item.verifiedAt) > Date.parse(previous.verifiedAt) ? item : previous;
+    seen.set(key,{...newest,areas:[...new Set([...issueAreas(previous),...issueAreas(item)])]});
+  }
+  return [...seen.values()];
+}
+export function matchesQ1Area(item, area = 'all') {
+  const areas = issueAreas(item);
+  return area === 'both' ? areas.length === 2 : area === 'all' || areas.includes(area);
+}
+export function q1AreaCounts(catalog, query = '', now = Date.now()) {
+  const items = selectItems(catalog,{view:'q1Issues',query},now);
+  return Object.fromEntries(['all','communications','digitalTwin','both'].map(area=>[area,items.filter(item=>matchesQ1Area(item,area)).length]));
 }
 
 export function upcomingDeadlines(item, view, now = Date.now()) {
@@ -119,11 +157,11 @@ export function isExcludedItem(item, policy = {}) {
   });
 }
 
-export function selectItems(catalog, {view = 'conferences', query = ''} = {}, now = Date.now()) {
+export function selectItems(catalog, {view = 'conferences', query = '', area = 'all'} = {}, now = Date.now()) {
   const term = query.trim().toLocaleLowerCase();
   const filtered = activeItems(catalog, view, now).filter(item => {
-    const haystack = [item.acronym, item.name, item.title, item.location, item.journal, item.publisher, ...(Array.isArray(item.topics) ? item.topics : []), ...(Array.isArray(item.matchedKeywords) ? item.matchedKeywords : [])].filter(Boolean).join(' ').toLocaleLowerCase();
-    return !term || haystack.includes(term);
+    const haystack = [item.acronym, item.name, item.title, item.location, item.journal, item.publisher, ...(view === 'q1Issues' ? [item.jcr?.category,item.scopeSummary,item.note,...issueAreas(item).map(area=>Q1_AREAS[area])] : []), ...(Array.isArray(item.topics) ? item.topics : []), ...(Array.isArray(item.matchedKeywords) ? item.matchedKeywords : [])].filter(Boolean).join(' ').toLocaleLowerCase();
+    return (!term || haystack.includes(term)) && (view !== 'q1Issues' || matchesQ1Area(item,area));
   });
   const itemName = item => item.acronym || item.title || item.name || '';
   const next = item => {const first = upcomingDeadlines(item,view,now)[0];return expiryTime(first?.date,first?.timezone) ?? Infinity;};
@@ -131,11 +169,13 @@ export function selectItems(catalog, {view = 'conferences', query = ''} = {}, no
 }
 
 export function soonCount(catalog, now = Date.now()) {
-  return ['conferences','specialIssues'].reduce((sum,view) => sum + activeItems(catalog,view,now).filter(item => upcomingDeadlines(item,view,now).some(d => expiryTime(d.date,d.timezone) <= now + DAY * 30)).length,0);
+  const conferences = activeItems(catalog,'conferences',now).filter(item=>upcomingDeadlines(item,'conferences',now).some(d=>expiryTime(d.date,d.timezone) <= now + DAY * 30));
+  const issues = uniqueIssues(['specialIssues','q1Issues'].flatMap(view=>activeItems(catalog,view,now).filter(item=>expiryTime(item.deadline,item.timezone) <= now + DAY * 30)));
+  return conferences.length + issues.length;
 }
 
 export function nextExpiry(catalog, now = Date.now()) {
-  const times = ['conferences','specialIssues'].flatMap(view => activeItems(catalog,view,now).flatMap(item => [
+  const times = ['conferences','specialIssues','q1Issues'].flatMap(view => activeItems(catalog,view,now).flatMap(item => [
     ...(view === 'conferences' ? [expiryTime(item.endDate)] : []),
     ...upcomingDeadlines(item,view,now).map(d=>expiryTime(d.date,d.timezone))
   ])).filter(time => time !== null && time >= now);

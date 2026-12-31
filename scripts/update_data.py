@@ -157,6 +157,8 @@ def stamp(now):
 
 def parse_dates(text):
     found = []
+    # A KeAi listing misspells the month in an otherwise complete date.
+    text = re.sub(r"\bSemptember\b", "September", clean(text), flags=re.I)
     text = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.(?=\s*\d)", r"\1 ", clean(text), flags=re.I)
     text = re.sub(rf"\b(20\d{{2}})\s+({MONTH})\s+(\d{{1,2}})\b", r"\3 \2 \1", clean(text), flags=re.I)
     for m in DATE_RE.finditer(text):
@@ -208,15 +210,23 @@ def parse_date_range(text):
     return None
 
 
-def active_until(value, now):
+def active_until(value, now, date_zone=AOE):
     try:
         if "T" in value:
             expires = datetime.fromisoformat(value.replace("Z", "+00:00"))
             return expires.tzinfo is not None and now < expires
-        expires = datetime.combine(date.fromisoformat(value) + timedelta(days=1), time(), AOE)
+        expires = datetime.combine(date.fromisoformat(value) + timedelta(days=1), time(), date_zone)
         return now < expires
     except (ValueError, TypeError):
         return False
+
+
+def open_q1_issue(item, now):
+    """Match the page's date-only cutoff, preserving explicit zones and times."""
+    offsets = {"AOE": -12, "KST": 9, "UTC": 0, "GMT": 0, "EST": -5, "EDT": -4,
+               "PST": -8, "PDT": -7, "CET": 1, "CEST": 2}
+    offset = offsets.get(clean(item.get("timezone")).upper(), 9)
+    return active_until(item.get("deadline"), now, timezone(timedelta(hours=offset)))
 
 
 def matches_wlan(text):
@@ -566,6 +576,12 @@ def conference_links(html, url, exclusions=None):
 
 def issue_candidates(html, source, now):
     soup = soup_for(html)
+    if source["kind"] in {"nature-calls", "keai-calls"}:
+        try:
+            from q1_directories import directory_candidates
+        except ModuleNotFoundError:
+            from scripts.q1_directories import directory_candidates
+        return directory_candidates(soup, source, now)
     result, closed = [], []
     if source["kind"] == "monitor-home":
         body = body_for(soup)
@@ -636,6 +652,7 @@ def issue_candidates(html, source, now):
                 if dates and re.search(r"deadline|ends? on", text, re.I) and len(pdf_links) == 1:
                     candidate["deadline"] = dates[-1]
                     candidate["deadlineSourceUrl"] = source["url"]
+                    candidate["deadlineExtended"] = bool(re.search(r"extend|extension", text, re.I))
                     break
             if candidate.get("deadline") and not active_until(candidate["deadline"], now):
                 closed.append(canonical(url))
@@ -660,7 +677,8 @@ def issue_candidates(html, source, now):
                 dates = parse_dates(text)
                 if dates:
                     if active_until(dates[-1], now):
-                        result.append({"url": url, "title": clean(a.get_text(" ", strip=True)), "deadline": dates[-1]})
+                        result.append({"url": url, "title": clean(a.get_text(" ", strip=True)), "deadline": dates[-1],
+                                       "deadlineExtended": bool(re.search(r"extend|extension", text, re.I))})
                     else:
                         closed.append(canonical(url))
     else:
@@ -694,7 +712,7 @@ def issue_scope(soup):
 
 
 def descriptive_issue_title(value, source):
-    title = clean(value).casefold().strip(" :.-")
+    title = re.sub(r"[()]", "", clean(value)).casefold().strip(" :.-")
     if not title or title in {clean(source.get(key)).casefold() for key in ("name", "journal")}:
         return False
     return not re.fullmatch(r"(?:(?:download|view|read|open)\s+)?(?:cfp|pdf|call for papers|special issue|special section)(?:\s+(?:pdf|file|here))?", title, re.I)
@@ -725,7 +743,32 @@ def kics_pdf_attachment(html, url):
     return urlunparse(parsed._replace(query=urlencode(action_query))), {"fileSeq": links[0]["fseq"]}
 
 
-def parse_issue(html, candidate, source, now):
+def research_areas(title, scope, journal=""):
+    """Classify the CFP itself, never the journal's name or editor biography."""
+    text = re.sub(re.escape(journal), " ", title + " " + scope, flags=re.I) if journal else title + " " + scope
+    text = re.sub(r"IEEE Communications Society|Korean Institute of Communications and Information Sciences|Communications Society", " ", text, flags=re.I)
+    text = re.sub(r"Nature Communications|Communications (?:AI\s*(?:&|and)\s*Computing|Engineering|Physics|Chemistry|Biology|Medicine|Materials|Earth\s*(?:&|and)\s*Environment)|Springer Nature", " ", text, flags=re.I)
+    terms = {
+        "communications": [("Communications", r"\b(?:tele)?communications?\b"), ("Wireless", r"\bwireless\b"),
+                           ("Cellular / mobile networks", r"\b(?:cellular|mobile)\s+networks?\b"),
+                           ("5G / 6G", r"\b[56]G\b"), ("Wireless LAN", r"\b(?:WLAN|wi[\s-]?fi|802\.11)\b"),
+                           ("Networking", r"\b(?:packet|computer|optical|satellite|radio|access)\s+networks?\b|\bnetwork(?:ing)?\s+protocols?\b")],
+        "digitalTwin": [("Digital twin", r"\bdigital[\s‐‑–-]+twins?\b")],
+    }
+    found = {area: [label for label, pattern in patterns if re.search(pattern, text, re.I)] for area, patterns in terms.items()}
+    if (re.search(r"^(?:Nature|npj)\b|^Scientific Reports$", journal, re.I)
+            and found["communications"] == ["Communications"]
+            and not re.search(r"\b(?:quantum|optical|radio|wireless|satellite|underwater|semantic|vehicular|secure)\s+communications?\b|\b(?:telecom|bandwidth|modulation|networking)\b|physical[ -]layer", text, re.I)):
+        found["communications"] = []
+    return [area for area, labels in found.items() if labels], list(dict.fromkeys(label for labels in found.values() for label in labels))
+
+
+def research_scope(soup):
+    scope = re.split(r"\b(?:Submission Guidelines|Guidelines for Submission|Information for Authors|Guest Editors?)\b", issue_scope(soup), flags=re.I)[0]
+    return re.split(r"\bEditors(?:\s|:)", scope)[0]
+
+
+def parse_issue(html, candidate, source, now, topic_mode="wlan"):
     soup = issue_soup(html, source)
     heading = soup.find("h1")
     if source.get("titleSelector"):
@@ -742,21 +785,90 @@ def parse_issue(html, candidate, source, now):
         if not descriptive_issue_title(title, source):
             return None
     title = re.sub(r"^(?:Special Issue\s*[-:|]\s*)", "", title, flags=re.I)
-    scope = issue_scope(soup)
-    matched = matches_wlan(title + " " + scope)
+    scope = research_scope(soup) if topic_mode == "research" else issue_scope(soup)
+    areas, area_keywords = research_areas(title, scope, source["journal"])
+    matched = area_keywords if topic_mode == "research" else matches_wlan(title + " " + scope)
     if not matched or not title:
         return None
+    if topic_mode == "research" and (re.search(r"special (?:issue|section) proposals?|call for proposals", title, re.I)
+                                    or re.search(r"(?:manuscript |paper )?submissions?\s+(?:are\s+)?closed|closed\s+for\s+(?:paper |manuscript )?submissions", scope, re.I)):
+        return None
+    if topic_mode == "research":
+        # Some PDFs place first-review milestones in the same extracted line as
+        # the initial submission. Never use that later editorial decision date.
+        for element in soup.find_all(["p", "li", "dd"]):
+            text = clean(element.get_text(" ", strip=True))
+            if re.match(r"^(?:second|third|final)\s+round\s+submissions?\b", text, re.I):
+                element.decompose()
+                continue
+            parts = re.split(r"\b(?:first(?:[- ]round)?|second(?:[- ]round)?|initial)\s+(?:review|decision)\b", text, maxsplit=1, flags=re.I)
+            if (len(parts) > 1 and len(parts[0]) < 500 and parse_dates(parts[0])
+                    and re.search(r"(?:manuscript|paper)\s+submission", parts[0], re.I)):
+                element.clear()
+                element.append(parts[0])
+        # Inline CFP definition lists (JCN) have dated rows in DD elements.
+        # Normalize only this independent view, preserving existing WLAN parsing.
+        for element in soup.find_all("dd"):
+            element.name = "div"
     deadlines = extract_deadlines(soup, candidate["url"], allow_generic_submission=True)
     paper_dates = [d["date"] for d in deadlines if d["label"] == "Paper submission"]
     # The publisher directory is authoritative for a closed/extended submission.
     deadline = candidate.get("deadline") or (max(paper_dates) if paper_dates else None)
     if not deadline:
         return None
-    return {"id": "si-" + hashlib.sha256(canonical(candidate["url"]).encode()).hexdigest()[:14],
+    record = {"id": "si-" + hashlib.sha256(canonical(candidate["url"]).encode()).hexdigest()[:14],
             "title": title, "journal": source["journal"], "publisher": source["publisher"],
             "deadline": deadline, "url": candidate["url"], "sourceUrl": candidate["url"],
             "topics": ["Wireless LAN"], "matchedKeywords": matched, "verifiedAt": stamp(now),
             **({"deadlineSourceUrl": candidate["deadlineSourceUrl"]} if candidate.get("deadlineSourceUrl") else {})}
+    if topic_mode == "research":
+        record["id"] = "q1-" + record["id"].removeprefix("si-")
+        record.update({"areas": areas, "topics": ["Communications" if area == "communications" else "Digital twin" for area in areas]})
+        body_deadline = max(paper_dates) if paper_dates else None
+        if (candidate.get("deadline") and len(candidate["deadline"]) == 10 and body_deadline
+                and body_deadline.startswith(candidate["deadline"] + "T")):
+            deadline = body_deadline
+            record["deadline"] = deadline
+        elif candidate.get("deadline") and body_deadline and candidate["deadline"] != body_deadline and not candidate.get("deadlineExtended"):
+            deadline = min(candidate["deadline"], body_deadline)
+            record["deadline"] = deadline
+            record["deadlineConflict"] = True
+            record["deadlineEvidence"] = [{"date": candidate["deadline"], "url": candidate.get("deadlineSourceUrl", source.get("url", candidate["url"])), "origin": "directory"},
+                                          {"date": body_deadline, "url": candidate["url"], "origin": "cfp"}]
+            record["note"] = f"공식 목록 마감({candidate['deadline']})과 CFP 본문 마감({body_deadline})이 달라 이른 날짜를 표시합니다. 제출 전 공식 공고를 확인하세요."
+        restrictions = re.sub(r"not\s+(?:by\s+)?invitation[ -]only", "", title + " " + scope, flags=re.I)
+        if re.search(r"extended papers from|by invitation only|invitation.only|only.{0,60}(?:papers presented|accepted papers)", restrictions, re.I):
+            record["submissionRestriction"] = "limited"
+            record["note"] = (record.get("note", "") + " 해당 학회 논문의 확장본 등 제출 대상이 제한된 공고입니다. 원문의 제출 자격을 확인하세요.").strip()
+        chosen = next((item for item in deadlines if item["label"] == "Paper submission" and item["date"] == deadline), {})
+        if chosen.get("timezone"):
+            record["timezone"] = chosen["timezone"]
+    return record
+
+
+def observe_research_issue(html, candidate, source, fetcher):
+    """Reuse a downloaded CFP for the independent research/Q1 view."""
+    if not getattr(fetcher, "q1_enabled", False):
+        return
+    scope = research_scope(issue_soup(html, source))
+    record = parse_issue(html, candidate, source, fetcher.now, topic_mode="research")
+    areas, keywords = research_areas(candidate.get("title", ""), scope, source["journal"])
+    closed = bool(re.search(r"(?:manuscript |paper )?submissions?\s+(?:are\s+)?closed|closed\s+for\s+(?:paper |manuscript )?submissions", scope, re.I))
+    unreadable = len(clean(scope)) < 80 and not record
+    diagnostic = {"journal": source["journal"], "title": record["title"] if record else candidate.get("title", ""),
+                  "url": candidate["url"], "areas": record["areas"] if record else areas,
+                  "matchedKeywords": record["matchedKeywords"] if record else keywords,
+                  "deadline": record["deadline"] if record else candidate.get("deadline"),
+                  "status": "closed" if closed or (record and not open_q1_issue(record, fetcher.now)) else "verified" if record else "unparsed" if areas or unreadable else "not-matched",
+                  "checkedAt": stamp(fetcher.now)}
+    with fetcher.lock:
+        fetcher.q1_candidates.append(diagnostic)
+        if record:
+            fetcher.q1_fresh.append(record)
+        if record or closed or (not areas and not unreadable):
+            fetcher.q1_reviewed.add(canonical(candidate["url"]))
+        if closed:
+            fetcher.q1_closed.add(canonical(candidate["url"]))
 
 
 class Fetcher:
@@ -767,6 +879,9 @@ class Fetcher:
         self.lock = threading.Lock()
         self.requests = 0
         self.final_urls = {}
+        self.q1_enabled = False
+        self.q1_candidates, self.q1_fresh = [], []
+        self.q1_reviewed, self.q1_closed = set(), set()
 
     def get(self, url, form=None):
         if not safe_url(url):
@@ -1301,6 +1416,7 @@ def collect_journal(source, fetcher):
                     scope = issue_scope(scope_soup)
                     if len(clean(scope)) < 120 and scope_soup.find("img"):
                         raise ValueError("Image-only CFP: scope and submission deadline require visual verification")
+                    observe_research_issue(detail, item, detail_source, fetcher)
                     record = parse_issue(detail, item, detail_source, fetcher.now)
                     matched = matches_wlan(scope)
                     if not record and matched:
@@ -1433,6 +1549,128 @@ def read_json(path):
         return json.load(file)
 
 
+def journal_key(name):
+    return re.sub(r"[^a-z0-9]", "", clean(name).casefold())
+
+
+def verified_q1_ranks(data):
+    ranks = {}
+    for item in data.get("journals", []):
+        if (item.get("quartile") != "Q1" or isinstance(item.get("jif"), bool)
+                or not isinstance(item.get("jif"), (int, float)) or item["jif"] <= 0
+                or not item.get("category") or not safe_url(item.get("evidenceUrl", ""))
+                or not isinstance(data.get("jifYear"), int) or not isinstance(data.get("jcrEdition"), int)):
+            continue
+        rank = {key: item[key] for key in ("jif", "quartile", "category", "evidenceUrl", "evidenceLabel", "rank", "categoryEvidenceUrl", "quartileEvidenceUrl", "additionalEvidenceUrls") if key in item}
+        rank.update({"jifYear": data["jifYear"], "jcrEdition": data["jcrEdition"]})
+        for name in [item["journal"], *item.get("aliases", [])]:
+            ranks[journal_key(name)] = rank
+    return ranks
+
+
+def refresh_research_seeds(config, previous, seed, fetcher, closed):
+    reports = []
+    known = {canonical(item["url"]): item for item in [*seed.get("issues", []), *previous.get("q1Issues", [])]
+             if item.get("url") and not exclusion_reason(item, fetcher.exclusions)}
+    for key, old in known.items():
+        if key in closed or key in fetcher.q1_reviewed or any(canonical(item["url"]) == key for item in fetcher.q1_candidates):
+            continue
+        descriptor = next((entry for entry in config["journalDirectories"] if journal_key(entry.get("journal")) == journal_key(old["journal"])), {})
+        source = {"name": old["journal"] + " · " + old["title"], "journal": old["journal"],
+                  "publisher": old.get("publisher", descriptor.get("publisher", "")), "url": old["url"]}
+        source.update({field: descriptor[field] for field in ("kind", "contentSelector", "titleSelector") if field in descriptor})
+        try:
+            html = fetcher.get(old["url"])
+            attachment = kics_pdf_attachment(html, old["url"]) if source.get("kind") == "kics-board" else None
+            if attachment:
+                html = fetcher.post(*attachment)
+                source.pop("contentSelector", None)
+            soup = issue_soup(html, source)
+            if len(clean(issue_scope(soup))) < 120 and soup.find("img"):
+                raise ValueError("Image-only CFP: previous verified evidence retained")
+            observe_research_issue(html, {"url": old["url"], "title": old["title"]}, source, fetcher)
+            observation = fetcher.q1_candidates[-1]
+            if observation["status"] == "unparsed":
+                raise ValueError("Could not verify an initial submission deadline; previous evidence retained")
+            pages = [page_check(old["url"], fetcher, count=int(observation["status"] == "verified"))]
+        except Exception as exc:
+            pages = [failed_page(old["url"], fetcher, exc)]
+        reports.append(source_report(source, fetcher.now, sum(page.get("recordsFound", 0) for page in pages), pages=pages))
+    return reports
+
+
+def build_q1_catalog(config, previous, seed, ranks_data, fetcher, closed, reports, offline=False):
+    ranks = verified_q1_ranks(ranks_data)
+    # A verified topic change/closure must remove saved evidence. A failed read
+    # keeps its original verifiedAt until the previously known deadline expires.
+    preferred_journals = {canonical(item["url"]): item["journal"] for item in [*seed.get("issues", []), *previous.get("q1Issues", [])] if item.get("url") and item.get("journal")}
+    fresh_by_identity = {}
+    for item in sorted(fetcher.q1_fresh, key=lambda record: (canonical(record["url"]), journal_key(record["journal"]))):
+        key = canonical(item["url"])
+        if key not in fresh_by_identity or item["journal"] == preferred_journals.get(key):
+            fresh_by_identity[key] = dict(item)
+    for key, item in fresh_by_identity.items():
+        if key in preferred_journals:
+            item["journal"] = preferred_journals[key]
+    fresh = list(fresh_by_identity.values())
+    reviewed = fetcher.q1_reviewed
+    positive = {canonical(item["url"]) for item in fresh if open_q1_issue(item, fetcher.now)}
+    retired = (set(previous.get("closedQ1IssueUrls", [])) | set(closed) | fetcher.q1_closed | (reviewed - positive)) - positive
+    for item in fresh:
+        if not open_q1_issue(item, fetcher.now):
+            retired.add(canonical(item["url"]))
+    candidates_seed = [{**item, "id": item.get("id") or "q1-" + hashlib.sha256(canonical(item["url"]).encode()).hexdigest()[:14]}
+                       for item in seed.get("issues", []) if item.get("verifiedAt") and item.get("areas") and item.get("url")]
+    merged = merge_records({"q1Issues": candidates_seed}, previous, fresh, "q1Issues", fetcher.now, retired, fetcher.exclusions)
+    fresh_by_url = {canonical(item["url"]): item for item in fresh}
+    for item in merged:
+        latest = fresh_by_url.get(canonical(item["url"]))
+        if latest:
+            for field in ("deadlineConflict", "deadlineEvidence", "submissionRestriction", "timezone"):
+                if field not in latest:
+                    item.pop(field, None)
+            if "note" not in latest and any(marker in item.get("note", "") for marker in ("공식 목록 마감(", "제출 대상이 제한된 공고")):
+                item.pop("note", None)
+    output = []
+    for item in merged:
+        rank = ranks.get(journal_key(item.get("journal")))
+        if not rank or not item.get("areas") or not open_q1_issue(item, fetcher.now):
+            continue
+        item["jcr"] = rank
+        item["areas"] = [area for area in item["areas"] if area in {"communications", "digitalTwin"}]
+        item.pop("scopeSummary", None)
+        summary = seed.get("scopeSummaries", {}).get(item["url"])
+        if summary and "digitalTwin" in item["areas"]:
+            item["scopeSummary"] = summary
+        if item["areas"]:
+            output.append(item)
+    distinct = {}
+    for item in output:
+        title = re.sub(r"^(?:call for papers\s*[:–-]?\s*)?(?:special (?:issue|section)\s*(?:on\s+|[:–-]\s*))?", "", item["title"], flags=re.I)
+        identity = (journal_key(item["journal"]), journal_key(title))
+        old = distinct.get(identity)
+        if (old is None or (not item.get("stale") and old.get("stale"))
+                or (bool(item.get("stale")) == bool(old.get("stale")) and item.get("verifiedAt", "") > old.get("verifiedAt", ""))):
+            distinct[identity] = item
+    output = sorted(distinct.values(), key=lambda item: (item["deadline"], item["journal"], item["title"]))
+    monitored = {entry["journal"] for entry in config["journalDirectories"] if not exclusion_reason(entry, fetcher.exclusions)}
+    monitored.update(item["journal"] for item in candidates_seed if not exclusion_reason(item, fetcher.exclusions))
+    sources = [report for report in reports if report.get("journal") and journal_key(report["journal"]) in ranks]
+    diagnostics = list({canonical(item["url"]): item for item in fetcher.q1_candidates}.values())
+    directories = {journal_key(entry["journal"]) for entry in config["journalDirectories"]
+                   if entry.get("journal") and not exclusion_reason(entry, fetcher.exclusions)}
+    coverage = {"jifYear": ranks_data.get("jifYear"), "jcrEdition": ranks_data.get("jcrEdition"),
+                "individualCallsOnly": sorted(name for name in monitored if journal_key(name) in ranks and journal_key(name) not in directories),
+                "checkedOn": ranks_data.get("checkedOn"), "generatedAt": stamp(fetcher.now),
+                "rankedJournals": sorted(name for name in monitored if journal_key(name) in ranks),
+                "journalsWithoutVerifiedQ1": sorted(name for name in monitored if journal_key(name) not in ranks),
+                "candidateCount": len(diagnostics), "matchingOpenCount": len(output), "sources": sources,
+                "unparsedCandidates": [item for item in diagnostics if item["status"] == "unparsed" and journal_key(item["journal"]) in ranks],
+                "mode": "saved-evidence" if offline else "official-source-registry",
+                "note": "공식 CFP의 제목·모집 범위와 확인된 JCR Q1 자료를 결합합니다. 접근 실패 시 기존 확인 자료를 마감까지 유지하며 검증일을 표시합니다."}
+    return output, coverage, sorted(retired), diagnostics
+
+
 def run(now, offline=False, max_requests=600, output=None):
     config = read_json(ROOT / "config" / "sources.json")
     exclusions = config.get("exclusions", {})
@@ -1443,6 +1681,10 @@ def run(now, offline=False, max_requests=600, output=None):
     retired_conferences = set(previous.get("retiredConferenceKeys", []))
     closed_this_run = set()
     fetcher = Fetcher(now, max_requests)
+    fetcher.q1_enabled = True
+    # Fake fetchers used by existing offline tests need the same audit state.
+    fetcher.q1_candidates, fetcher.q1_fresh = [], []
+    fetcher.q1_reviewed, fetcher.q1_closed = set(), set()
     fetcher.exclusions = exclusions
     fetcher.conference_cfp_exclusions = config.get("conferenceCfpExclusions", [])
     fetcher.known_events = {canonical(item["url"]): item for item in [*seed.get("conferences", []), *previous.get("conferences", [])]}
@@ -1526,6 +1768,11 @@ def run(now, offline=False, max_requests=600, output=None):
             retired_conferences.add(identity)
     active_conf = merge_records(seed, previous, conferences, "conferences", now, retired_conferences, exclusions)
     active_issues = merge_records(seed, previous, issues, "specialIssues", now, closed, exclusions)
+    q1_seed = read_json(ROOT / "data" / "q1-seed.json")
+    q1_reports = [] if offline else refresh_research_seeds(config, previous, q1_seed, fetcher, closed)
+    q1_issues, q1_coverage, q1_closed, q1_diagnostics = build_q1_catalog(
+        config, previous, q1_seed, read_json(ROOT / "config" / "jcr-journals.json"), fetcher, closed,
+        [*reports, *q1_reports], offline)
     successful = any(report["status"] in {"ok", "partial"} for report in reports) and not offline
     # 'lastSuccessfulUpdate' means all configured sources succeeded. A partial
     # refresh has its own timestamp so a failed publisher cannot look healthy.
@@ -1534,6 +1781,7 @@ def run(now, offline=False, max_requests=600, output=None):
                "lastSuccessfulUpdate": stamp(now) if complete else previous.get("lastSuccessfulUpdate"),
                "lastPartialUpdate": stamp(now) if successful else previous.get("lastPartialUpdate"),
                "conferences": active_conf, "specialIssues": active_issues,
+               "q1Issues": q1_issues, "q1Coverage": q1_coverage, "closedQ1IssueUrls": q1_closed,
                "closedIssueUrls": closed,
                "retiredConferenceKeys": sorted(retired_conferences),
                "sources": sorted(reports, key=lambda item: (item["name"], item["url"])),
@@ -1554,6 +1802,10 @@ def run(now, offline=False, max_requests=600, output=None):
     temporary = target.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(target)
+    if output and ".cache" in target.parts:
+        audit = target.parent / "q1-candidates.json"
+        audit.write_text(json.dumps({"generatedAt": stamp(now), "candidates": q1_diagnostics, "issues": fetcher.q1_fresh,
+                                    "sources": q1_coverage["sources"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {len(active_conf)} conferences / {len(active_issues)} special issues; {catalog['stats']['sourcesFailed']} source warnings.")
     return catalog
 

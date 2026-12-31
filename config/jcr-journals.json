@@ -1,0 +1,366 @@
+{
+  "jcrEdition": 2026,
+  "jifYear": 2025,
+  "checkedOn": "2027-01-01",
+  "editionEvidenceUrl": "https://journalcitationreports.zendesk.com/hc/en-gb/articles/47808147130129-2026",
+  "criteria": "2026년 공개판의 2025 Journal Impact Factor 기준. 적어도 한 JCR 분야에서 Q1인 저널만 포함하며 그 분야를 명시. SJR·CiteScore·JCI 분위와 구분.",
+  "journals": [
+    {
+      "journal": "Biosystems Engineering",
+      "jif": 7.8,
+      "category": "AGRICULTURAL ENGINEERING",
+      "quartile": "Q1",
+      "evidenceUrl": "https://akaturk.com/journals/61490?lang=en",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료",
+      "rank": "2/22",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "Digital Communications and Networks",
+      "jif": 6.3,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://www.sci365.cn/journals/digital-communications-and-networks-24685925/",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료 및 NIIC 목록 대조",
+      "rank": "24/127",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "jif": 9,
+      "category": "AUTOMATION & CONTROL SYSTEMS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://lib.nbt.edu.cn/subject/indexed/paper_print.php?sid=15830&son=if&whatdb=scie",
+      "evidenceLabel": "NingboTech 대학도서관 2025 JCR 검색 확인서"
+    },
+    {
+      "journal": "Future Generation Computer Systems",
+      "jif": 5.9,
+      "category": "COMPUTER SCIENCE, THEORY & METHODS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://www.iit.comillas.edu/publicacion/info_revista/en/708/Future_Generation_Computer_Systems",
+      "evidenceLabel": "Comillas 대학 JCR-JIF 2025 목록 및 분야 자료 대조",
+      "rank": "19/146",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/0167739X"
+    },
+    {
+      "journal": "IEEE Communications Magazine",
+      "jif": 8.4,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://journalcitationreports.zendesk.com/hc/en-gb/articles/47808147130129-2026",
+      "evidenceLabel": "Clarivate 2026 재공개 정정 JIF; IEEE 공식 Q1·분야 순위 대조",
+      "quartileEvidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/",
+      "note": "2026년 10월 재공개 JIF 정정값. IEEE 공개 목록의 6월 JIF보다 우선 적용."
+    },
+    {
+      "journal": "IEEE Communications Standards Magazine",
+      "jif": 5.1,
+      "category": "ENGINEERING, ELECTRICAL & ELECTRONIC",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JIF·Q1; 공개 JCR 분야 자료 대조",
+      "rank": "90/369",
+      "categoryEvidenceUrl": "https://www.akaturk.com/journals/21100934923?lang=en",
+      "note": "TELECOMMUNICATIONS에서는 Q2이며, 표시한 전기·전자공학 분야에서 Q1."
+    },
+    {
+      "journal": "IEEE Communications Surveys and Tutorials",
+      "jif": 50.6,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Internet of Things Journal",
+      "jif": 8.7,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Journal on Selected Areas in Communications",
+      "jif": 16.8,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Network",
+      "jif": 8.9,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://journalcitationreports.zendesk.com/hc/en-gb/articles/47808147130129-2026",
+      "evidenceLabel": "Clarivate 2026 재공개 정정 JIF; IEEE 공식 Q1·분야 순위 대조",
+      "quartileEvidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/",
+      "note": "2026년 10월 재공개 JIF 정정값. IEEE 공개 목록의 6월 JIF보다 우선 적용."
+    },
+    {
+      "journal": "IEEE Transactions on Aerospace and Electronic Systems",
+      "jif": 7,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Automation Science and Engineering",
+      "jif": 7.9,
+      "quartile": "Q1",
+      "category": "AUTOMATION & CONTROL SYSTEMS",
+      "rank": "10/88",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/15455955",
+      "evidenceLabel": "IEEE 저널 목록 및 JCR 분야별 순위"
+    },
+    {
+      "journal": "IEEE Transactions on Cognitive Communications and Networking",
+      "jif": 8,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Communications",
+      "jif": 8.4,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Consumer Electronics",
+      "jif": 9.9,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Green Communications and Networking",
+      "jif": 6.9,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Industrial Informatics",
+      "jif": 9.8,
+      "category": "AUTOMATION & CONTROL SYSTEMS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JIF·Q1; 공개 JCR 분야 자료 대조",
+      "rank": "6/88",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/15513203"
+    },
+    {
+      "journal": "IEEE Transactions on Mobile Computing",
+      "jif": 8.8,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Multimedia",
+      "jif": 9.9,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Network and Service Management",
+      "jif": 5.7,
+      "category": "COMPUTER SCIENCE, INFORMATION SYSTEMS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JIF·Q1; 공개 JCR 분야 자료 대조",
+      "rank": "53/266",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/19324537"
+    },
+    {
+      "journal": "IEEE Transactions on Network Science and Engineering",
+      "jif": 7.3,
+      "category": "ENGINEERING, MULTIDISCIPLINARY",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JIF·Q1; 공개 JCR 분야 자료 대조",
+      "rank": "9/178",
+      "categoryEvidenceUrl": "https://www.sci365.cn/journals/ieee-transactions-on-network-science-and-engineering-23274697/"
+    },
+    {
+      "journal": "IEEE Transactions on Networking",
+      "jif": 5.3,
+      "category": "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JIF·Q1; 공개 JCR 분야 자료 대조",
+      "rank": "12/60",
+      "categoryEvidenceUrl": "https://www.sci365.cn/journals/ieee-acm-transactions-on-networking-10636692/",
+      "note": "IEEE 공식 목록 각주에 따라 이전 명칭 IEEE/ACM Transactions on Networking의 JCR 순위를 현재 저널명에 연결. TELECOMMUNICATIONS에서는 Q2."
+    },
+    {
+      "journal": "IEEE Transactions on Vehicular Technology",
+      "jif": 7.5,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Transactions on Wireless Communications",
+      "jif": 10.3,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "evidenceLabel": "IEEE 공식 2026 JCR JIF·Q1 목록 및 분야별 JIF 순위",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/"
+    },
+    {
+      "journal": "IEEE Vehicular Technology Magazine",
+      "jif": 11.3,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://journalcitationreports.zendesk.com/hc/en-gb/articles/47808147130129-2026",
+      "evidenceLabel": "Clarivate 2026 재공개 정정 JIF; IEEE 공식 Q1·분야 순위 대조",
+      "quartileEvidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/",
+      "note": "2026년 10월 재공개 JIF 정정값. IEEE 공개 목록의 6월 JIF보다 우선 적용."
+    },
+    {
+      "journal": "IEEE Wireless Communications",
+      "jif": 13.7,
+      "category": "TELECOMMUNICATIONS",
+      "quartile": "Q1",
+      "evidenceUrl": "https://journalcitationreports.zendesk.com/hc/en-gb/articles/47808147130129-2026",
+      "evidenceLabel": "Clarivate 2026 재공개 정정 JIF; IEEE 공식 Q1·분야 순위 대조",
+      "quartileEvidenceUrl": "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-December-2026-CAPES.pdf",
+      "categoryEvidenceUrl": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/",
+      "note": "2026년 10월 재공개 JIF 정정값. IEEE 공개 목록의 6월 JIF보다 우선 적용."
+    },
+    {
+      "journal": "International Journal of Applied Earth Observation and Geoinformation",
+      "jif": 8.2,
+      "category": "REMOTE SENSING",
+      "quartile": "Q1",
+      "evidenceUrl": "https://dizin.docent.com.tr/en/dergiler/15698432",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료 및 NIIC 목록 대조",
+      "rank": "7/66",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "International Journal of Machine Tools and Manufacture",
+      "jif": 24.1,
+      "category": "ENGINEERING, MANUFACTURING",
+      "quartile": "Q1",
+      "evidenceUrl": "https://akaturk.com/journals/19164?lang=en",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료",
+      "rank": "2/71",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "Journal of Systems Architecture",
+      "jif": 5.3,
+      "category": "COMPUTER SCIENCE, HARDWARE & ARCHITECTURE",
+      "quartile": "Q1",
+      "evidenceUrl": "https://dizin.docent.com.tr/en/dergiler/13837621",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료 및 NIIC 목록 대조",
+      "rank": "12/60",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "Nature Communications",
+      "jif": 18.1,
+      "category": "MULTIDISCIPLINARY SCIENCES",
+      "quartile": "Q1",
+      "evidenceUrl": "https://www.nature.com/ncomms/ncomms/journal-impact",
+      "evidenceLabel": "Nature 공식 2025 JIF 및 공개 JCR 분야 자료 대조",
+      "rank": "8/140",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/20411723"
+    },
+    {
+      "journal": "npj Clean Water",
+      "jif": 11,
+      "category": "WATER RESOURCES",
+      "quartile": "Q1",
+      "evidenceUrl": "https://www.nature.com/npjcleanwater/for-authors-and-referees/guide-to-authors/about/journal-impact",
+      "evidenceLabel": "Nature 공식 2025 JIF 및 공개 JCR 분야 자료 대조",
+      "rank": "3/132",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/20597037"
+    },
+    {
+      "journal": "Results in Engineering",
+      "jif": 9.4,
+      "category": "ENGINEERING, MULTIDISCIPLINARY",
+      "quartile": "Q1",
+      "evidenceUrl": "https://www.iit.comillas.edu/publicacion/info_revista/en/675/results-in-engineering",
+      "evidenceLabel": "Comillas 대학 JCR-JIF 2025 목록 및 분야 자료 대조",
+      "rank": "5/178",
+      "categoryEvidenceUrl": "https://akaturk.com/journals/21100904991?lang=en"
+    },
+    {
+      "journal": "Safety Science",
+      "jif": 6.2,
+      "category": "OPERATIONS RESEARCH & MANAGEMENT SCIENCE",
+      "quartile": "Q1",
+      "evidenceUrl": "https://akaturk.com/journals/12332?lang=en",
+      "evidenceLabel": "공개 2025 JCR 분야별 JIF·분위 자료 및 NIIC 목록 대조",
+      "rank": "18/109",
+      "additionalEvidenceUrls": [
+        "https://www.niic.nsc.ru/phocadownload/publications/2025/JCR_JournalImpactFactor_2026.pdf"
+      ]
+    },
+    {
+      "journal": "Scientific Reports",
+      "jif": 4.9,
+      "category": "MULTIDISCIPLINARY SCIENCES",
+      "quartile": "Q1",
+      "evidenceUrl": "https://lib.nbt.edu.cn/subject/indexed/paper_print.php?sid=15513&son=if&whatdb=scie",
+      "evidenceLabel": "NingboTech 대학도서관 2025 JCR 검색 확인서",
+      "rank": "21/140",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/20452322",
+      "additionalEvidenceUrls": [
+        "https://www.iit.comillas.edu/publicacion/info_revista/en/379/Scientific_Reports"
+      ]
+    },
+    {
+      "journal": "Telecommunications Policy",
+      "jif": 6.5,
+      "quartile": "Q1",
+      "category": "TELECOMMUNICATIONS",
+      "rank": "23/127",
+      "evidenceUrl": "https://www.iit.comillas.edu/publicacion/info_revista/en/1026/telecommunications-policy",
+      "categoryEvidenceUrl": "https://akaturk.com/journals/20870?lang=en",
+      "evidenceLabel": "Comillas 대학교 JCR-JIF와 통신 분야별 순위"
+    }
+  ]
+}
