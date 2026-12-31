@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T16:22:35.337355Z",
+  "generatedAt": "2026-12-31T16:31:24.154312Z",
   "exclusions": {
     "publishers": [
       "MDPI"
@@ -88,7 +88,7 @@
     ]
   },
   "lastSuccessfulUpdate": null,
-  "lastPartialUpdate": "2026-12-31T16:22:35.337355Z",
+  "lastPartialUpdate": "2026-12-31T16:31:24.154312Z",
   "conferences": [
     {
       "id": "ccnc-2027",
@@ -134,9 +134,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://ccnc2027.ieee-ccnc.org/",
@@ -167,9 +167,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://icoin.org/about_info"
       ],
@@ -188,7 +188,7 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
       "submissionStatus": "not-published",
       "stale": false
@@ -222,8 +222,8 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -267,8 +267,8 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -315,9 +315,9 @@
         "Optimization",
         "Networking"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "4월 19일 워크숍, 4월 20–23일 본 학회.",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://wiopt2027.github.io/",
@@ -353,9 +353,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://secon2027.ieee-secon.org/",
@@ -412,9 +412,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://noms2027.ieee-noms.org/",
@@ -470,9 +470,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://www.usenix.org/conference/nsdi27/call-for-papers",
         "https://www.usenix.org/sites/default/files/nsdi27_cfp_083126.pdf"
@@ -503,9 +503,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://vnc2027.ieee-vnc.org/",
@@ -552,9 +552,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://dyspan2027.ieee-dyspan.org/",
@@ -682,9 +682,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://infocom2027.ieee-infocom.org/",
@@ -697,11 +697,11 @@
       "id": "icc-2027",
       "acronym": "IEEE ICC 2027",
       "name": "IEEE International Conference on Communications 2027",
-      "location": "Washington, DC, USA",
+      "location": "Washington, District of Columbia, United States",
       "startDate": "2027-05-30",
       "endDate": "2027-06-03",
       "url": "https://icc2027.ieee-icc.org/",
-      "sourceUrl": "https://icc2027.ieee-icc.org/",
+      "sourceUrl": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027",
       "deadlines": [
         {
           "label": "Paper submission",
@@ -732,9 +732,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
         "https://icc2027.ieee-icc.org/authors",
@@ -762,6 +762,7 @@
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_mlcn_0.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_ngma_0.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_qcit_0.pdf",
+        "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_ris_1.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_sgc_0.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_sn_0.pdf",
         "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_ssc.pdf"
@@ -791,9 +792,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://iwqos2027.ieee-iwqos.org/",
         "https://iwqos2027.ieee-iwqos.org/authors",
@@ -835,9 +836,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://icmlcn2027.ieee-icmlcn.org/",
@@ -888,9 +889,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "워크숍 마감은 CMP-FMC 워크숍에만 해당합니다.",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "dateStatus": "confirmed",
       "refreshedDeadlineSources": [
@@ -946,8 +947,8 @@
         "Information theory",
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://2027.ieee-isit.org/",
@@ -980,9 +981,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://icufn.org/",
         "https://icufn.org/cfp_cfp"
@@ -1009,9 +1010,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://wfiot2027.iot.ieee.org/",
@@ -1044,9 +1045,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://pimrc2027.ieee-pimrc.org/",
@@ -1096,9 +1097,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://events.vtsociety.org/vtc2027-fall/",
@@ -1141,10 +1142,10 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "Winter round 제출 마감은 아직 TBD입니다.",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false,
       "refreshedDeadlineSources": [
         "https://www.sigmobile.org/mobicom/2027/",
@@ -1191,9 +1192,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://internetofsounds2027.ieee-internetofsounds.org/",
         "https://internetofsounds2027.ieee-internetofsounds.org/authors",
@@ -1246,12 +1247,12 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "tentative",
       "cfpUrls": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://conferences.sigcomm.org/co-next/2027/partials/cfp.html"
       ],
@@ -1281,9 +1282,9 @@
       "topics": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "dateStatus": "confirmed",
-      "deadlinesVerifiedAt": "2026-12-31T16:22:35.337355Z",
+      "deadlinesVerifiedAt": "2026-12-31T16:31:24.154312Z",
       "refreshedDeadlineSources": [
         "https://globecom2026.ieee-globecom.org/"
       ],
@@ -1305,7 +1306,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false
     },
     {
@@ -1323,7 +1324,7 @@
         "IEEE 802.11",
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "저널의 Guest Edited Collection이며 공개 CFP로 원고를 모집합니다.",
       "stale": false
     },
@@ -1341,7 +1342,7 @@
       "matchedKeywords": [
         "Wi-Fi"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "공식 CFP가 Wi-Fi 7/8을 포함한 유무선 통합을 모집 범위로 명시합니다. 최초 논문 제출 마감은 2027년 3월 31일이며 시간대는 명시되지 않았습니다.",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "stale": false
@@ -1360,7 +1361,7 @@
       "matchedKeywords": [
         "IEEE 802.11"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "stale": false
     }
   ],
@@ -1410,7 +1411,7 @@
         "Communications",
         "Wireless"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1443,7 +1444,7 @@
         "Communications",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -1476,7 +1477,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications"
@@ -1509,7 +1510,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1572,7 +1573,7 @@
         "5G / 6G",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications",
@@ -1606,7 +1607,7 @@
         "Communications",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1641,7 +1642,7 @@
         "Wireless",
         "Networking"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1675,7 +1676,7 @@
         "Wireless",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://vtsociety.org/publication/vtmagazine",
       "areas": [
         "communications",
@@ -1741,7 +1742,7 @@
         "Digital twin"
       ],
       "publisher": "Springer Nature",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "첨단 제조 공정에 적용하는 디지털 트윈을 다룹니다.",
       "id": "q1-47096b48d326fe",
       "matchedKeywords": [
@@ -1777,7 +1778,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1810,7 +1811,7 @@
         "5G / 6G",
         "Networking"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -1844,7 +1845,7 @@
         "Wireless",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications",
@@ -1874,7 +1875,7 @@
         "digitalTwin"
       ],
       "publisher": "IEEE",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "산업용 통신망의 제약을 고려한 물류 제어와 디지털 트윈의 통합을 다룹니다.",
       "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
       "topics": [
@@ -1914,7 +1915,7 @@
         "Communications",
         "Wireless"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/npjcleanwater/calls-for-papers",
       "areas": [
         "communications"
@@ -1949,7 +1950,7 @@
         "Wireless",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications",
@@ -1985,7 +1986,7 @@
         "Wireless",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-aess.org/publications/taes/special-sections-call-board",
       "areas": [
         "communications",
@@ -2019,7 +2020,7 @@
         "Communications",
         "Wireless"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-aess.org/publications/taes/special-sections-call-board",
       "areas": [
         "communications"
@@ -2050,7 +2051,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-aess.org/publications/taes/special-sections-call-board",
       "areas": [
         "communications"
@@ -2082,7 +2083,7 @@
         "Communications",
         "Wireless"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/ncomms/calls-for-papers?page=14",
       "areas": [
         "communications"
@@ -2114,7 +2115,7 @@
       "matchedKeywords": [
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/npjcleanwater/calls-for-papers",
       "areas": [
         "digitalTwin"
@@ -2142,7 +2143,7 @@
         "digitalTwin"
       ],
       "publisher": "IEEE",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "산업 자동화에서 디지털 트윈과 에이전트를 통합하는 연구를 모집합니다.",
       "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
       "topics": [
@@ -2181,7 +2182,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -2212,7 +2213,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -2247,7 +2248,7 @@
         "5G / 6G",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -2283,7 +2284,7 @@
         "5G / 6G",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -2315,7 +2316,7 @@
         "Digital twin"
       ],
       "publisher": "Springer Nature",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "에너지 시스템과 전력 설비의 디지털 트윈 응용을 다룹니다.",
       "id": "q1-344c44cd203e43",
       "matchedKeywords": [
@@ -2351,7 +2352,7 @@
         "Digital twin"
       ],
       "publisher": "Springer Nature",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "Nature Communications 등이 함께 모집하는 신약 개발 분야 디지털 트윈 컬렉션입니다.",
       "id": "q1-727043fb74557f",
       "matchedKeywords": [
@@ -2421,7 +2422,7 @@
         "Wireless LAN",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications",
@@ -2454,7 +2455,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -2480,7 +2481,7 @@
         "digitalTwin"
       ],
       "publisher": "IEEE",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "이산 사건 시스템과 AI를 통합하는 디지털 트윈 연구를 포함합니다.",
       "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
       "topics": [
@@ -2579,7 +2580,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-aess.org/publications/taes/special-sections-call-board",
       "areas": [
         "communications"
@@ -2611,7 +2612,7 @@
         "Digital twin"
       ],
       "publisher": "Springer Nature",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "도시의 지속가능성과 회복력을 위한 디지털 트윈 기반 모니터링이 포함됩니다.",
       "id": "q1-c9ec1d61c30679",
       "matchedKeywords": [
@@ -2650,7 +2651,7 @@
         "5G / 6G",
         "Networking"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -2684,7 +2685,7 @@
         "5G / 6G",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -2732,7 +2733,7 @@
         "Communications",
         "Wireless"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications"
@@ -2767,7 +2768,7 @@
         "Networking",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -2800,7 +2801,7 @@
       "matchedKeywords": [
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/srep/calls-for-papers?page=23",
       "areas": [
         "digitalTwin"
@@ -2838,7 +2839,7 @@
         "Wireless",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications",
@@ -2868,7 +2869,7 @@
         "communications"
       ],
       "publisher": "IEEE",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
       "topics": [
         "Communications"
@@ -2907,7 +2908,7 @@
         "5G / 6G",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -2942,7 +2943,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications"
       ],
@@ -3004,7 +3005,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications"
@@ -3067,7 +3068,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/srep/calls-for-papers?page=16",
       "areas": [
         "communications"
@@ -3107,7 +3108,7 @@
         "Networking",
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "areas": [
         "communications",
         "digitalTwin"
@@ -3140,7 +3141,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications"
@@ -3173,7 +3174,7 @@
         "Wireless",
         "5G / 6G"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/srep/calls-for-papers?page=14",
       "areas": [
         "communications"
@@ -3236,7 +3237,7 @@
       "matchedKeywords": [
         "Digital twin"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "digitalTwin"
@@ -3298,7 +3299,7 @@
         "Digital twin"
       ],
       "publisher": "Springer Nature",
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "note": "전력 설비의 상태 진단과 예측 유지보수에 적용하는 디지털 트윈을 다룹니다.",
       "id": "q1-09b3c9502d110f",
       "matchedKeywords": [
@@ -3335,7 +3336,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-aess.org/publications/taes/special-sections-call-board",
       "areas": [
         "communications"
@@ -3366,7 +3367,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/srep/calls-for-papers?page=10",
       "areas": [
         "communications"
@@ -3401,7 +3402,7 @@
       "matchedKeywords": [
         "Networking"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://ieee-iotj.org/special-issues/",
       "areas": [
         "communications"
@@ -3432,7 +3433,7 @@
       "matchedKeywords": [
         "Communications"
       ],
-      "verifiedAt": "2026-12-31T16:22:35.337355Z",
+      "verifiedAt": "2026-12-31T16:31:24.154312Z",
       "deadlineSourceUrl": "https://www.nature.com/srep/calls-for-papers?page=3",
       "areas": [
         "communications"
@@ -3500,7 +3501,7 @@
       "Telecommunications Policy"
     ],
     "checkedOn": "2027-01-01",
-    "generatedAt": "2026-12-31T16:22:35.337355Z",
+    "generatedAt": "2026-12-31T16:31:24.154312Z",
     "rankedJournals": [
       "Biosystems Engineering",
       "Digital Communications and Networks",
@@ -3556,7 +3557,7 @@
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Journal on Selected Areas in Communications",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3582,7 +3583,7 @@
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Transactions on Vehicular Technology",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3601,7 +3602,7 @@
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Transactions on Networking",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3621,32 +3622,13 @@
         ]
       },
       {
-        "name": "IEEE TCE",
-        "url": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
-        "status": "ok",
-        "mandatory": true,
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Consumer Electronics",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
-            "finalUrl": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
         "name": "IEEE TNSE",
         "url": "https://www.comsoc.org/publications/journals/ieee-tnse/cfp",
         "status": "ok",
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Transactions on Network Science and Engineering",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3659,44 +3641,21 @@
         ]
       },
       {
-        "name": "IEEE TWC",
-        "url": "https://www.comsoc.org/publications/journals/ieee-twc",
+        "name": "IEEE TCE",
+        "url": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
         "status": "ok",
         "mandatory": true,
         "sourceType": "journal",
-        "journal": "IEEE Transactions on Wireless Communications",
-        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "journal": "IEEE Transactions on Consumer Electronics",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
-            "url": "https://www.comsoc.org/publications/journals/ieee-twc",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-twc",
+            "url": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
+            "finalUrl": "https://ctsoc.ieee.org/publications/ieee-transactions-on-consumer-electronics",
             "status": "ok",
             "optional": false,
-            "recordsFound": 0,
-            "message": "Official journal information verified; no special-issue CFP link found on this page"
-          }
-        ]
-      },
-      {
-        "name": "IEEE TCOM",
-        "url": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
-        "status": "ok",
-        "mandatory": true,
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Communications",
-        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0,
-            "message": "Official journal information verified; no special-issue CFP link found on this page"
+            "recordsFound": 0
           }
         ]
       },
@@ -3708,7 +3667,7 @@
         "sourceType": "journal",
         "journal": "IEEE Transactions on Mobile Computing",
         "discoveryNote": "공식 정규 투고 안내와 IEEE Computer Society 공통 CFP 목록에서 TMC 특집 링크를 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3730,13 +3689,140 @@
         ]
       },
       {
+        "name": "IEEE TWC",
+        "url": "https://www.comsoc.org/publications/journals/ieee-twc",
+        "status": "ok",
+        "mandatory": true,
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Wireless Communications",
+        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/journals/ieee-twc",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-twc",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0,
+            "message": "Official journal information verified; no special-issue CFP link found on this page"
+          }
+        ]
+      },
+      {
+        "name": "IEEE TCOM",
+        "url": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
+        "status": "ok",
+        "mandatory": true,
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Communications",
+        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-transactions-communications",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0,
+            "message": "Official journal information verified; no special-issue CFP link found on this page"
+          }
+        ]
+      },
+      {
+        "name": "IEEE Wireless Communications",
+        "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Wireless Communications",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 3
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ]
+      },
+      {
+        "name": "IEEE Network",
+        "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Network",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 1,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 4
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 1
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ]
+      },
+      {
         "name": "IEEE TAES",
         "url": "https://ieee-aess.org/publications/taes/special-sections-call-board",
         "status": "ok",
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Transactions on Aerospace and Electronic Systems",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3791,38 +3877,78 @@
         ]
       },
       {
-        "name": "IEEE Wireless Communications",
-        "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
+        "name": "IEEE TGCN",
+        "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
         "status": "ok",
         "sourceType": "journal",
-        "journal": "IEEE Wireless Communications",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "journal": "IEEE Transactions on Green Communications and Networking",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 3
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation",
+            "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
             "status": "ok",
             "optional": false,
             "recordsFound": 0
+          }
+        ]
+      },
+      {
+        "name": "IEEE Communications Standards Magazine",
+        "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Communications Standards Magazine",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 1
           },
           {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/atomic-network-quantum-radio-front-ends-6g-wireless-communications-and-sensing",
+            "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures",
+            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures",
             "status": "ok",
             "optional": false,
             "recordsFound": 0
-          },
+          }
+        ]
+      },
+      {
+        "name": "IEEE TCCN",
+        "url": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Cognitive Communications and Networking",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
           {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
+            "url": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ]
+      },
+      {
+        "name": "IEEE TNSM",
+        "url": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Network and Service Management",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
             "status": "ok",
             "optional": false,
             "recordsFound": 0
@@ -3836,7 +3962,7 @@
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Communications Magazine",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -3912,13 +4038,38 @@
         ]
       },
       {
+        "name": "IEEE Vehicular Technology Magazine",
+        "url": "https://vtsociety.org/publication/vtmagazine",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Vehicular Technology Magazine",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://vtsociety.org/publication/vtmagazine",
+            "finalUrl": "https://vtsociety.org/publication/vtmagazine",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 1
+          },
+          {
+            "url": "https://vtsociety.org/files/ieeevts/2026-11/callforpapers-fluid-antenna-systems.pdf",
+            "finalUrl": "https://vtsociety.org/files/ieeevts/2026-11/callforpapers-fluid-antenna-systems.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ]
+      },
+      {
         "name": "IEEE Internet of Things Journal",
         "url": "https://ieee-iotj.org/special-issues/",
         "status": "ok",
         "mandatory": true,
         "sourceType": "journal",
         "journal": "IEEE Internet of Things Journal",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 1,
         "pages": [
           {
@@ -4036,162 +4187,12 @@
         ]
       },
       {
-        "name": "IEEE Communications Standards Magazine",
-        "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Communications Standards Magazine",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 1
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-communications-standards-magazine/cfp/ai-native-ran-and-system-architecture-6g-agentic-automation-model-lifecycle-interoperability-and-open-disaggregated-architectures",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE Network",
-        "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Network",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 1,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 4
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 1
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/native-satellite-ai-networking-architectures-ai-native-network-computing",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
-            "finalUrl": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE TGCN",
-        "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Green Communications and Networking",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tgcn/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE TCCN",
-        "url": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Cognitive Communications and Networking",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tccn/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE TNSM",
-        "url": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Network and Service Management",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-tnsm/cfp",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE Vehicular Technology Magazine",
-        "url": "https://vtsociety.org/publication/vtmagazine",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Vehicular Technology Magazine",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://vtsociety.org/publication/vtmagazine",
-            "finalUrl": "https://vtsociety.org/publication/vtmagazine",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 1
-          },
-          {
-            "url": "https://vtsociety.org/files/ieeevts/2026-11/callforpapers-fluid-antenna-systems.pdf",
-            "finalUrl": "https://vtsociety.org/files/ieeevts/2026-11/callforpapers-fluid-antenna-systems.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
         "name": "npj Clean Water",
         "url": "https://www.nature.com/npjcleanwater/calls-for-papers",
         "status": "ok",
         "sourceType": "journal",
         "journal": "npj Clean Water",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -4239,132 +4240,12 @@
         ]
       },
       {
-        "name": "IEEE TMM",
-        "url": "https://signalprocessingsociety.org/tags/tmm-call-papers",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Multimedia",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://signalprocessingsociety.org/tags/tmm-call-papers",
-            "finalUrl": "https://signalprocessingsociety.org/tags/tmm-call-papers",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 2
-          },
-          {
-            "url": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-multimodal-video-compression-and-reconstruction-theory-algorithms",
-            "finalUrl": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-multimodal-video-compression-and-reconstruction-theory-algorithms",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-generative-ai-world-simulations-and-communications",
-            "finalUrl": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-generative-ai-world-simulations-and-communications",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ]
-      },
-      {
-        "name": "IEEE Communications Surveys & Tutorials",
-        "url": "https://www.comsoc.org/publications/journals/ieee-communications-surveys-tutorials",
-        "status": "ok",
-        "sourceType": "journal",
-        "journal": "IEEE Communications Surveys and Tutorials",
-        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.comsoc.org/publications/journals/ieee-comst",
-            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-communications-surveys-tutorials",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0,
-            "message": "Official journal information verified; no special-issue CFP link found on this page"
-          }
-        ]
-      },
-      {
-        "name": "IEEE T-ASE",
-        "url": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
-        "status": "partial",
-        "sourceType": "journal",
-        "journal": "IEEE Transactions on Automation Science and Engineering",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
-        "recordsFound": 0,
-        "pages": [
-          {
-            "url": "https://www.ieee-ras.org/publications/t-ase/special-issues",
-            "finalUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 7
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue—GAI-theories-methods-industrial-Applications-0301.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue—GAI-theories-methods-industrial-Applications-0301.pdf",
-            "status": "unparsed",
-            "optional": false,
-            "message": "'ascii' codec can't encode character '\\u2014' in position 45: ordinal not in range(128)"
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue-CFP-TASE-2026.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue-CFP-TASE-2026.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/01/SI-CFP-for-T-ASE-Agentic-Foundation-Models-for-Smart-Manufacturing.pdf",
-            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/01/SI-CFP-for-T-ASE-Agentic-Foundation-Models-for-Smart-Manufacturing.pdf",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          }
-        ],
-        "message": "'ascii' codec can't encode character '\\u2014' in position 45: ordinal not in range(128)"
-      },
-      {
         "name": "Digital Communications and Networks",
         "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/",
         "status": "ok",
         "sourceType": "journal",
         "journal": "Digital Communications and Networks",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -4372,7 +4253,7 @@
             "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/",
             "status": "ok",
             "optional": false,
-            "recordsFound": 8
+            "recordsFound": 7
           },
           {
             "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-semantic-communications-for-6g-and-beyond/",
@@ -4398,13 +4279,6 @@
           {
             "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-reconfigurable-intelligent-surface-assisted-wireless-communication-systems/",
             "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-reconfigurable-intelligent-surface-assisted-wireless-communication-systems/",
-            "status": "ok",
-            "optional": false,
-            "recordsFound": 0
-          },
-          {
-            "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-unmanned-and-aerial-systems-in-future-generation-communications/",
-            "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-unmanned-and-aerial-systems-in-future-generation-communications/",
             "status": "ok",
             "optional": false,
             "recordsFound": 0
@@ -4524,13 +4398,133 @@
         ]
       },
       {
+        "name": "IEEE TMM",
+        "url": "https://signalprocessingsociety.org/tags/tmm-call-papers",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Multimedia",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://signalprocessingsociety.org/tags/tmm-call-papers",
+            "finalUrl": "https://signalprocessingsociety.org/tags/tmm-call-papers",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 2
+          },
+          {
+            "url": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-multimodal-video-compression-and-reconstruction-theory-algorithms",
+            "finalUrl": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-multimodal-video-compression-and-reconstruction-theory-algorithms",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-generative-ai-world-simulations-and-communications",
+            "finalUrl": "https://signalprocessingsociety.org/events/ieee-tmm-special-section-generative-ai-world-simulations-and-communications",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ]
+      },
+      {
+        "name": "IEEE Communications Surveys & Tutorials",
+        "url": "https://www.comsoc.org/publications/journals/ieee-communications-surveys-tutorials",
+        "status": "ok",
+        "sourceType": "journal",
+        "journal": "IEEE Communications Surveys and Tutorials",
+        "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.comsoc.org/publications/journals/ieee-comst",
+            "finalUrl": "https://www.comsoc.org/publications/journals/ieee-communications-surveys-tutorials",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0,
+            "message": "Official journal information verified; no special-issue CFP link found on this page"
+          }
+        ]
+      },
+      {
+        "name": "IEEE T-ASE",
+        "url": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+        "status": "partial",
+        "sourceType": "journal",
+        "journal": "IEEE Transactions on Automation Science and Engineering",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
+        "recordsFound": 0,
+        "pages": [
+          {
+            "url": "https://www.ieee-ras.org/publications/t-ase/special-issues",
+            "finalUrl": "https://www.ieee-ras.org/publications/t-ase/special-issues/",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 7
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/12/CFP_Secure-and-Resilient-Discrete-Event-Systems.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/11/CFP-final-Agentic-Intelligence-for-Automation.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/09/CFP-Artificial-Intelligence-Enabled-Discrete-Event-Systems-for-Automation-Science-and-Engineering.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/06/T-ASE-Agentic-Intelligence-for-Materials-Handling-Warehousing-and-Logistics-5.0.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue—GAI-theories-methods-industrial-Applications-0301.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue—GAI-theories-methods-industrial-Applications-0301.pdf",
+            "status": "unparsed",
+            "optional": false,
+            "message": "'ascii' codec can't encode character '\\u2014' in position 45: ordinal not in range(128)"
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue-CFP-TASE-2026.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/03/Special-Issue-CFP-TASE-2026.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          },
+          {
+            "url": "https://www.ieee-ras.org/wp-content/uploads/2026/01/SI-CFP-for-T-ASE-Agentic-Foundation-Models-for-Smart-Manufacturing.pdf",
+            "finalUrl": "https://www.ieee-ras.org/wp-content/uploads/2026/01/SI-CFP-for-T-ASE-Agentic-Foundation-Models-for-Smart-Manufacturing.pdf",
+            "status": "ok",
+            "optional": false,
+            "recordsFound": 0
+          }
+        ],
+        "message": "'ascii' codec can't encode character '\\u2014' in position 45: ordinal not in range(128)"
+      },
+      {
         "name": "IEEE TII",
         "url": "https://www.ieee-ies.org/pubs/transactions-on-industrial-informatics",
         "status": "partial",
         "sourceType": "journal",
         "journal": "IEEE Transactions on Industrial Informatics",
         "discoveryNote": "학회에서 공개한 특집 모집 안내를 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -4558,7 +4552,7 @@
         "sourceType": "journal",
         "journal": "Nature Communications",
         "discoveryNote": "공개 모집 목록의 제목과 요약에서 관련 후보를 선별하고 각 특집의 본문을 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -4758,7 +4752,7 @@
         "sourceType": "journal",
         "journal": "Scientific Reports",
         "discoveryNote": "공개 모집 목록의 제목과 요약에서 관련 후보를 선별하고 각 특집의 본문을 확인합니다.",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5378,7 +5372,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Telecommunications Policy",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5397,7 +5391,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Future Generation Computer Systems",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5416,7 +5410,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Journal of Systems Architecture",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5435,7 +5429,7 @@
         "status": "ok",
         "sourceType": "journal",
         "journal": "Scientific Reports",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 1,
         "pages": [
           {
@@ -5453,7 +5447,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Biosystems Engineering",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5472,7 +5466,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "International Journal of Machine Tools and Manufacture",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5491,7 +5485,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Telecommunications Policy",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5510,7 +5504,7 @@
         "status": "ok",
         "sourceType": "journal",
         "journal": "Scientific Reports",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 1,
         "pages": [
           {
@@ -5528,7 +5522,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Future Generation Computer Systems",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5547,7 +5541,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Safety Science",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5566,7 +5560,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Engineering Applications of Artificial Intelligence",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5585,7 +5579,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "Results in Engineering",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -5604,7 +5598,7 @@
         "status": "blocked",
         "sourceType": "journal",
         "journal": "International Journal of Applied Earth Observation and Geoinformation",
-        "checkedAt": "2026-12-31T16:22:35.337355Z",
+        "checkedAt": "2026-12-31T16:31:24.154312Z",
         "recordsFound": 0,
         "pages": [
           {
@@ -6620,6 +6614,7 @@
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-integrative-horizons-charting-new-paths-in-the-convergence-of-foundation-models-and-iot",
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-anomalynovelty-detection-to-enhance-iot-and-aiot",
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-communications-for-6g",
+    "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-unmanned-and-aerial-systems-in-future-generation-communications",
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-next-generation-industrial-internet-and-industry-40",
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-semantic-communication-and-computing",
     "keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-the-computing-power-network",
@@ -6675,7 +6670,7 @@
       "url": "https://conferences.sigcomm.org/co-next/2027/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -6749,7 +6744,7 @@
       "url": "https://www.sigmobile.org/mobicom/2027/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -6794,7 +6789,7 @@
       "url": "https://www.sigmobile.org/mobihoc/2026/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6826,7 +6821,7 @@
       "status": "blocked",
       "sourceType": "journal",
       "journal": "Computer Communications",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6845,7 +6840,7 @@
       "status": "blocked",
       "sourceType": "journal",
       "journal": "Computer Networks",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6864,7 +6859,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "Digital Communications and Networks",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -6872,7 +6867,7 @@
           "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/",
           "status": "ok",
           "optional": false,
-          "recordsFound": 8
+          "recordsFound": 7
         },
         {
           "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-semantic-communications-for-6g-and-beyond/",
@@ -6898,13 +6893,6 @@
         {
           "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-reconfigurable-intelligent-surface-assisted-wireless-communication-systems/",
           "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-reconfigurable-intelligent-surface-assisted-wireless-communication-systems/",
-          "status": "ok",
-          "optional": false,
-          "recordsFound": 0
-        },
-        {
-          "url": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-unmanned-and-aerial-systems-in-future-generation-communications/",
-          "finalUrl": "https://www.keaipublishing.com/en/journals/digital-communications-and-networks/call-for-papers/special-issue-on-intelligent-unmanned-and-aerial-systems-in-future-generation-communications/",
           "status": "ok",
           "optional": false,
           "recordsFound": 0
@@ -7028,7 +7016,7 @@
       "url": "https://icoin.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -7069,7 +7057,7 @@
       "sourceType": "journal",
       "journal": "ICT Express",
       "discoveryNote": "KICS의 공식 ICT Express 논문모집 게시판과 첨부 CFP를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -7250,7 +7238,7 @@
       "url": "https://www.apwcs2026.org/assets/apwcs2026_cfp.pdf",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -7272,14 +7260,14 @@
           "finalUrl": "https://www.apwcs2027.org/",
           "status": "unannounced",
           "optional": true,
-          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+          "message": "<urlopen error [Errno -2] Name or service not known>"
         },
         {
           "url": "https://www.apwcs2028.org/",
           "finalUrl": "https://www.apwcs2028.org/",
           "status": "unannounced",
           "optional": true,
-          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+          "message": "<urlopen error [Errno -2] Name or service not known>"
         }
       ]
     },
@@ -7290,7 +7278,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Access",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -7307,7 +7295,7 @@
       "url": "https://ccnc2027.ieee-ccnc.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -7389,7 +7377,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Communications Magazine",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -7468,7 +7456,7 @@
       "name": "IEEE Communications Society",
       "url": "https://www.comsoc.org/conferences-events/search",
       "status": "partial",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 16,
       "pages": [
         {
@@ -8468,7 +8456,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Communications Standards Magazine",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -8494,7 +8482,7 @@
       "sourceType": "journal",
       "journal": "IEEE Communications Surveys and Tutorials",
       "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -8511,7 +8499,7 @@
       "name": "IEEE GLOBECOM",
       "url": "https://globecom2026.ieee-globecom.org/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -8533,7 +8521,7 @@
           "finalUrl": "https://globecom2028.ieee-globecom.org/",
           "status": "unannounced",
           "optional": true,
-          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+          "message": "<urlopen error [Errno -2] Name or service not known>"
         }
       ]
     },
@@ -8541,7 +8529,7 @@
       "name": "IEEE ICC",
       "url": "https://icc2027.ieee-icc.org/",
       "status": "partial",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -8736,9 +8724,9 @@
         {
           "url": "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_ris_1.pdf",
           "finalUrl": "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_ris_1.pdf",
-          "status": "error",
+          "status": "ok",
           "optional": false,
-          "message": "<urlopen error timed out>"
+          "recordsFound": 1
         },
         {
           "url": "https://icc2027.ieee-icc.org/sites/default/files/downloads/2026-06/icc-2027-cfp_sac_sgc_0.pdf",
@@ -8783,14 +8771,14 @@
           "message": "HTTP 401"
         }
       ],
-      "message": "<urlopen error timed out>; Additional linked CFPs remain beyond the 30-page event scan limit"
+      "message": "Additional linked CFPs remain beyond the 30-page event scan limit"
     },
     {
       "name": "IEEE ICUFN",
       "url": "https://icufn.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -8820,7 +8808,7 @@
       "name": "IEEE INFOCOM",
       "url": "https://infocom2027.ieee-infocom.org/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -8870,7 +8858,7 @@
           "finalUrl": "https://infocom2028.ieee-infocom.org/",
           "status": "unannounced",
           "optional": true,
-          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+          "message": "<urlopen error [Errno -2] Name or service not known>"
         }
       ]
     },
@@ -8878,7 +8866,7 @@
       "name": "IEEE ISIT 2027",
       "url": "https://2027.ieee-isit.org/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -8953,7 +8941,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Internet of Things Journal",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9077,7 +9065,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Journal on Selected Areas in Communications",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9102,7 +9090,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Network",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9146,7 +9134,7 @@
       "name": "IEEE PIMRC",
       "url": "https://pimrc2027.ieee-pimrc.org/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9210,7 +9198,7 @@
           "finalUrl": "https://pimrc2028.ieee-pimrc.org/",
           "status": "unannounced",
           "optional": true,
-          "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+          "message": "<urlopen error [Errno -2] Name or service not known>"
         }
       ]
     },
@@ -9220,7 +9208,7 @@
       "status": "partial",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Automation Science and Engineering",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9289,7 +9277,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Aerospace and Electronic Systems",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9349,7 +9337,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Cognitive Communications and Networking",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9368,7 +9356,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Consumer Electronics",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9388,7 +9376,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Communications",
       "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9407,7 +9395,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Green Communications and Networking",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9426,7 +9414,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Industrial Informatics",
       "discoveryNote": "학회에서 공개한 특집 모집 안내를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9455,7 +9443,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Mobile Computing",
       "discoveryNote": "공식 정규 투고 안내와 IEEE Computer Society 공통 CFP 목록에서 TMC 특집 링크를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9482,7 +9470,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Multimedia",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9515,7 +9503,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Networking",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9541,7 +9529,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Network Science and Engineering",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9559,7 +9547,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Transactions on Network and Service Management",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9578,7 +9566,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "IEEE Transactions on Vehicular Technology",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9598,7 +9586,7 @@
       "sourceType": "journal",
       "journal": "IEEE Transactions on Wireless Communications",
       "discoveryNote": "공식 저널 홈페이지에서 특집 공고 링크를 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9615,7 +9603,7 @@
       "name": "IEEE VTC Fall",
       "url": "https://events.vtsociety.org/vtc2027-fall/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9659,7 +9647,7 @@
       "name": "IEEE VTC Spring",
       "url": "https://events.vtsociety.org/vtc2027-spring/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9712,7 +9700,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Vehicular Technology Magazine",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9736,7 +9724,7 @@
       "url": "https://wcnc2027.ieee-wcnc.org/",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -9824,7 +9812,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "IEEE Wireless Communications",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9864,7 +9852,7 @@
       "mandatory": true,
       "sourceType": "journal",
       "journal": "Journal of Communications and Networks",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -9890,7 +9878,7 @@
       "sourceType": "journal",
       "journal": "Nature Communications",
       "discoveryNote": "공개 모집 목록의 제목과 요약에서 관련 후보를 선별하고 각 특집의 본문을 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -10090,7 +10078,7 @@
       "sourceType": "journal",
       "journal": "Scientific Reports",
       "discoveryNote": "공개 모집 목록의 제목과 요약에서 관련 후보를 선별하고 각 특집의 본문을 확인합니다.",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -10709,7 +10697,7 @@
       "url": "https://www.usenix.org/conference/nsdi27",
       "status": "ok",
       "mandatory": true,
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -10760,7 +10748,7 @@
       "name": "WiOpt 2027",
       "url": "https://wiopt2027.github.io/",
       "status": "ok",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 1,
       "pages": [
         {
@@ -10785,7 +10773,7 @@
       "status": "ok",
       "sourceType": "journal",
       "journal": "npj Clean Water",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 0,
       "pages": [
         {
@@ -10835,10 +10823,10 @@
     {
       "name": "npj Wireless Technology",
       "url": "https://www.nature.com/npjwireltech/collections?type=collection",
-      "status": "partial",
+      "status": "ok",
       "sourceType": "journal",
       "journal": "npj Wireless Technology",
-      "checkedAt": "2026-12-31T16:22:35.337355Z",
+      "checkedAt": "2026-12-31T16:31:24.154312Z",
       "recordsFound": 2,
       "pages": [
         {
@@ -10851,9 +10839,9 @@
         {
           "url": "https://www.nature.com/collections/hfbccjjega",
           "finalUrl": "https://www.nature.com/collections/hfbccjjega",
-          "status": "error",
+          "status": "ok",
           "optional": false,
-          "message": "<urlopen error timed out>"
+          "recordsFound": 0
         },
         {
           "url": "https://www.nature.com/collections/eefbadbefd",
@@ -11009,19 +10997,18 @@
           "optional": false,
           "recordsFound": 0
         }
-      ],
-      "message": "<urlopen error timed out>"
+      ]
     }
   ],
   "stats": {
     "conferences": 25,
     "specialIssues": 4,
-    "sourcesOk": 43,
-    "sourcesFailed": 7,
-    "sourcesPartial": 5,
+    "sourcesOk": 44,
+    "sourcesFailed": 6,
+    "sourcesPartial": 4,
     "sourcesBlocked": 2,
     "sourcesUnannounced": 0,
-    "requests": 494
+    "requests": 498
   },
   "coverage": {
     "mode": "official-source-registry",
