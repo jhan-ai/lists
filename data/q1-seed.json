@@ -1,6 +1,58 @@
 {
   "issues": [
     {
+      "journal": "Future Generation Computer Systems",
+      "title": "Future Generation Information Technology for Social Good",
+      "url": "https://www.sciencedirect.com/special-issue/334718/future-generation-information-technology-for-social-good",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/334718/future-generation-information-technology-for-social-good",
+      "deadline": "2027-02-28",
+      "areas": [
+        "communications",
+        "digitalTwin"
+      ],
+      "topics": [
+        "Communications",
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:34:53Z",
+      "note": "5G 통신 인프라와 디지털 트윈을 활용해 보건, 스마트시티와 환경 문제를 해결하는 연구를 모집합니다."
+    },
+    {
+      "journal": "Sustainable Cities and Society",
+      "title": "Next-Generation Urban Systems for Sustainability and Resilience: From Data to Decision Intelligence",
+      "url": "https://www.sciencedirect.com/special-issue/337195/next-generation-urban-systems-for-sustainability-and-resilience-from-data-to-decision-intelligence",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/337195/next-generation-urban-systems-for-sustainability-and-resilience-from-data-to-decision-intelligence",
+      "deadlineSourceUrl": "https://www.sciencedirect.com/journal/sustainable-cities-and-society/about/call-for-papers",
+      "deadline": "2027-03-22",
+      "areas": [
+        "digitalTwin"
+      ],
+      "topics": [
+        "Digital twin"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:34:53Z",
+      "note": "도시 디지털 트윈을 활용해 교통·에너지·수자원 시스템을 시뮬레이션하고 의사결정을 지원하는 연구를 다룹니다."
+    },
+    {
+      "journal": "Computer Standards & Interfaces",
+      "title": "Standards and Interfaces for Secure and Trustworthy Multi-Agent IoT Systems",
+      "url": "https://www.sciencedirect.com/special-issue/336670/standards-and-interfaces-for-secure-and-trustworthy-multi-agent-iot-systems",
+      "sourceUrl": "https://www.sciencedirect.com/special-issue/336670/standards-and-interfaces-for-secure-and-trustworthy-multi-agent-iot-systems",
+      "deadlineSourceUrl": "https://www.sciencedirect.com/journal/computer-standards-and-interfaces/about/call-for-papers",
+      "deadline": "2027-04-30",
+      "areas": [
+        "communications"
+      ],
+      "topics": [
+        "Communications"
+      ],
+      "publisher": "Elsevier",
+      "verifiedAt": "2026-12-31T16:34:53Z",
+      "note": "여러 IoT 에이전트 간의 안전한 통신과 상호운용성을 위한 표준 및 인터페이스를 다룹니다."
+    },
+    {
       "journal": "Telecommunications Policy",
       "title": "Contested Latecomers in ICT Standardization: The Case of Rising Standards Powers",
       "url": "https://www.sciencedirect.com/special-issue/335921/contested-latecomers-in-ict-standardization-the-case-of-rising-standards-powers",

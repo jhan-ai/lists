@@ -18,6 +18,18 @@
       ]
     },
     {
+      "journal": "Computer Standards & Interfaces",
+      "jif": 4.6,
+      "quartile": "Q1",
+      "category": "COMPUTER SCIENCE, SOFTWARE ENGINEERING",
+      "evidenceUrl": "https://www.iit.comillas.edu/publicacion/info_revista/en/165/computer-standards-interfaces",
+      "categoryEvidenceUrl": "https://sergiolujanmora.es/artificial-intelligence-in-web-accessibility-a-systematic-mapping-study",
+      "additionalEvidenceUrls": [
+        "https://www.sci365.cn/journals/computer-standards-interfaces-09205489/"
+      ],
+      "evidenceLabel": "Comillas 대학교 JCR-JIF와 소프트웨어 공학 분야별 분위"
+    },
+    {
       "journal": "Digital Communications and Networks",
       "jif": 6.3,
       "category": "TELECOMMUNICATIONS",
@@ -351,6 +363,16 @@
       "additionalEvidenceUrls": [
         "https://www.iit.comillas.edu/publicacion/info_revista/en/379/Scientific_Reports"
       ]
+    },
+    {
+      "journal": "Sustainable Cities and Society",
+      "jif": 13.3,
+      "quartile": "Q1",
+      "category": "CONSTRUCTION & BUILDING TECHNOLOGY",
+      "rank": "3/104",
+      "evidenceUrl": "https://www.iit.comillas.edu/publicacion/info_revista/en/721/sustainable-cities-and-society",
+      "categoryEvidenceUrl": "https://dizin.docent.com.tr/en/dergiler/22106707",
+      "evidenceLabel": "Comillas 대학교 JCR-JIF와 건설 및 건축 기술 분야별 순위"
     },
     {
       "journal": "Telecommunications Policy",
